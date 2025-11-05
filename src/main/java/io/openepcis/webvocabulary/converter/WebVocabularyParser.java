@@ -176,6 +176,7 @@ public class WebVocabularyParser {
                 linkSchema.put(TYPE, SIMPLE);
                 linkSchema.put(DESCRIPTION, getDescription(linkResource));
                 linkSchema.put(DEPRECATED, isDeprecated(linkResource)); // If property is Deprecated then mark flag it for XSD annotation
+                linkSchema.put(LIST, false);
                 linkTypes.add(linkSchema);
             }
         }
@@ -220,8 +221,8 @@ public class WebVocabularyParser {
                         codeSchema.put(TYPE, CODE);
                         codeSchema.put(DESCRIPTION, getDescription(code));
                         codeSchema.put(DEPRECATED, isDeprecated(code)); // If property is Deprecated then mark flag it for XSD annotation
+                        codeSchema.put(LIST, false);
                         codes.add(codeSchema);
-
                     }
 
                     // Sort the codes list based on the "property" value of each codeSchema
@@ -266,6 +267,8 @@ public class WebVocabularyParser {
                     final Statement rangeStmt = property.getProperty(RDFS.range);
                     final String propertyName = (String) getPrefixedName(property);
                     final Object rangeType = getPrefixedName(rangeStmt != null ? rangeStmt.getObject().asResource() : null);
+                    final boolean isSimpleRangeType = isSimpleRange(rangeType); // detect simple range property such as String, date, year, etc.
+                    final boolean isFunctionalProperty = property.hasProperty(RDF.type, OWL.FunctionalProperty); // check if functional property is  "owl:FunctionalProperty"
 
                     final Map<String, Object> propertySchema = new LinkedHashMap<>();
 
@@ -274,6 +277,8 @@ public class WebVocabularyParser {
                     propertySchema.put(DOMAIN, getDomainName(property));
                     propertySchema.put(DESCRIPTION, getDescription(property));
                     propertySchema.put(DEPRECATED, isDeprecated(property)); // If property is Deprecated then mark flag it for XSD annotation
+                    propertySchema.put(LIST, !isFunctionalProperty && !isSimpleRangeType); // if the owl:FunctionalProperty is present it is not List else it is a List
+
                     allProperties.add(propertySchema);
                 }
                 // Sort the codes list based on the "property" value of each codeSchema
@@ -285,7 +290,7 @@ public class WebVocabularyParser {
                 String superClassName = null; //To add the superclasses one or more
                 boolean isSubClass = false;
 
-                if(subClassOfStmt != null){
+                if (subClassOfStmt != null) {
                     final Resource superClass = subClassOfStmt.getObject().asResource();
 
                     if (superClass != null && !(superClass.getURI().equals("http://www.w3.org/2002/07/owl#Thing")) && !(superClass.getURI().equals("http://schema.org/MediaObject"))) {
@@ -338,6 +343,8 @@ public class WebVocabularyParser {
                 final Statement rangeStmt = property.getProperty(RDFS.range);
                 final String propertyName = (String) getPrefixedName(property);
                 final Object rangeType = getPrefixedName(rangeStmt != null ? rangeStmt.getObject().asResource() : null);
+                final boolean isSimpleRangeType = isSimpleRange(rangeType); // detect simple range property such as String, date, year, etc.
+                final boolean isFunctionalProperty = property.hasProperty(RDF.type, OWL.FunctionalProperty); // check if functional property is  "owl:FunctionalProperty"
                 final Map<String, Object> propertySchema = new LinkedHashMap<>();
 
                 propertySchema.put(PROPERTY, propertyName);
@@ -345,6 +352,7 @@ public class WebVocabularyParser {
                 propertySchema.put(DOMAIN, getDomainName(property));
                 propertySchema.put(DESCRIPTION, getDescription(property));
                 propertySchema.put(DEPRECATED, isDeprecated(property)); // If property is Deprecated then mark flag it for XSD annotation
+                propertySchema.put(LIST, !isFunctionalProperty && !isSimpleRangeType); // if the owl:FunctionalProperty is present it is not List else it is a List
                 allProperties.add(propertySchema);
 
             }
@@ -504,5 +512,16 @@ public class WebVocabularyParser {
                 .orElse("");
 
         return DEPRECATED.equalsIgnoreCase(termStatus);
+    }
+
+    // Method to avoid adding the simple property without "owl:FunctionalProperty", as list
+    private boolean isSimpleRange(final Object rangeTypeObj) {
+        if (!(rangeTypeObj instanceof String s)) return false;
+
+        return switch (s) {
+            case "string", "anyURI", "dateTime", "date", "boolean",
+                    "integer", "float", "gYear", "langString" -> true;
+            default -> false;
+        };
     }
 }

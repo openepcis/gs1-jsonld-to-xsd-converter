@@ -108,7 +108,7 @@ public class XSDGenerator {
             final String xsdType = getXsdType(property);
 
             if (LANG_STRING.equalsIgnoreCase(xsdType)) {
-                // If the property is of type langString, then create a complex type with simple content
+                // If the property is of type langString, reference the LangString complex type
                 element.setAttribute("type", "LangString");
                 element.setAttribute("maxOccurs", "unbounded");
                 element.setAttribute("minOccurs", "0");
@@ -128,6 +128,12 @@ public class XSDGenerator {
                 element.appendChild(annComplexType);
             } else {
                 element.setAttribute("type", xsdType);
+            }
+
+            // when list=true, allow multiple occurrences; otherwise keep default 1..1
+            if (property.isList()) {
+                element.setAttribute("minOccurs", "0");
+                element.setAttribute("maxOccurs", "unbounded");
             }
 
             // If deprecated property then add the additional annotation with documentation

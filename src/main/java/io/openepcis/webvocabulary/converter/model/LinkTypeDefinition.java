@@ -13,4 +13,5 @@ public class LinkTypeDefinition {
     private String description;
     private String type;
     private boolean deprecated;
+    private boolean list;
 }

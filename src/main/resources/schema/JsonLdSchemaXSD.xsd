@@ -44,8 +44,8 @@
             <xsd:documentation xml:lang="en">Details of an allergen for a product.</xsd:documentation>
         </xsd:annotation>
         <xsd:sequence>
-            <xsd:element name="allergenLevelOfContainmentCode" type="LevelOfContainmentCode"/>
-            <xsd:element name="allergenType" type="AllergenTypeCode"/>
+            <xsd:element maxOccurs="unbounded" minOccurs="0" name="allergenLevelOfContainmentCode" type="LevelOfContainmentCode"/>
+            <xsd:element maxOccurs="unbounded" minOccurs="0" name="allergenType" type="AllergenTypeCode"/>
         </xsd:sequence>
         <xsd:attribute name="id" type="xsd:anyURI"/>
     </xsd:complexType>
@@ -59,7 +59,7 @@
             <xsd:element maxOccurs="unbounded" minOccurs="0" name="authenticitySecurityFeatureInstructions" type="LangString"/>
             <xsd:element name="authenticitySecurityFeatureInstructionsURL" type="xsd:anyURI"/>
             <xsd:element name="authenticitySecurityFeatureRegularExpression" type="xsd:string"/>
-            <xsd:element name="authenticitySecurityFeatureType" type="SecurityMarking"/>
+            <xsd:element maxOccurs="unbounded" minOccurs="0" name="authenticitySecurityFeatureType" type="SecurityMarking"/>
             <xsd:element name="authenticitySecurityFeatureValue" type="xsd:string"/>
         </xsd:sequence>
         <xsd:attribute name="id" type="xsd:anyURI"/>
@@ -70,7 +70,7 @@
         </xsd:annotation>
         <xsd:sequence>
             <xsd:element name="awardPrizeCode" type="xsd:string"/>
-            <xsd:element name="awardPrizeCountryCode" type="Country"/>
+            <xsd:element maxOccurs="unbounded" minOccurs="0" name="awardPrizeCountryCode" type="Country"/>
             <xsd:element maxOccurs="unbounded" minOccurs="0" name="awardPrizeDescription" type="LangString"/>
             <xsd:element maxOccurs="unbounded" minOccurs="0" name="awardPrizeJury" type="LangString"/>
             <xsd:element maxOccurs="unbounded" minOccurs="0" name="awardPrizeName" type="LangString"/>
@@ -87,10 +87,10 @@
                 <xsd:sequence>
                     <xsd:element maxOccurs="unbounded" minOccurs="0" name="alcoholicBeverageSubregion" type="LangString"/>
                     <xsd:element name="beverageVintage" type="xsd:string"/>
-                    <xsd:element name="isCarbonated" type="NonbinaryLogicCode"/>
-                    <xsd:element name="isDecaffeinated" type="NonbinaryLogicCode"/>
-                    <xsd:element name="isFromConcentrate" type="NonbinaryLogicCode"/>
-                    <xsd:element name="isVintage" type="NonbinaryLogicCode"/>
+                    <xsd:element maxOccurs="unbounded" minOccurs="0" name="isCarbonated" type="NonbinaryLogicCode"/>
+                    <xsd:element maxOccurs="unbounded" minOccurs="0" name="isDecaffeinated" type="NonbinaryLogicCode"/>
+                    <xsd:element maxOccurs="unbounded" minOccurs="0" name="isFromConcentrate" type="NonbinaryLogicCode"/>
+                    <xsd:element maxOccurs="unbounded" minOccurs="0" name="isVintage" type="NonbinaryLogicCode"/>
                     <xsd:element name="percentageOfAlcoholByVolume" type="xsd:float"/>
                     <xsd:element maxOccurs="unbounded" minOccurs="0" name="vintner" type="LangString"/>
                 </xsd:sequence>
@@ -113,16 +113,16 @@
         </xsd:annotation>
         <xsd:sequence>
             <xsd:element maxOccurs="unbounded" minOccurs="0" name="certificationAgency" type="LangString"/>
-            <xsd:element name="certificationAgencyURL" type="Organization"/>
+            <xsd:element maxOccurs="unbounded" minOccurs="0" name="certificationAgencyURL" type="Organization"/>
             <xsd:element name="certificationAuditDate" type="xsd:date"/>
             <xsd:element name="certificationEndDate" type="xsd:date"/>
             <xsd:element name="certificationIdentification" type="xsd:string"/>
             <xsd:element maxOccurs="unbounded" minOccurs="0" name="certificationStandard" type="LangString"/>
             <xsd:element name="certificationStartDate" type="xsd:date"/>
             <xsd:element maxOccurs="unbounded" minOccurs="0" name="certificationStatement" type="LangString"/>
-            <xsd:element name="certificationStatus" type="CertificationStatus"/>
-            <xsd:element name="certificationSubject" type="xsd:anyType"/>
-            <xsd:element name="certificationType" type="xsd:anyType"/>
+            <xsd:element maxOccurs="unbounded" minOccurs="0" name="certificationStatus" type="CertificationStatus"/>
+            <xsd:element maxOccurs="unbounded" minOccurs="0" name="certificationSubject" type="xsd:anyType"/>
+            <xsd:element maxOccurs="unbounded" minOccurs="0" name="certificationType" type="xsd:anyType"/>
             <xsd:element name="certificationURI" type="xsd:anyURI"/>
             <xsd:element maxOccurs="unbounded" minOccurs="0" name="certificationValue" type="LangString"/>
             <xsd:element name="initialCertificationDate" type="xsd:date"/>
@@ -138,8 +138,8 @@
                 <xsd:sequence>
                     <xsd:element maxOccurs="unbounded" minOccurs="0" name="clothingCut" type="LangString"/>
                     <xsd:element maxOccurs="unbounded" minOccurs="0" name="collarType" type="LangString"/>
-                    <xsd:element name="isMaternity" type="NonbinaryLogicCode"/>
-                    <xsd:element name="textileMaterial" type="TextileMaterialDetails"/>
+                    <xsd:element maxOccurs="unbounded" minOccurs="0" name="isMaternity" type="NonbinaryLogicCode"/>
+                    <xsd:element maxOccurs="unbounded" minOccurs="0" name="textileMaterial" type="TextileMaterialDetails"/>
                 </xsd:sequence>
             </xsd:extension>
         </xsd:complexContent>
@@ -184,7 +184,7 @@
             <xsd:documentation xml:lang="en">A set of diet type code details (diet type code and diet type sub code) for the product.</xsd:documentation>
         </xsd:annotation>
         <xsd:sequence>
-            <xsd:element name="dietType" type="DietTypeCode"/>
+            <xsd:element maxOccurs="unbounded" minOccurs="0" name="dietType" type="DietTypeCode"/>
             <xsd:element maxOccurs="unbounded" minOccurs="0" name="dietTypeSubcode" type="LangString"/>
         </xsd:sequence>
         <xsd:attribute name="id" type="xsd:anyURI"/>
@@ -195,26 +195,26 @@
         </xsd:annotation>
         <xsd:sequence>
             <xsd:element name="discountRepeatsPerMultipleMinimum" type="xsd:boolean"/>
-            <xsd:element name="discountType" type="DiscountTypeCode"/>
-            <xsd:element name="eligibleTradeChannel" type="TradeChannelCode"/>
-            <xsd:element name="exactDiscountAmount" type="PriceSpecification"/>
+            <xsd:element maxOccurs="unbounded" minOccurs="0" name="discountType" type="DiscountTypeCode"/>
+            <xsd:element maxOccurs="unbounded" minOccurs="0" name="eligibleTradeChannel" type="TradeChannelCode"/>
+            <xsd:element maxOccurs="unbounded" minOccurs="0" name="exactDiscountAmount" type="PriceSpecification"/>
             <xsd:element name="exactDiscountPercentage" type="xsd:float"/>
             <xsd:element maxOccurs="unbounded" minOccurs="0" name="exclusionDescription" type="LangString"/>
             <xsd:element name="isOnlyAvailableThroughRetailer" type="xsd:boolean"/>
             <xsd:element name="isOnlyWithMailingListSignup" type="xsd:boolean"/>
-            <xsd:element name="isOnlyWithPaymentCard" type="PaymentMethod"/>
+            <xsd:element maxOccurs="unbounded" minOccurs="0" name="isOnlyWithPaymentCard" type="PaymentMethod"/>
             <xsd:element name="isOnlyWithRetailerLoyaltyCard" type="xsd:boolean"/>
             <xsd:element name="isOnlyWithRetailerPaymentCard" type="xsd:boolean"/>
             <xsd:element name="isPromoterExclusiveOffer" type="xsd:boolean"/>
-            <xsd:element name="maximumDiscountAmount" type="PriceSpecification"/>
+            <xsd:element maxOccurs="unbounded" minOccurs="0" name="maximumDiscountAmount" type="PriceSpecification"/>
             <xsd:element name="maximumDiscountPercentage" type="xsd:float"/>
             <xsd:element name="maximumQualifyingItems" type="xsd:integer"/>
-            <xsd:element name="maximumQualifyingSpend" type="PriceSpecification"/>
-            <xsd:element name="minimumDiscountAmount" type="PriceSpecification"/>
+            <xsd:element maxOccurs="unbounded" minOccurs="0" name="maximumQualifyingSpend" type="PriceSpecification"/>
+            <xsd:element maxOccurs="unbounded" minOccurs="0" name="minimumDiscountAmount" type="PriceSpecification"/>
             <xsd:element name="minimumDiscountPercentage" type="xsd:float"/>
             <xsd:element name="minimumQualifyingItems" type="xsd:integer"/>
-            <xsd:element name="minimumQualifyingSpend" type="PriceSpecification"/>
-            <xsd:element name="offerRedemptionType" type="OfferRedemptionTypeCode"/>
+            <xsd:element maxOccurs="unbounded" minOccurs="0" name="minimumQualifyingSpend" type="PriceSpecification"/>
+            <xsd:element maxOccurs="unbounded" minOccurs="0" name="offerRedemptionType" type="OfferRedemptionTypeCode"/>
             <xsd:element maxOccurs="unbounded" minOccurs="0" name="offerRestrictionDescription" type="LangString"/>
             <xsd:element maxOccurs="unbounded" minOccurs="0" name="qualifyingBrandName" type="LangString"/>
             <xsd:element name="qualifyingGPCs" type="xsd:string"/>
@@ -234,13 +234,13 @@
         </xsd:annotation>
         <xsd:sequence>
             <xsd:element name="convenienceLevelPercent" type="xsd:float"/>
-            <xsd:element name="manufacturerPreparationCode" type="PreparationTypeCode"/>
-            <xsd:element name="maximumOptimumConsumptionTemperature" type="QuantitativeValue"/>
-            <xsd:element name="minimumOptimumConsumptionTemperature" type="QuantitativeValue"/>
-            <xsd:element name="preparationCode" type="PreparationTypeCode"/>
+            <xsd:element maxOccurs="unbounded" minOccurs="0" name="manufacturerPreparationCode" type="PreparationTypeCode"/>
+            <xsd:element maxOccurs="unbounded" minOccurs="0" name="maximumOptimumConsumptionTemperature" type="QuantitativeValue"/>
+            <xsd:element maxOccurs="unbounded" minOccurs="0" name="minimumOptimumConsumptionTemperature" type="QuantitativeValue"/>
+            <xsd:element maxOccurs="unbounded" minOccurs="0" name="preparationCode" type="PreparationTypeCode"/>
             <xsd:element maxOccurs="unbounded" minOccurs="0" name="preparationConsumptionPrecautions" type="LangString"/>
             <xsd:element maxOccurs="unbounded" minOccurs="0" name="preparationInstructions" type="LangString"/>
-            <xsd:element name="yield" type="ProductYieldDetails"/>
+            <xsd:element maxOccurs="unbounded" minOccurs="0" name="yield" type="ProductYieldDetails"/>
         </xsd:sequence>
         <xsd:attribute name="id" type="xsd:anyURI"/>
     </xsd:complexType>
@@ -265,80 +265,80 @@
                     <xsd:element maxOccurs="unbounded" minOccurs="0" name="allergenSpecificationAgency" type="LangString"/>
                     <xsd:element maxOccurs="unbounded" minOccurs="0" name="allergenSpecificationName" type="LangString"/>
                     <xsd:element maxOccurs="unbounded" minOccurs="0" name="allergenStatement" type="LangString"/>
-                    <xsd:element name="biotinPerNutrientBasis" type="NutritionMeasurementType"/>
-                    <xsd:element name="calciumPerNutrientBasis" type="NutritionMeasurementType"/>
-                    <xsd:element name="carbohydratesPerNutrientBasis" type="NutritionMeasurementType"/>
-                    <xsd:element name="chloridePerNutrientBasis" type="NutritionMeasurementType"/>
-                    <xsd:element name="cholesterolPerNutrientBasis" type="NutritionMeasurementType"/>
-                    <xsd:element name="chromiumPerNutrientBasis" type="NutritionMeasurementType"/>
-                    <xsd:element name="copperPerNutrientBasis" type="NutritionMeasurementType"/>
-                    <xsd:element name="dietCode" type="DietTypeCodeDetails"/>
+                    <xsd:element maxOccurs="unbounded" minOccurs="0" name="biotinPerNutrientBasis" type="NutritionMeasurementType"/>
+                    <xsd:element maxOccurs="unbounded" minOccurs="0" name="calciumPerNutrientBasis" type="NutritionMeasurementType"/>
+                    <xsd:element maxOccurs="unbounded" minOccurs="0" name="carbohydratesPerNutrientBasis" type="NutritionMeasurementType"/>
+                    <xsd:element maxOccurs="unbounded" minOccurs="0" name="chloridePerNutrientBasis" type="NutritionMeasurementType"/>
+                    <xsd:element maxOccurs="unbounded" minOccurs="0" name="cholesterolPerNutrientBasis" type="NutritionMeasurementType"/>
+                    <xsd:element maxOccurs="unbounded" minOccurs="0" name="chromiumPerNutrientBasis" type="NutritionMeasurementType"/>
+                    <xsd:element maxOccurs="unbounded" minOccurs="0" name="copperPerNutrientBasis" type="NutritionMeasurementType"/>
+                    <xsd:element maxOccurs="unbounded" minOccurs="0" name="dietCode" type="DietTypeCodeDetails"/>
                     <xsd:element maxOccurs="unbounded" minOccurs="0" name="dietTypeDescription" type="LangString"/>
                     <xsd:element name="drainedWeight" type="QuantitativeValue"/>
-                    <xsd:element name="energyFromFatPerNutrientBasis" type="NutritionMeasurementType"/>
-                    <xsd:element name="energyPerNutrientBasis" type="NutritionMeasurementType"/>
-                    <xsd:element name="fatPerNutrientBasis" type="NutritionMeasurementType"/>
-                    <xsd:element name="fibrePerNutrientBasis" type="NutritionMeasurementType"/>
-                    <xsd:element name="fluoridePerNutrientBasis" type="NutritionMeasurementType"/>
-                    <xsd:element name="folicAcidPerNutrientBasis" type="NutritionMeasurementType"/>
-                    <xsd:element name="foodBeverageRefrigerationClaim" type="FoodBeverageRefrigerationClaimCode"/>
-                    <xsd:element name="foodBeverageTargetUse" type="FoodBeverageTargetUseCode"/>
-                    <xsd:element name="geneticallyModifiedDeclaration" type="LevelOfContainmentCode"/>
-                    <xsd:element name="hasAllergen" type="AllergenDetails"/>
-                    <xsd:element name="ingredient" type="FoodBeverageTobaccoIngredientDetails"/>
+                    <xsd:element maxOccurs="unbounded" minOccurs="0" name="energyFromFatPerNutrientBasis" type="NutritionMeasurementType"/>
+                    <xsd:element maxOccurs="unbounded" minOccurs="0" name="energyPerNutrientBasis" type="NutritionMeasurementType"/>
+                    <xsd:element maxOccurs="unbounded" minOccurs="0" name="fatPerNutrientBasis" type="NutritionMeasurementType"/>
+                    <xsd:element maxOccurs="unbounded" minOccurs="0" name="fibrePerNutrientBasis" type="NutritionMeasurementType"/>
+                    <xsd:element maxOccurs="unbounded" minOccurs="0" name="fluoridePerNutrientBasis" type="NutritionMeasurementType"/>
+                    <xsd:element maxOccurs="unbounded" minOccurs="0" name="folicAcidPerNutrientBasis" type="NutritionMeasurementType"/>
+                    <xsd:element maxOccurs="unbounded" minOccurs="0" name="foodBeverageRefrigerationClaim" type="FoodBeverageRefrigerationClaimCode"/>
+                    <xsd:element maxOccurs="unbounded" minOccurs="0" name="foodBeverageTargetUse" type="FoodBeverageTargetUseCode"/>
+                    <xsd:element maxOccurs="unbounded" minOccurs="0" name="geneticallyModifiedDeclaration" type="LevelOfContainmentCode"/>
+                    <xsd:element maxOccurs="unbounded" minOccurs="0" name="hasAllergen" type="AllergenDetails"/>
+                    <xsd:element maxOccurs="unbounded" minOccurs="0" name="ingredient" type="FoodBeverageTobaccoIngredientDetails"/>
                     <xsd:element maxOccurs="unbounded" minOccurs="0" name="ingredientOfConcern" type="LangString"/>
                     <xsd:element maxOccurs="unbounded" minOccurs="0" name="ingredientStatement" type="LangString"/>
-                    <xsd:element name="iodinePerNutrientBasis" type="NutritionMeasurementType"/>
-                    <xsd:element name="ironPerNutrientBasis" type="NutritionMeasurementType"/>
-                    <xsd:element name="irradiatedCode" type="NonbinaryLogicCode"/>
-                    <xsd:element name="isInstant" type="NonbinaryLogicCode"/>
-                    <xsd:element name="isSliced" type="NonbinaryLogicCode"/>
+                    <xsd:element maxOccurs="unbounded" minOccurs="0" name="iodinePerNutrientBasis" type="NutritionMeasurementType"/>
+                    <xsd:element maxOccurs="unbounded" minOccurs="0" name="ironPerNutrientBasis" type="NutritionMeasurementType"/>
+                    <xsd:element maxOccurs="unbounded" minOccurs="0" name="irradiatedCode" type="NonbinaryLogicCode"/>
+                    <xsd:element maxOccurs="unbounded" minOccurs="0" name="isInstant" type="NonbinaryLogicCode"/>
+                    <xsd:element maxOccurs="unbounded" minOccurs="0" name="isSliced" type="NonbinaryLogicCode"/>
                     <xsd:element name="juiceContentPercent" type="xsd:float"/>
-                    <xsd:element name="magnesiumPerNutrientBasis" type="NutritionMeasurementType"/>
-                    <xsd:element name="manganesePerNutrientBasis" type="NutritionMeasurementType"/>
-                    <xsd:element name="molybdenumPerNutrientBasis" type="NutritionMeasurementType"/>
-                    <xsd:element name="monounsaturatedFatPerNutrientBasis" type="NutritionMeasurementType"/>
-                    <xsd:element name="niacinPerNutrientBasis" type="NutritionMeasurementType"/>
+                    <xsd:element maxOccurs="unbounded" minOccurs="0" name="magnesiumPerNutrientBasis" type="NutritionMeasurementType"/>
+                    <xsd:element maxOccurs="unbounded" minOccurs="0" name="manganesePerNutrientBasis" type="NutritionMeasurementType"/>
+                    <xsd:element maxOccurs="unbounded" minOccurs="0" name="molybdenumPerNutrientBasis" type="NutritionMeasurementType"/>
+                    <xsd:element maxOccurs="unbounded" minOccurs="0" name="monounsaturatedFatPerNutrientBasis" type="NutritionMeasurementType"/>
+                    <xsd:element maxOccurs="unbounded" minOccurs="0" name="niacinPerNutrientBasis" type="NutritionMeasurementType"/>
                     <xsd:element name="numberOfServingsPerPackage" type="xsd:float"/>
-                    <xsd:element name="numberOfServingsPerPackageMeasurementPrecision" type="MeasurementPrecisionCode"/>
+                    <xsd:element maxOccurs="unbounded" minOccurs="0" name="numberOfServingsPerPackageMeasurementPrecision" type="MeasurementPrecisionCode"/>
                     <xsd:element maxOccurs="unbounded" minOccurs="0" name="numberOfServingsRangeDescription" type="LangString"/>
-                    <xsd:element name="nutrientBasisQuantity" type="QuantitativeValue"/>
-                    <xsd:element name="nutrientBasisQuantityType" type="NutrientBasisQuantityCode"/>
-                    <xsd:element name="nutrientMeasurementPrecision" type="MeasurementPrecisionCode"/>
-                    <xsd:element name="nutritionalClaim" type="NutritionalClaimTypeCode"/>
+                    <xsd:element maxOccurs="unbounded" minOccurs="0" name="nutrientBasisQuantity" type="QuantitativeValue"/>
+                    <xsd:element maxOccurs="unbounded" minOccurs="0" name="nutrientBasisQuantityType" type="NutrientBasisQuantityCode"/>
+                    <xsd:element maxOccurs="unbounded" minOccurs="0" name="nutrientMeasurementPrecision" type="MeasurementPrecisionCode"/>
+                    <xsd:element maxOccurs="unbounded" minOccurs="0" name="nutritionalClaim" type="NutritionalClaimTypeCode"/>
                     <xsd:element maxOccurs="unbounded" minOccurs="0" name="nutritionalClaimStatement" type="LangString"/>
-                    <xsd:element name="packagingMarkedDietAllergenType" type="PackagingMarkedDietAllergenCode"/>
-                    <xsd:element name="packagingMarkedFreeFrom" type="PackagingMarkedFreeFromCode"/>
-                    <xsd:element name="pantothenicAcidPerNutrientBasis" type="NutritionMeasurementType"/>
-                    <xsd:element name="phosphorusPerNutrientBasis" type="NutritionMeasurementType"/>
-                    <xsd:element name="polyolsPerNutrientBasis" type="NutritionMeasurementType"/>
-                    <xsd:element name="polyunsaturatedFatPerNutrientBasis" type="NutritionMeasurementType"/>
-                    <xsd:element name="potassiumPerNutrientBasis" type="NutritionMeasurementType"/>
-                    <xsd:element name="preparationInformation" type="FoodAndBeveragePreparationInformation"/>
-                    <xsd:element name="preservationTechnique" type="PreservationTechniqueCode"/>
-                    <xsd:element name="proteinPerNutrientBasis" type="NutritionMeasurementType"/>
-                    <xsd:element name="reheatingClaim" type="NonbinaryLogicCode"/>
-                    <xsd:element name="riboflavinPerNutrientBasis" type="NutritionMeasurementType"/>
-                    <xsd:element name="saltPerNutrientBasis" type="NutritionMeasurementType"/>
-                    <xsd:element name="saturatedFatPerNutrientBasis" type="NutritionMeasurementType"/>
-                    <xsd:element name="seleniumPerNutrientBasis" type="NutritionMeasurementType"/>
-                    <xsd:element name="servingSize" type="QuantitativeValue"/>
+                    <xsd:element maxOccurs="unbounded" minOccurs="0" name="packagingMarkedDietAllergenType" type="PackagingMarkedDietAllergenCode"/>
+                    <xsd:element maxOccurs="unbounded" minOccurs="0" name="packagingMarkedFreeFrom" type="PackagingMarkedFreeFromCode"/>
+                    <xsd:element maxOccurs="unbounded" minOccurs="0" name="pantothenicAcidPerNutrientBasis" type="NutritionMeasurementType"/>
+                    <xsd:element maxOccurs="unbounded" minOccurs="0" name="phosphorusPerNutrientBasis" type="NutritionMeasurementType"/>
+                    <xsd:element maxOccurs="unbounded" minOccurs="0" name="polyolsPerNutrientBasis" type="NutritionMeasurementType"/>
+                    <xsd:element maxOccurs="unbounded" minOccurs="0" name="polyunsaturatedFatPerNutrientBasis" type="NutritionMeasurementType"/>
+                    <xsd:element maxOccurs="unbounded" minOccurs="0" name="potassiumPerNutrientBasis" type="NutritionMeasurementType"/>
+                    <xsd:element maxOccurs="unbounded" minOccurs="0" name="preparationInformation" type="FoodAndBeveragePreparationInformation"/>
+                    <xsd:element maxOccurs="unbounded" minOccurs="0" name="preservationTechnique" type="PreservationTechniqueCode"/>
+                    <xsd:element maxOccurs="unbounded" minOccurs="0" name="proteinPerNutrientBasis" type="NutritionMeasurementType"/>
+                    <xsd:element maxOccurs="unbounded" minOccurs="0" name="reheatingClaim" type="NonbinaryLogicCode"/>
+                    <xsd:element maxOccurs="unbounded" minOccurs="0" name="riboflavinPerNutrientBasis" type="NutritionMeasurementType"/>
+                    <xsd:element maxOccurs="unbounded" minOccurs="0" name="saltPerNutrientBasis" type="NutritionMeasurementType"/>
+                    <xsd:element maxOccurs="unbounded" minOccurs="0" name="saturatedFatPerNutrientBasis" type="NutritionMeasurementType"/>
+                    <xsd:element maxOccurs="unbounded" minOccurs="0" name="seleniumPerNutrientBasis" type="NutritionMeasurementType"/>
+                    <xsd:element maxOccurs="unbounded" minOccurs="0" name="servingSize" type="QuantitativeValue"/>
                     <xsd:element maxOccurs="unbounded" minOccurs="0" name="servingSizeDescription" type="LangString"/>
                     <xsd:element maxOccurs="unbounded" minOccurs="0" name="servingSuggestion" type="LangString"/>
-                    <xsd:element name="sodiumPerNutrientBasis" type="NutritionMeasurementType"/>
-                    <xsd:element name="sourceAnimal" type="SourceAnimalCode"/>
-                    <xsd:element name="starchPerNutrientBasis" type="NutritionMeasurementType"/>
-                    <xsd:element name="sugarsPerNutrientBasis" type="NutritionMeasurementType"/>
-                    <xsd:element name="thiaminPerNutrientBasis" type="NutritionMeasurementType"/>
-                    <xsd:element name="transFatPerNutrientBasis" type="NutritionMeasurementType"/>
-                    <xsd:element name="vitaminAPerNutrientBasis" type="NutritionMeasurementType"/>
-                    <xsd:element name="vitaminB12PerNutrientBasis" type="NutritionMeasurementType"/>
-                    <xsd:element name="vitaminB6PerNutrientBasis" type="NutritionMeasurementType"/>
-                    <xsd:element name="vitaminCPerNutrientBasis" type="NutritionMeasurementType"/>
-                    <xsd:element name="vitaminDPerNutrientBasis" type="NutritionMeasurementType"/>
-                    <xsd:element name="vitaminEPerNutrientBasis" type="NutritionMeasurementType"/>
-                    <xsd:element name="vitaminKPerNutrientBasis" type="NutritionMeasurementType"/>
-                    <xsd:element name="zincPerNutrientBasis" type="NutritionMeasurementType"/>
+                    <xsd:element maxOccurs="unbounded" minOccurs="0" name="sodiumPerNutrientBasis" type="NutritionMeasurementType"/>
+                    <xsd:element maxOccurs="unbounded" minOccurs="0" name="sourceAnimal" type="SourceAnimalCode"/>
+                    <xsd:element maxOccurs="unbounded" minOccurs="0" name="starchPerNutrientBasis" type="NutritionMeasurementType"/>
+                    <xsd:element maxOccurs="unbounded" minOccurs="0" name="sugarsPerNutrientBasis" type="NutritionMeasurementType"/>
+                    <xsd:element maxOccurs="unbounded" minOccurs="0" name="thiaminPerNutrientBasis" type="NutritionMeasurementType"/>
+                    <xsd:element maxOccurs="unbounded" minOccurs="0" name="transFatPerNutrientBasis" type="NutritionMeasurementType"/>
+                    <xsd:element maxOccurs="unbounded" minOccurs="0" name="vitaminAPerNutrientBasis" type="NutritionMeasurementType"/>
+                    <xsd:element maxOccurs="unbounded" minOccurs="0" name="vitaminB12PerNutrientBasis" type="NutritionMeasurementType"/>
+                    <xsd:element maxOccurs="unbounded" minOccurs="0" name="vitaminB6PerNutrientBasis" type="NutritionMeasurementType"/>
+                    <xsd:element maxOccurs="unbounded" minOccurs="0" name="vitaminCPerNutrientBasis" type="NutritionMeasurementType"/>
+                    <xsd:element maxOccurs="unbounded" minOccurs="0" name="vitaminDPerNutrientBasis" type="NutritionMeasurementType"/>
+                    <xsd:element maxOccurs="unbounded" minOccurs="0" name="vitaminEPerNutrientBasis" type="NutritionMeasurementType"/>
+                    <xsd:element maxOccurs="unbounded" minOccurs="0" name="vitaminKPerNutrientBasis" type="NutritionMeasurementType"/>
+                    <xsd:element maxOccurs="unbounded" minOccurs="0" name="zincPerNutrientBasis" type="NutritionMeasurementType"/>
                 </xsd:sequence>
             </xsd:extension>
         </xsd:complexContent>
@@ -350,9 +350,9 @@
         <xsd:complexContent>
             <xsd:extension base="WearableProduct">
                 <xsd:sequence>
-                    <xsd:element name="footwearFasteningType" type="FootwearFasteningTypeCode"/>
-                    <xsd:element name="footwearUpperType" type="UpperTypeCode"/>
-                    <xsd:element name="upperMaterialType" type="TextileMaterialDetails"/>
+                    <xsd:element maxOccurs="unbounded" minOccurs="0" name="footwearFasteningType" type="FootwearFasteningTypeCode"/>
+                    <xsd:element maxOccurs="unbounded" minOccurs="0" name="footwearUpperType" type="UpperTypeCode"/>
+                    <xsd:element maxOccurs="unbounded" minOccurs="0" name="upperMaterialType" type="TextileMaterialDetails"/>
                 </xsd:sequence>
             </xsd:extension>
         </xsd:complexContent>
@@ -364,11 +364,11 @@
         <xsd:complexContent>
             <xsd:extension base="FoodBeverageTobaccoProduct">
                 <xsd:sequence>
-                    <xsd:element name="isPittedStoned" type="NonbinaryLogicCode"/>
-                    <xsd:element name="isSeedless" type="NonbinaryLogicCode"/>
-                    <xsd:element name="isShelledPeeled" type="NonbinaryLogicCode"/>
-                    <xsd:element name="isWashedReadyToEat" type="NonbinaryLogicCode"/>
-                    <xsd:element name="maturationMethod" type="MaturationMethodCode"/>
+                    <xsd:element maxOccurs="unbounded" minOccurs="0" name="isPittedStoned" type="NonbinaryLogicCode"/>
+                    <xsd:element maxOccurs="unbounded" minOccurs="0" name="isSeedless" type="NonbinaryLogicCode"/>
+                    <xsd:element maxOccurs="unbounded" minOccurs="0" name="isShelledPeeled" type="NonbinaryLogicCode"/>
+                    <xsd:element maxOccurs="unbounded" minOccurs="0" name="isWashedReadyToEat" type="NonbinaryLogicCode"/>
+                    <xsd:element maxOccurs="unbounded" minOccurs="0" name="maturationMethod" type="MaturationMethodCode"/>
                 </xsd:sequence>
             </xsd:extension>
         </xsd:complexContent>
@@ -408,7 +408,7 @@
         <xsd:sequence>
             <xsd:element name="locationID" type="xsd:string"/>
             <xsd:element name="locationID_Qualifier" type="xsd:string"/>
-            <xsd:element name="locationID_Type" type="LocationID_Type"/>
+            <xsd:element maxOccurs="unbounded" minOccurs="0" name="locationID_Type" type="LocationID_Type"/>
             <xsd:element name="locationID_URI" type="xsd:anyURI"/>
         </xsd:sequence>
         <xsd:attribute name="id" type="xsd:anyURI"/>
@@ -420,7 +420,7 @@
             </xsd:documentation>
         </xsd:annotation>
         <xsd:sequence>
-            <xsd:element name="locationStatus" type="StatusType"/>
+            <xsd:element maxOccurs="unbounded" minOccurs="0" name="locationStatus" type="StatusType"/>
             <xsd:element name="statusTimestamp" type="xsd:dateTime"/>
         </xsd:sequence>
         <xsd:attribute name="id" type="xsd:anyURI"/>
@@ -432,10 +432,10 @@
         <xsd:complexContent>
             <xsd:extension base="FoodBeverageTobaccoProduct">
                 <xsd:sequence>
-                    <xsd:element name="anatomicalForm" type="AnatomicalFormCode"/>
-                    <xsd:element name="bonelessClaim" type="NonbinaryLogicCode"/>
+                    <xsd:element maxOccurs="unbounded" minOccurs="0" name="anatomicalForm" type="AnatomicalFormCode"/>
+                    <xsd:element maxOccurs="unbounded" minOccurs="0" name="bonelessClaim" type="NonbinaryLogicCode"/>
                     <xsd:element maxOccurs="unbounded" minOccurs="0" name="meatPoultryType" type="LangString"/>
-                    <xsd:element name="minimumMeatPoultryContent" type="QuantitativeValue"/>
+                    <xsd:element maxOccurs="unbounded" minOccurs="0" name="minimumMeatPoultryContent" type="QuantitativeValue"/>
                 </xsd:sequence>
             </xsd:extension>
         </xsd:complexContent>
@@ -447,13 +447,13 @@
         <xsd:complexContent>
             <xsd:extension base="FoodBeverageTobaccoProduct">
                 <xsd:sequence>
-                    <xsd:element name="cheeseFirmness" type="CheeseFirmnessCode"/>
+                    <xsd:element maxOccurs="unbounded" minOccurs="0" name="cheeseFirmness" type="CheeseFirmnessCode"/>
                     <xsd:element maxOccurs="unbounded" minOccurs="0" name="cheeseMaturationPeriodDescription" type="LangString"/>
                     <xsd:element name="fatInMilkContent" type="xsd:float"/>
                     <xsd:element name="fatpercentageInDryMatter" type="xsd:float"/>
-                    <xsd:element name="isHomogenised" type="NonbinaryLogicCode"/>
-                    <xsd:element name="isRindEdible" type="NonbinaryLogicCode"/>
-                    <xsd:element name="sharpnessOfCheese" type="SharpnessOfCheeseCode"/>
+                    <xsd:element maxOccurs="unbounded" minOccurs="0" name="isHomogenised" type="NonbinaryLogicCode"/>
+                    <xsd:element maxOccurs="unbounded" minOccurs="0" name="isRindEdible" type="NonbinaryLogicCode"/>
+                    <xsd:element maxOccurs="unbounded" minOccurs="0" name="sharpnessOfCheese" type="SharpnessOfCheeseCode"/>
                 </xsd:sequence>
             </xsd:extension>
         </xsd:complexContent>
@@ -477,22 +477,22 @@
             </xsd:documentation>
         </xsd:annotation>
         <xsd:sequence>
-            <xsd:element name="acceptedPaymentMethod" type="PaymentMethod"/>
+            <xsd:element maxOccurs="unbounded" minOccurs="0" name="acceptedPaymentMethod" type="PaymentMethod"/>
             <xsd:element name="availabilityEnds" type="xsd:dateTime"/>
             <xsd:element name="availabilityStarts" type="xsd:dateTime"/>
-            <xsd:element name="availableAtOrFrom" type="Place"/>
-            <xsd:element name="eligibleQuantity" type="QuantitativeValue"/>
-            <xsd:element name="eligibleQuantityMaximum" type="QuantitativeValue"/>
-            <xsd:element name="eligibleQuantityMinimum" type="QuantitativeValue"/>
-            <xsd:element name="itemOffered" type="Product"/>
+            <xsd:element maxOccurs="unbounded" minOccurs="0" name="availableAtOrFrom" type="Place"/>
+            <xsd:element maxOccurs="unbounded" minOccurs="0" name="eligibleQuantity" type="QuantitativeValue"/>
+            <xsd:element maxOccurs="unbounded" minOccurs="0" name="eligibleQuantityMaximum" type="QuantitativeValue"/>
+            <xsd:element maxOccurs="unbounded" minOccurs="0" name="eligibleQuantityMinimum" type="QuantitativeValue"/>
+            <xsd:element maxOccurs="unbounded" minOccurs="0" name="itemOffered" type="Product"/>
             <xsd:element maxOccurs="unbounded" minOccurs="0" name="offerDescription" type="LangString"/>
-            <xsd:element name="offerDiscount" type="Discount"/>
-            <xsd:element name="offerRedemptionURL" type="ReferencedFileDetails"/>
+            <xsd:element maxOccurs="unbounded" minOccurs="0" name="offerDiscount" type="Discount"/>
+            <xsd:element maxOccurs="unbounded" minOccurs="0" name="offerRedemptionURL" type="ReferencedFileDetails"/>
             <xsd:element name="paymentTerms" type="xsd:string"/>
-            <xsd:element name="priceSpecification" type="PriceSpecification"/>
-            <xsd:element name="seeker" type="Organization"/>
-            <xsd:element name="seller" type="Organization"/>
-            <xsd:element name="warranty" type="WarrantyPromise"/>
+            <xsd:element maxOccurs="unbounded" minOccurs="0" name="priceSpecification" type="PriceSpecification"/>
+            <xsd:element maxOccurs="unbounded" minOccurs="0" name="seeker" type="Organization"/>
+            <xsd:element maxOccurs="unbounded" minOccurs="0" name="seller" type="Organization"/>
+            <xsd:element maxOccurs="unbounded" minOccurs="0" name="warranty" type="WarrantyPromise"/>
         </xsd:sequence>
         <xsd:attribute name="id" type="xsd:anyURI"/>
     </xsd:complexType>
@@ -513,22 +513,22 @@
             </xsd:documentation>
         </xsd:annotation>
         <xsd:sequence>
-            <xsd:element name="additionalOrganizationID" type="OrganizationID_Details"/>
+            <xsd:element maxOccurs="unbounded" minOccurs="0" name="additionalOrganizationID" type="OrganizationID_Details"/>
             <xsd:element name="additionalOrganizationIdentificationTypeValue" type="xsd:string"/>
-            <xsd:element name="address" type="PostalAddress"/>
-            <xsd:element name="afterHoursContact" type="ContactPoint"/>
-            <xsd:element name="certification" type="CertificationDetails"/>
-            <xsd:element name="contactPoint" type="ContactPoint"/>
+            <xsd:element maxOccurs="unbounded" minOccurs="0" name="address" type="PostalAddress"/>
+            <xsd:element maxOccurs="unbounded" minOccurs="0" name="afterHoursContact" type="ContactPoint"/>
+            <xsd:element maxOccurs="unbounded" minOccurs="0" name="certification" type="CertificationDetails"/>
+            <xsd:element maxOccurs="unbounded" minOccurs="0" name="contactPoint" type="ContactPoint"/>
             <xsd:element maxOccurs="unbounded" minOccurs="0" name="department" type="LangString"/>
-            <xsd:element name="glnType" type="GLN_TypeCode"/>
+            <xsd:element maxOccurs="unbounded" minOccurs="0" name="glnType" type="GLN_TypeCode"/>
             <xsd:element name="globalLocationNumber" type="xsd:string"/>
-            <xsd:element name="hasPrimaryLocation" type="Place"/>
-            <xsd:element name="lesseeOf" type="Place"/>
-            <xsd:element name="lessorFor" type="Place"/>
-            <xsd:element name="location" type="Place"/>
-            <xsd:element name="makesOffer" type="Offer"/>
-            <xsd:element name="managedBy" type="Organization"/>
-            <xsd:element name="manages">
+            <xsd:element maxOccurs="unbounded" minOccurs="0" name="hasPrimaryLocation" type="Place"/>
+            <xsd:element maxOccurs="unbounded" minOccurs="0" name="lesseeOf" type="Place"/>
+            <xsd:element maxOccurs="unbounded" minOccurs="0" name="lessorFor" type="Place"/>
+            <xsd:element maxOccurs="unbounded" minOccurs="0" name="location" type="Place"/>
+            <xsd:element maxOccurs="unbounded" minOccurs="0" name="makesOffer" type="Offer"/>
+            <xsd:element maxOccurs="unbounded" minOccurs="0" name="managedBy" type="Organization"/>
+            <xsd:element maxOccurs="unbounded" minOccurs="0" name="manages">
                 <xsd:complexType>
                     <xsd:choice>
                         <xsd:element name="Organization" type="Organization"/>
@@ -536,12 +536,12 @@
                     </xsd:choice>
                 </xsd:complexType>
             </xsd:element>
-            <xsd:element name="occupies" type="Place"/>
-            <xsd:element name="organizationHistory" type="OrganizationStatusHistory"/>
+            <xsd:element maxOccurs="unbounded" minOccurs="0" name="occupies" type="Place"/>
+            <xsd:element maxOccurs="unbounded" minOccurs="0" name="organizationHistory" type="OrganizationStatusHistory"/>
             <xsd:element maxOccurs="unbounded" minOccurs="0" name="organizationName" type="LangString"/>
-            <xsd:element name="organizationRole" type="OrganizationRoleType"/>
-            <xsd:element name="ownedBy" type="Organization"/>
-            <xsd:element name="owns">
+            <xsd:element maxOccurs="unbounded" minOccurs="0" name="organizationRole" type="OrganizationRoleType"/>
+            <xsd:element maxOccurs="unbounded" minOccurs="0" name="ownedBy" type="Organization"/>
+            <xsd:element maxOccurs="unbounded" minOccurs="0" name="owns">
                 <xsd:complexType>
                     <xsd:choice>
                         <xsd:element name="Organization" type="Organization"/>
@@ -549,13 +549,13 @@
                     </xsd:choice>
                 </xsd:complexType>
             </xsd:element>
-            <xsd:element name="parentOrganization" type="Organization"/>
+            <xsd:element maxOccurs="unbounded" minOccurs="0" name="parentOrganization" type="Organization"/>
             <xsd:element name="partyGLN" type="xsd:string"/>
-            <xsd:element name="replacedByOrganization" type="Organization"/>
-            <xsd:element name="replacedOrganization" type="Organization"/>
-            <xsd:element name="responsibleForLocation" type="Place"/>
-            <xsd:element name="subOrganization" type="Organization"/>
-            <xsd:element name="usesManagedLocation" type="Place"/>
+            <xsd:element maxOccurs="unbounded" minOccurs="0" name="replacedByOrganization" type="Organization"/>
+            <xsd:element maxOccurs="unbounded" minOccurs="0" name="replacedOrganization" type="Organization"/>
+            <xsd:element maxOccurs="unbounded" minOccurs="0" name="responsibleForLocation" type="Place"/>
+            <xsd:element maxOccurs="unbounded" minOccurs="0" name="subOrganization" type="Organization"/>
+            <xsd:element maxOccurs="unbounded" minOccurs="0" name="usesManagedLocation" type="Place"/>
         </xsd:sequence>
         <xsd:attribute name="id" type="xsd:anyURI"/>
     </xsd:complexType>
@@ -569,7 +569,7 @@
         <xsd:sequence>
             <xsd:element name="organizationID" type="xsd:string"/>
             <xsd:element name="organizationID_Qualifier" type="xsd:string"/>
-            <xsd:element name="organizationID_Type" type="OrganizationID_Type"/>
+            <xsd:element maxOccurs="unbounded" minOccurs="0" name="organizationID_Type" type="OrganizationID_Type"/>
             <xsd:element name="organizationID_URI" type="xsd:anyURI"/>
         </xsd:sequence>
         <xsd:attribute name="id" type="xsd:anyURI"/>
@@ -581,7 +581,7 @@
             </xsd:documentation>
         </xsd:annotation>
         <xsd:sequence>
-            <xsd:element name="organizationStatus" type="StatusType"/>
+            <xsd:element maxOccurs="unbounded" minOccurs="0" name="organizationStatus" type="StatusType"/>
             <xsd:element name="statusTimestamp" type="xsd:dateTime"/>
         </xsd:sequence>
         <xsd:attribute name="id" type="xsd:anyURI"/>
@@ -591,13 +591,13 @@
             <xsd:documentation xml:lang="en">Details on packaging for a product for example packaging type (bottle), materials, features, recycling, etc..</xsd:documentation>
         </xsd:annotation>
         <xsd:sequence>
-            <xsd:element name="hasReturnablePackageDeposit" type="ReturnablePackageDepositDetails"/>
-            <xsd:element name="packagingFeature" type="PackagingFeatureCode"/>
-            <xsd:element name="packagingFunction" type="PackagingFunctionCode"/>
-            <xsd:element name="packagingMaterial" type="PackagingMaterialDetails"/>
-            <xsd:element name="packagingRecyclingProcessType" type="PackagingRecyclingProcessTypeCode"/>
-            <xsd:element name="packagingRecyclingScheme" type="PackagingRecyclingSchemeCode"/>
-            <xsd:element name="packagingShape" type="PackagingShapeCode"/>
+            <xsd:element maxOccurs="unbounded" minOccurs="0" name="hasReturnablePackageDeposit" type="ReturnablePackageDepositDetails"/>
+            <xsd:element maxOccurs="unbounded" minOccurs="0" name="packagingFeature" type="PackagingFeatureCode"/>
+            <xsd:element maxOccurs="unbounded" minOccurs="0" name="packagingFunction" type="PackagingFunctionCode"/>
+            <xsd:element maxOccurs="unbounded" minOccurs="0" name="packagingMaterial" type="PackagingMaterialDetails"/>
+            <xsd:element maxOccurs="unbounded" minOccurs="0" name="packagingRecyclingProcessType" type="PackagingRecyclingProcessTypeCode"/>
+            <xsd:element maxOccurs="unbounded" minOccurs="0" name="packagingRecyclingScheme" type="PackagingRecyclingSchemeCode"/>
+            <xsd:element maxOccurs="unbounded" minOccurs="0" name="packagingShape" type="PackagingShapeCode"/>
             <xsd:element name="packagingType" type="xsd:string"/>
         </xsd:sequence>
         <xsd:attribute name="id" type="xsd:anyURI"/>
@@ -607,9 +607,9 @@
             <xsd:documentation xml:lang="en">Information on any material used for packaging.</xsd:documentation>
         </xsd:annotation>
         <xsd:sequence>
-            <xsd:element name="packagingMaterialCompositionQuantity" type="QuantitativeValue"/>
-            <xsd:element name="packagingMaterialThickness" type="QuantitativeValue"/>
-            <xsd:element name="packagingMaterialType" type="PackagingMaterialTypeCode"/>
+            <xsd:element maxOccurs="unbounded" minOccurs="0" name="packagingMaterialCompositionQuantity" type="QuantitativeValue"/>
+            <xsd:element maxOccurs="unbounded" minOccurs="0" name="packagingMaterialThickness" type="QuantitativeValue"/>
+            <xsd:element maxOccurs="unbounded" minOccurs="0" name="packagingMaterialType" type="PackagingMaterialTypeCode"/>
         </xsd:sequence>
         <xsd:attribute name="id" type="xsd:anyURI"/>
     </xsd:complexType>
@@ -618,17 +618,17 @@
             <xsd:documentation xml:lang="en">Entities that have a somewhat fixed, physical location.</xsd:documentation>
         </xsd:annotation>
         <xsd:sequence>
-            <xsd:element name="additionalLocationID" type="LocationID_Details"/>
-            <xsd:element name="address" type="PostalAddress"/>
-            <xsd:element name="afterHoursContact" type="ContactPoint"/>
-            <xsd:element name="baseLocation" type="Place"/>
-            <xsd:element name="certification" type="CertificationDetails"/>
-            <xsd:element name="contactPoint" type="ContactPoint"/>
-            <xsd:element name="containedInPlace" type="Place"/>
-            <xsd:element name="containsPlace" type="Place"/>
+            <xsd:element maxOccurs="unbounded" minOccurs="0" name="additionalLocationID" type="LocationID_Details"/>
+            <xsd:element maxOccurs="unbounded" minOccurs="0" name="address" type="PostalAddress"/>
+            <xsd:element maxOccurs="unbounded" minOccurs="0" name="afterHoursContact" type="ContactPoint"/>
+            <xsd:element maxOccurs="unbounded" minOccurs="0" name="baseLocation" type="Place"/>
+            <xsd:element maxOccurs="unbounded" minOccurs="0" name="certification" type="CertificationDetails"/>
+            <xsd:element maxOccurs="unbounded" minOccurs="0" name="contactPoint" type="ContactPoint"/>
+            <xsd:element maxOccurs="unbounded" minOccurs="0" name="containedInPlace" type="Place"/>
+            <xsd:element maxOccurs="unbounded" minOccurs="0" name="containsPlace" type="Place"/>
             <xsd:element name="digitalAddress" type="xsd:string"/>
             <xsd:element maxOccurs="unbounded" minOccurs="0" name="digitalLocationName" type="LangString"/>
-            <xsd:element name="geo">
+            <xsd:element maxOccurs="unbounded" minOccurs="0" name="geo">
                 <xsd:complexType>
                     <xsd:choice>
                         <xsd:element name="GeoCoordinates" type="GeoCoordinates"/>
@@ -636,23 +636,23 @@
                     </xsd:choice>
                 </xsd:complexType>
             </xsd:element>
-            <xsd:element name="glnType" type="GLN_TypeCode"/>
+            <xsd:element maxOccurs="unbounded" minOccurs="0" name="glnType" type="GLN_TypeCode"/>
             <xsd:element name="globalLocationNumber" type="xsd:string"/>
-            <xsd:element name="leasedFrom" type="Organization"/>
-            <xsd:element name="leasedTo" type="Organization"/>
+            <xsd:element maxOccurs="unbounded" minOccurs="0" name="leasedFrom" type="Organization"/>
+            <xsd:element maxOccurs="unbounded" minOccurs="0" name="leasedTo" type="Organization"/>
             <xsd:element name="locationGLN" type="xsd:string"/>
-            <xsd:element name="locationHistory" type="LocationStatusHistory"/>
-            <xsd:element name="locationRole" type="LocationRoleType"/>
-            <xsd:element name="managedBy" type="Organization"/>
-            <xsd:element name="managedFor" type="Organization"/>
-            <xsd:element name="occupiedBy" type="Organization"/>
-            <xsd:element name="ownedBy" type="Organization"/>
+            <xsd:element maxOccurs="unbounded" minOccurs="0" name="locationHistory" type="LocationStatusHistory"/>
+            <xsd:element maxOccurs="unbounded" minOccurs="0" name="locationRole" type="LocationRoleType"/>
+            <xsd:element maxOccurs="unbounded" minOccurs="0" name="managedBy" type="Organization"/>
+            <xsd:element maxOccurs="unbounded" minOccurs="0" name="managedFor" type="Organization"/>
+            <xsd:element maxOccurs="unbounded" minOccurs="0" name="occupiedBy" type="Organization"/>
+            <xsd:element maxOccurs="unbounded" minOccurs="0" name="ownedBy" type="Organization"/>
             <xsd:element maxOccurs="unbounded" minOccurs="0" name="physicalLocationName" type="LangString"/>
-            <xsd:element name="primaryLocationOf" type="Organization"/>
-            <xsd:element name="relatedOrganization" type="Organization"/>
-            <xsd:element name="replacedByPlace" type="Place"/>
-            <xsd:element name="replacedPlace" type="Place"/>
-            <xsd:element name="responsibleOrganization" type="Organization"/>
+            <xsd:element maxOccurs="unbounded" minOccurs="0" name="primaryLocationOf" type="Organization"/>
+            <xsd:element maxOccurs="unbounded" minOccurs="0" name="relatedOrganization" type="Organization"/>
+            <xsd:element maxOccurs="unbounded" minOccurs="0" name="replacedByPlace" type="Place"/>
+            <xsd:element maxOccurs="unbounded" minOccurs="0" name="replacedPlace" type="Place"/>
+            <xsd:element maxOccurs="unbounded" minOccurs="0" name="responsibleOrganization" type="Organization"/>
         </xsd:sequence>
         <xsd:attribute name="id" type="xsd:anyURI"/>
     </xsd:complexType>
@@ -661,7 +661,7 @@
             <xsd:documentation xml:lang="en">The location at which a particular organization or person may be found or reached.</xsd:documentation>
         </xsd:annotation>
         <xsd:sequence>
-            <xsd:element name="addressCountry" type="Country"/>
+            <xsd:element maxOccurs="unbounded" minOccurs="0" name="addressCountry" type="Country"/>
             <xsd:element maxOccurs="unbounded" minOccurs="0" name="addressLocality" type="LangString"/>
             <xsd:element maxOccurs="unbounded" minOccurs="0" name="addressRegion" type="LangString"/>
             <xsd:element maxOccurs="unbounded" minOccurs="0" name="addressSuburb" type="LangString"/>
@@ -686,9 +686,9 @@
             <xsd:element name="dutyFeeTaxAmount" type="xsd:float"/>
             <xsd:element maxOccurs="unbounded" minOccurs="0" name="dutyFeeTaxDescription" type="LangString"/>
             <xsd:element name="dutyFeeTaxRate" type="xsd:float"/>
-            <xsd:element name="eligibleQuantity" type="QuantitativeValue"/>
-            <xsd:element name="eligibleQuantityMaximum" type="QuantitativeValue"/>
-            <xsd:element name="eligibleQuantityMinimum" type="QuantitativeValue"/>
+            <xsd:element maxOccurs="unbounded" minOccurs="0" name="eligibleQuantity" type="QuantitativeValue"/>
+            <xsd:element maxOccurs="unbounded" minOccurs="0" name="eligibleQuantityMaximum" type="QuantitativeValue"/>
+            <xsd:element maxOccurs="unbounded" minOccurs="0" name="eligibleQuantityMinimum" type="QuantitativeValue"/>
             <xsd:element name="maxPrice" type="xsd:float"/>
             <xsd:element name="minPrice" type="xsd:float"/>
             <xsd:element name="price" type="xsd:float"/>
@@ -705,34 +705,34 @@
             </xsd:documentation>
         </xsd:annotation>
         <xsd:sequence>
-            <xsd:element name="additionalProductClassification" type="AdditionalProductClassificationDetails"/>
+            <xsd:element maxOccurs="unbounded" minOccurs="0" name="additionalProductClassification" type="AdditionalProductClassificationDetails"/>
             <xsd:element maxOccurs="unbounded" minOccurs="0" name="additionalProductDescription" type="LangString"/>
-            <xsd:element name="additive" type="AdditiveDetails"/>
-            <xsd:element name="audioFile" type="ReferencedFileDetails"/>
-            <xsd:element name="authenticity" type="AuthenticityDetails"/>
-            <xsd:element name="awardPrize" type="AwardPrizeDetails"/>
+            <xsd:element maxOccurs="unbounded" minOccurs="0" name="additive" type="AdditiveDetails"/>
+            <xsd:element maxOccurs="unbounded" minOccurs="0" name="audioFile" type="ReferencedFileDetails"/>
+            <xsd:element maxOccurs="unbounded" minOccurs="0" name="authenticity" type="AuthenticityDetails"/>
+            <xsd:element maxOccurs="unbounded" minOccurs="0" name="awardPrize" type="AwardPrizeDetails"/>
             <xsd:element name="bestBeforeDate" type="xsd:date"/>
-            <xsd:element name="brand" type="Brand"/>
-            <xsd:element name="brandOwner" type="Organization"/>
-            <xsd:element name="certification" type="CertificationDetails"/>
-            <xsd:element name="colourCode" type="ColourCodeDetails"/>
+            <xsd:element maxOccurs="unbounded" minOccurs="0" name="brand" type="Brand"/>
+            <xsd:element maxOccurs="unbounded" minOccurs="0" name="brandOwner" type="Organization"/>
+            <xsd:element maxOccurs="unbounded" minOccurs="0" name="certification" type="CertificationDetails"/>
+            <xsd:element maxOccurs="unbounded" minOccurs="0" name="colourCode" type="ColourCodeDetails"/>
             <xsd:element maxOccurs="unbounded" minOccurs="0" name="colourDescription" type="LangString"/>
-            <xsd:element name="consumerHandlingStorage" type="ReferencedFileDetails"/>
+            <xsd:element maxOccurs="unbounded" minOccurs="0" name="consumerHandlingStorage" type="ReferencedFileDetails"/>
             <xsd:element maxOccurs="unbounded" minOccurs="0" name="consumerPackageDisclaimer" type="LangString"/>
             <xsd:element name="consumerProductVariant" type="xsd:string"/>
             <xsd:element maxOccurs="unbounded" minOccurs="0" name="consumerSafetyInformation" type="LangString"/>
-            <xsd:element name="consumerSalesCondition" type="ConsumerSalesConditionsCode"/>
+            <xsd:element maxOccurs="unbounded" minOccurs="0" name="consumerSalesCondition" type="ConsumerSalesConditionsCode"/>
             <xsd:element maxOccurs="unbounded" minOccurs="0" name="consumerStorageInstructions" type="LangString"/>
             <xsd:element maxOccurs="unbounded" minOccurs="0" name="consumerUsageInstructions" type="LangString"/>
-            <xsd:element name="countryOfAssembly" type="Country"/>
-            <xsd:element name="countryOfLastProcessing" type="Country"/>
-            <xsd:element name="countryOfOrigin" type="Country"/>
+            <xsd:element maxOccurs="unbounded" minOccurs="0" name="countryOfAssembly" type="Country"/>
+            <xsd:element maxOccurs="unbounded" minOccurs="0" name="countryOfLastProcessing" type="Country"/>
+            <xsd:element maxOccurs="unbounded" minOccurs="0" name="countryOfOrigin" type="Country"/>
             <xsd:element maxOccurs="unbounded" minOccurs="0" name="countryOfOriginStatement" type="LangString"/>
-            <xsd:element name="customerSupportCentre" type="Organization"/>
-            <xsd:element name="dependentProprietaryProduct" type="Product"/>
+            <xsd:element maxOccurs="unbounded" minOccurs="0" name="customerSupportCentre" type="Organization"/>
+            <xsd:element maxOccurs="unbounded" minOccurs="0" name="dependentProprietaryProduct" type="Product"/>
             <xsd:element maxOccurs="unbounded" minOccurs="0" name="descriptiveSize" type="LangString"/>
             <xsd:element name="dueDate" type="xsd:date"/>
-            <xsd:element name="equivalentProduct" type="Product"/>
+            <xsd:element maxOccurs="unbounded" minOccurs="0" name="equivalentProduct" type="Product"/>
             <xsd:element name="expirationDate" type="xsd:date"/>
             <xsd:element name="expirationDateTime" type="xsd:date"/>
             <xsd:element name="firstFreezeDate" type="xsd:date"/>
@@ -742,7 +742,7 @@
             <xsd:element name="grossArea" type="QuantitativeValue"/>
             <xsd:element name="grossVolume" type="QuantitativeValue"/>
             <xsd:element name="grossWeight" type="QuantitativeValue"/>
-            <xsd:element name="growingMethod" type="GrowingMethodCode"/>
+            <xsd:element maxOccurs="unbounded" minOccurs="0" name="growingMethod" type="GrowingMethodCode"/>
             <xsd:element name="gtin" type="xsd:string"/>
             <xsd:element name="harvestDate" type="xsd:date"/>
             <xsd:element name="harvestDateEnd" type="xsd:date"/>
@@ -751,31 +751,31 @@
             <xsd:element name="hasSerialNumber" type="xsd:string"/>
             <xsd:element name="hasThirdPartyControlledSerialNumber" type="xsd:string"/>
             <xsd:element maxOccurs="unbounded" minOccurs="0" name="healthClaimDescription" type="LangString"/>
-            <xsd:element name="image" type="ReferencedFileDetails"/>
-            <xsd:element name="inPackageDepth" type="QuantitativeValue"/>
-            <xsd:element name="inPackageDiameter" type="QuantitativeValue"/>
-            <xsd:element name="inPackageHeight" type="QuantitativeValue"/>
-            <xsd:element name="inPackageWidth" type="QuantitativeValue"/>
+            <xsd:element maxOccurs="unbounded" minOccurs="0" name="image" type="ReferencedFileDetails"/>
+            <xsd:element maxOccurs="unbounded" minOccurs="0" name="inPackageDepth" type="QuantitativeValue"/>
+            <xsd:element maxOccurs="unbounded" minOccurs="0" name="inPackageDiameter" type="QuantitativeValue"/>
+            <xsd:element maxOccurs="unbounded" minOccurs="0" name="inPackageHeight" type="QuantitativeValue"/>
+            <xsd:element maxOccurs="unbounded" minOccurs="0" name="inPackageWidth" type="QuantitativeValue"/>
             <xsd:element maxOccurs="unbounded" minOccurs="0" name="includedAccessories" type="LangString"/>
-            <xsd:element name="instructionsForUse" type="ReferencedFileDetails"/>
+            <xsd:element maxOccurs="unbounded" minOccurs="0" name="instructionsForUse" type="ReferencedFileDetails"/>
             <xsd:element name="isProductRecalled" type="xsd:boolean"/>
             <xsd:element name="jws" type="xsd:anyURI"/>
-            <xsd:element name="manufacturer" type="Organization"/>
-            <xsd:element name="manufacturersWarranty" type="WarrantyPromise"/>
-            <xsd:element name="manufacturingPlant" type="Organization"/>
+            <xsd:element maxOccurs="unbounded" minOccurs="0" name="manufacturer" type="Organization"/>
+            <xsd:element maxOccurs="unbounded" minOccurs="0" name="manufacturersWarranty" type="WarrantyPromise"/>
+            <xsd:element maxOccurs="unbounded" minOccurs="0" name="manufacturingPlant" type="Organization"/>
             <xsd:element name="massPerUnitArea" type="QuantitativeValue"/>
             <xsd:element name="netArea" type="QuantitativeValue"/>
             <xsd:element name="netContent" type="QuantitativeValue"/>
             <xsd:element name="netWeight" type="QuantitativeValue"/>
-            <xsd:element name="organicClaim" type="OrganicClaimDetails"/>
-            <xsd:element name="outOfPackageDepth" type="QuantitativeValue"/>
-            <xsd:element name="outOfPackageDiameter" type="QuantitativeValue"/>
-            <xsd:element name="outOfPackageHeight" type="QuantitativeValue"/>
-            <xsd:element name="outOfPackageWidth" type="QuantitativeValue"/>
-            <xsd:element name="packaging" type="PackagingDetails"/>
+            <xsd:element maxOccurs="unbounded" minOccurs="0" name="organicClaim" type="OrganicClaimDetails"/>
+            <xsd:element maxOccurs="unbounded" minOccurs="0" name="outOfPackageDepth" type="QuantitativeValue"/>
+            <xsd:element maxOccurs="unbounded" minOccurs="0" name="outOfPackageDiameter" type="QuantitativeValue"/>
+            <xsd:element maxOccurs="unbounded" minOccurs="0" name="outOfPackageHeight" type="QuantitativeValue"/>
+            <xsd:element maxOccurs="unbounded" minOccurs="0" name="outOfPackageWidth" type="QuantitativeValue"/>
+            <xsd:element maxOccurs="unbounded" minOccurs="0" name="packaging" type="PackagingDetails"/>
             <xsd:element name="packagingDate" type="xsd:date"/>
-            <xsd:element name="packagingMarkedLabelAccreditation" type="PackagingMarkedLabelAccreditationCode"/>
-            <xsd:element name="primaryAlternateProduct" type="Product"/>
+            <xsd:element maxOccurs="unbounded" minOccurs="0" name="packagingMarkedLabelAccreditation" type="PackagingMarkedLabelAccreditationCode"/>
+            <xsd:element maxOccurs="unbounded" minOccurs="0" name="primaryAlternateProduct" type="Product"/>
             <xsd:element maxOccurs="unbounded" minOccurs="0" name="productDescription" type="LangString"/>
             <xsd:element maxOccurs="unbounded" minOccurs="0" name="productFeatureBenefit" type="LangString"/>
             <xsd:element maxOccurs="unbounded" minOccurs="0" name="productFormDescription" type="LangString"/>
@@ -793,14 +793,14 @@
             <xsd:element maxOccurs="unbounded" minOccurs="0" name="productionVariantDescription" type="LangString"/>
             <xsd:element name="productionVariantEffectiveDateTime" type="xsd:dateTime"/>
             <xsd:element maxOccurs="unbounded" minOccurs="0" name="provenanceStatement" type="LangString"/>
-            <xsd:element name="referencedFile" type="ReferencedFileDetails"/>
+            <xsd:element maxOccurs="unbounded" minOccurs="0" name="referencedFile" type="ReferencedFileDetails"/>
             <xsd:element maxOccurs="unbounded" minOccurs="0" name="regulatedProductName" type="LangString"/>
-            <xsd:element name="replacedByProduct" type="Product"/>
-            <xsd:element name="replacedProduct" type="Product"/>
+            <xsd:element maxOccurs="unbounded" minOccurs="0" name="replacedByProduct" type="Product"/>
+            <xsd:element maxOccurs="unbounded" minOccurs="0" name="replacedProduct" type="Product"/>
             <xsd:element name="sellByDate" type="xsd:date"/>
-            <xsd:element name="sizeCode" type="SizeCodeDetails"/>
+            <xsd:element maxOccurs="unbounded" minOccurs="0" name="sizeCode" type="SizeCodeDetails"/>
             <xsd:element name="supplierSpecifiedMinimumConsumerStorageDays" type="xsd:integer"/>
-            <xsd:element name="targetMarket" type="TargetMarketDetails"/>
+            <xsd:element maxOccurs="unbounded" minOccurs="0" name="targetMarket" type="TargetMarketDetails"/>
             <xsd:element maxOccurs="unbounded" minOccurs="0" name="variantDescription" type="LangString"/>
             <xsd:element maxOccurs="unbounded" minOccurs="0" name="warningCopyDescription" type="LangString"/>
         </xsd:sequence>
@@ -812,8 +812,8 @@
             </xsd:documentation>
         </xsd:annotation>
         <xsd:sequence>
-            <xsd:element name="productYield" type="QuantitativeValue"/>
-            <xsd:element name="productYieldType" type="ProductYieldTypeCode"/>
+            <xsd:element maxOccurs="unbounded" minOccurs="0" name="productYield" type="QuantitativeValue"/>
+            <xsd:element maxOccurs="unbounded" minOccurs="0" name="productYieldType" type="ProductYieldTypeCode"/>
             <xsd:element name="productYieldVariationPercentage" type="xsd:float"/>
         </xsd:sequence>
         <xsd:attribute name="id" type="xsd:anyURI"/>
@@ -838,8 +838,8 @@
             <xsd:element name="filePixelWidth" type="xsd:integer"/>
             <xsd:element name="referencedFileEffectiveEndDateTime" type="xsd:dateTime"/>
             <xsd:element name="referencedFileEffectiveStartDateTime" type="xsd:dateTime"/>
-            <xsd:element name="referencedFileSize" type="QuantitativeValue"/>
-            <xsd:element name="referencedFileType" type="ReferencedFileTypeCode"/>
+            <xsd:element maxOccurs="unbounded" minOccurs="0" name="referencedFileSize" type="QuantitativeValue"/>
+            <xsd:element maxOccurs="unbounded" minOccurs="0" name="referencedFileType" type="ReferencedFileTypeCode"/>
             <xsd:element name="referencedFileURL" type="xsd:anyURI"/>
         </xsd:sequence>
         <xsd:attribute name="id" type="xsd:anyURI"/>
@@ -849,8 +849,8 @@
             <xsd:documentation xml:lang="en">Details of the deposit for returnable packaging for a product.</xsd:documentation>
         </xsd:annotation>
         <xsd:sequence>
-            <xsd:element name="returnablePackageDepositAmount" type="PriceSpecification"/>
-            <xsd:element name="returnablePackageDepositRegion" type="Country"/>
+            <xsd:element maxOccurs="unbounded" minOccurs="0" name="returnablePackageDepositAmount" type="PriceSpecification"/>
+            <xsd:element maxOccurs="unbounded" minOccurs="0" name="returnablePackageDepositRegion" type="Country"/>
         </xsd:sequence>
         <xsd:attribute name="id" type="xsd:anyURI"/>
     </xsd:complexType>
@@ -863,8 +863,8 @@
                 <xsd:sequence>
                     <xsd:element maxOccurs="unbounded" minOccurs="0" name="catchZone" type="LangString"/>
                     <xsd:element maxOccurs="unbounded" minOccurs="0" name="fishType" type="LangString"/>
-                    <xsd:element name="freshOrSeawaterFarmed" type="FreshOrSeawaterFarmedCode"/>
-                    <xsd:element name="minimumFishContent" type="QuantitativeValue"/>
+                    <xsd:element maxOccurs="unbounded" minOccurs="0" name="freshOrSeawaterFarmed" type="FreshOrSeawaterFarmedCode"/>
+                    <xsd:element maxOccurs="unbounded" minOccurs="0" name="minimumFishContent" type="QuantitativeValue"/>
                 </xsd:sequence>
             </xsd:extension>
         </xsd:complexContent>
@@ -885,10 +885,10 @@
             <xsd:documentation xml:lang="en">A grouping of properties related to the size of a wearable product</xsd:documentation>
         </xsd:annotation>
         <xsd:sequence>
-            <xsd:element name="sizeDimension" type="QuantitativeValue"/>
-            <xsd:element name="sizeGroup" type="SizeGroupCode"/>
-            <xsd:element name="sizeSystem" type="SizeSystemCode"/>
-            <xsd:element name="sizeType" type="SizeTypeCode"/>
+            <xsd:element maxOccurs="unbounded" minOccurs="0" name="sizeDimension" type="QuantitativeValue"/>
+            <xsd:element maxOccurs="unbounded" minOccurs="0" name="sizeGroup" type="SizeGroupCode"/>
+            <xsd:element maxOccurs="unbounded" minOccurs="0" name="sizeSystem" type="SizeSystemCode"/>
+            <xsd:element maxOccurs="unbounded" minOccurs="0" name="sizeType" type="SizeTypeCode"/>
         </xsd:sequence>
         <xsd:attribute name="id" type="xsd:anyURI"/>
     </xsd:complexType>
@@ -898,7 +898,7 @@
         </xsd:annotation>
         <xsd:sequence>
             <xsd:element name="consumerFirstAvailabilityDateTime" type="xsd:dateTime"/>
-            <xsd:element name="targetMarketCountries" type="Country"/>
+            <xsd:element maxOccurs="unbounded" minOccurs="0" name="targetMarketCountries" type="Country"/>
         </xsd:sequence>
         <xsd:attribute name="id" type="xsd:anyURI"/>
     </xsd:complexType>
@@ -930,7 +930,7 @@
             </xsd:documentation>
         </xsd:annotation>
         <xsd:sequence>
-            <xsd:element name="durationOfWarranty" type="QuantitativeValue"/>
+            <xsd:element maxOccurs="unbounded" minOccurs="0" name="durationOfWarranty" type="QuantitativeValue"/>
             <xsd:element maxOccurs="unbounded" minOccurs="0" name="warrantyScopeDescription" type="LangString"/>
         </xsd:sequence>
         <xsd:attribute name="id" type="xsd:anyURI"/>
@@ -942,19 +942,19 @@
         <xsd:complexContent>
             <xsd:extension base="Product">
                 <xsd:sequence>
-                    <xsd:element name="consumerLifestage" type="ConsumerLifestageCode"/>
-                    <xsd:element name="isPatterned" type="NonbinaryLogicCode"/>
-                    <xsd:element name="isThermal" type="NonbinaryLogicCode"/>
-                    <xsd:element name="isWaterproof" type="NonbinaryLogicCode"/>
-                    <xsd:element name="isWearableItemDisposable" type="NonbinaryLogicCode"/>
+                    <xsd:element maxOccurs="unbounded" minOccurs="0" name="consumerLifestage" type="ConsumerLifestageCode"/>
+                    <xsd:element maxOccurs="unbounded" minOccurs="0" name="isPatterned" type="NonbinaryLogicCode"/>
+                    <xsd:element maxOccurs="unbounded" minOccurs="0" name="isThermal" type="NonbinaryLogicCode"/>
+                    <xsd:element maxOccurs="unbounded" minOccurs="0" name="isWaterproof" type="NonbinaryLogicCode"/>
+                    <xsd:element maxOccurs="unbounded" minOccurs="0" name="isWearableItemDisposable" type="NonbinaryLogicCode"/>
                     <xsd:element name="seasonCalendarYear" type="xsd:gYear"/>
                     <xsd:element maxOccurs="unbounded" minOccurs="0" name="seasonName" type="LangString"/>
-                    <xsd:element name="seasonParameter" type="SeasonParameterCode"/>
-                    <xsd:element name="size" type="SizeDetails"/>
-                    <xsd:element name="sportingActivityType" type="SportingActivityTypeCode"/>
+                    <xsd:element maxOccurs="unbounded" minOccurs="0" name="seasonParameter" type="SeasonParameterCode"/>
+                    <xsd:element maxOccurs="unbounded" minOccurs="0" name="size" type="SizeDetails"/>
+                    <xsd:element maxOccurs="unbounded" minOccurs="0" name="sportingActivityType" type="SportingActivityTypeCode"/>
                     <xsd:element maxOccurs="unbounded" minOccurs="0" name="styleDescription" type="LangString"/>
                     <xsd:element name="targetConsumerAge" type="xsd:string"/>
-                    <xsd:element name="targetConsumerGender" type="TargetConsumerGenderCode"/>
+                    <xsd:element maxOccurs="unbounded" minOccurs="0" name="targetConsumerGender" type="TargetConsumerGenderCode"/>
                     <xsd:element maxOccurs="unbounded" minOccurs="0" name="textileMaterialContent" type="LangString"/>
                 </xsd:sequence>
             </xsd:extension>
