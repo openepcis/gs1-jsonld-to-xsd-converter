@@ -1,15 +1,5 @@
 <?xml version="1.0" encoding="UTF-8" standalone="no"?>
-<xsd:schema xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:cc="http://creativecommons.org/ns" xmlns:cert="http://www.w3.org/ns/auth/cert"
-            xmlns:dbp="http://dbpedia.org/property" xmlns:dc="http://purl.org/dc/elements/1.1" xmlns:dcterms="http://purl.org/dc/elements/1.1"
-            xmlns:doap="http://usefulinc.com/ns/doap" xmlns:exif="http://www.w3.org/2003/12/exif/ns" xmlns:fn="http://www.w3.org/2005/xpath-functions"
-            xmlns:foaf="http://xmlns.com/foaf/0.1" xmlns:geo="http://www.w3.org/2003/01/geo/wgs84_pos" xmlns:geonames="http://www.geonames.org/ontology"
-            xmlns:gr="http://purl.org/goodrelations/v1" xmlns:gs1="https://gs1.org/voc" xmlns:log="http://www.w3.org/2000/10/swap/log" xmlns:owl="http://www.w3.org/2002/07/owl"
-            xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns" xmlns:rdfs="http://www.w3.org/2000/01/rdf-schema" xmlns:rei="http://www.w3.org/2004/06/rei"
-            xmlns:rsa="http://www.w3.org/ns/auth/rsa" xmlns:rss="http://purl.org/rss/1.0" xmlns:schema="http://schema.org" xmlns:sfn="http://www.w3.org/ns/sparql"
-            xmlns:sioc="http://rdfs.org/sioc/ns" xmlns:skos="http://www.w3.org/2004/02/skos/core" xmlns:sw="http://www.w3.org/2003/06/sw-vocab-status/ns"
-            xmlns:swrc="http://swrc.ontoware.org/ontology" xmlns:types="http://rdfs.org/sioc/types" xmlns:vann="http://purl.org/vocab/vann"
-            xmlns:vcard="http://www.w3.org/2006/vcard/ns" xmlns:voaf="http://purl.org/vocommons/voaf" xmlns:wot="http://xmlns.com/wot/0.1"
-            xmlns:xhtml="http://www.w3.org/1999/xhtml">
+<xsd:schema xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:cc="http://creativecommons.org/ns" xmlns:cert="http://www.w3.org/ns/auth/cert" xmlns:dbp="http://dbpedia.org/property" xmlns:dc="http://purl.org/dc/elements/1.1" xmlns:dcterms="http://purl.org/dc/elements/1.1" xmlns:doap="http://usefulinc.com/ns/doap" xmlns:exif="http://www.w3.org/2003/12/exif/ns" xmlns:fn="http://www.w3.org/2005/xpath-functions" xmlns:foaf="http://xmlns.com/foaf/0.1" xmlns:geo="http://www.w3.org/2003/01/geo/wgs84_pos" xmlns:geonames="http://www.geonames.org/ontology" xmlns:gr="http://purl.org/goodrelations/v1" xmlns:gs1="https://gs1.org/voc" xmlns:log="http://www.w3.org/2000/10/swap/log" xmlns:owl="http://www.w3.org/2002/07/owl" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns" xmlns:rdfs="http://www.w3.org/2000/01/rdf-schema" xmlns:rei="http://www.w3.org/2004/06/rei" xmlns:rsa="http://www.w3.org/ns/auth/rsa" xmlns:rss="http://purl.org/rss/1.0" xmlns:schema="http://schema.org" xmlns:sfn="http://www.w3.org/ns/sparql" xmlns:sioc="http://rdfs.org/sioc/ns" xmlns:skos="http://www.w3.org/2004/02/skos/core" xmlns:sw="http://www.w3.org/2003/06/sw-vocab-status/ns" xmlns:swrc="http://swrc.ontoware.org/ontology" xmlns:types="http://rdfs.org/sioc/types" xmlns:vann="http://purl.org/vocab/vann" xmlns:vcard="http://www.w3.org/2006/vcard/ns" xmlns:voaf="http://purl.org/vocommons/voaf" xmlns:wot="http://xmlns.com/wot/0.1" xmlns:xhtml="http://www.w3.org/1999/xhtml">
     <xsd:import namespace="http://www.w3.org/XML/1998/namespace" schemaLocation="https://www.w3.org/2001/xml.xsd"/>
     <xsd:complexType name="LangString">
         <xsd:simpleContent>
@@ -51,9 +41,7 @@
     </xsd:complexType>
     <xsd:complexType name="AuthenticityDetails">
         <xsd:annotation>
-            <xsd:documentation xml:lang="en">A set of details about covert or overt security features that may contribute to checking the authenticity of a product or product
-                instance.
-            </xsd:documentation>
+            <xsd:documentation xml:lang="en">A set of details about covert or overt security features that may contribute to checking the authenticity of a product or product instance.</xsd:documentation>
         </xsd:annotation>
         <xsd:sequence>
             <xsd:element maxOccurs="unbounded" minOccurs="0" name="authenticitySecurityFeatureInstructions" type="LangString"/>
@@ -131,7 +119,7 @@
     </xsd:complexType>
     <xsd:complexType name="Clothing">
         <xsd:annotation>
-            <xsd:documentation xml:lang="en">A product that is worn on the body.</xsd:documentation>
+            <xsd:documentation xml:lang="en"> A product that is worn on the body.</xsd:documentation>
         </xsd:annotation>
         <xsd:complexContent>
             <xsd:extension base="WearableProduct">
@@ -228,9 +216,7 @@
     </xsd:complexType>
     <xsd:complexType name="FoodAndBeveragePreparationInformation">
         <xsd:annotation>
-            <xsd:documentation xml:lang="en">Food and Beverage Preparation Information is a complex data type that indicates a preparation state code and preparation
-                instructions.
-            </xsd:documentation>
+            <xsd:documentation xml:lang="en">Food and Beverage Preparation Information is a complex data type that indicates a preparation state code and preparation instructions.</xsd:documentation>
         </xsd:annotation>
         <xsd:sequence>
             <xsd:element name="convenienceLevelPercent" type="xsd:float"/>
@@ -345,7 +331,7 @@
     </xsd:complexType>
     <xsd:complexType name="Footwear">
         <xsd:annotation>
-            <xsd:documentation xml:lang="en">Outerwear that is worn on the feet such as shoes or boots.</xsd:documentation>
+            <xsd:documentation xml:lang="en"> Outerwear that is worn on the feet such as shoes or boots.</xsd:documentation>
         </xsd:annotation>
         <xsd:complexContent>
             <xsd:extension base="WearableProduct">
@@ -387,9 +373,7 @@
     </xsd:complexType>
     <xsd:complexType name="GeoShape">
         <xsd:annotation>
-            <xsd:documentation xml:lang="en">The geographic shape of a place. A GeoShape can be described using several properties whose values are based on latitude/longitude
-                pairs. Either whitespace or commas can be used to separate latitude and longitude; whitespace should be used when writing a list of several such points.
-            </xsd:documentation>
+            <xsd:documentation xml:lang="en">The geographic shape of a place. A GeoShape can be described using several properties whose values are based on latitude/longitude pairs. Either whitespace or commas can be used to separate latitude and longitude; whitespace should be used when writing a list of several such points.</xsd:documentation>
         </xsd:annotation>
         <xsd:sequence>
             <xsd:element name="circle" type="xsd:string"/>
@@ -400,10 +384,7 @@
     </xsd:complexType>
     <xsd:complexType name="LocationID_Details">
         <xsd:annotation>
-            <xsd:documentation xml:lang="en">Government bodies, trade organisations, and other parties issue identifiers that are associated to locations. Linking these identifiers
-                to GLN and one another supports consolidating records, mapping related, collaborative identifiers, enhances search ability and enables more efficient transitions
-                between identifiers. This class provides a mechanism for connecting and sharing location identifiers.
-            </xsd:documentation>
+            <xsd:documentation xml:lang="en">Government bodies, trade organisations, and other parties issue identifiers that are associated to locations. Linking these identifiers to GLN and one another supports consolidating records, mapping related, collaborative identifiers, enhances search ability and enables more efficient transitions between identifiers.  This class provides a mechanism for connecting and sharing location identifiers.</xsd:documentation>
         </xsd:annotation>
         <xsd:sequence>
             <xsd:element name="locationID" type="xsd:string"/>
@@ -415,9 +396,7 @@
     </xsd:complexType>
     <xsd:complexType name="LocationStatusHistory">
         <xsd:annotation>
-            <xsd:documentation xml:lang="en">Over the lifetime of a location, it may go through periods of being active and inactive. gs1:LocationStatusHistory allows changes in
-                status to be communicated in advance and tracked over time.
-            </xsd:documentation>
+            <xsd:documentation xml:lang="en">Over the lifetime of a location, it may go through periods of being active and inactive. gs1:LocationStatusHistory allows changes in status to be communicated in advance and tracked over time.</xsd:documentation>
         </xsd:annotation>
         <xsd:sequence>
             <xsd:element maxOccurs="unbounded" minOccurs="0" name="locationStatus" type="StatusType"/>
@@ -472,9 +451,7 @@
     </xsd:complexType>
     <xsd:complexType name="Offer">
         <xsd:annotation>
-            <xsd:documentation xml:lang="en">An offer to transfer some rights to an item or to provide a service,for example, an offer to sell tickets to an event, to rent the DVD
-                of a movie, to stream a TV show over the internet, to repair a motorcycle, or to loan a book.
-            </xsd:documentation>
+            <xsd:documentation xml:lang="en">An offer to transfer some rights to an item or to provide a service,for example, an offer to sell tickets to an event, to rent the DVD of a movie, to stream a TV show over the internet, to repair a motorcycle, or to loan a book.</xsd:documentation>
         </xsd:annotation>
         <xsd:sequence>
             <xsd:element maxOccurs="unbounded" minOccurs="0" name="acceptedPaymentMethod" type="PaymentMethod"/>
@@ -508,9 +485,7 @@
     </xsd:complexType>
     <xsd:complexType name="Organization">
         <xsd:annotation>
-            <xsd:documentation xml:lang="en">An Organization is any legal or physical entity involved at any point in any supply chain and upon which there is a need to retrieve
-                predefined information. An Organization is uniquely identified by a Global Location Number (GLN).
-            </xsd:documentation>
+            <xsd:documentation xml:lang="en">An Organization is any legal or physical entity involved at any point in any supply chain and upon which there is a need to retrieve predefined information. An Organization is uniquely identified by a Global Location Number (GLN).</xsd:documentation>
         </xsd:annotation>
         <xsd:sequence>
             <xsd:element maxOccurs="unbounded" minOccurs="0" name="additionalOrganizationID" type="OrganizationID_Details"/>
@@ -561,10 +536,7 @@
     </xsd:complexType>
     <xsd:complexType name="OrganizationID_Details">
         <xsd:annotation>
-            <xsd:documentation xml:lang="en">Government bodies, trade organisations, and other parties issue identifiers that are associated to legal entities and/or functions.
-                Linking these identifiers to GLN and one another supports consolidating records, mapping related, collaborative identifiers, enhances search ability and enables
-                more efficient transitions between identifiers. This class provides a mechanism for connecting and sharing party identifiers.
-            </xsd:documentation>
+            <xsd:documentation xml:lang="en">Government bodies, trade organisations, and other parties issue identifiers that are associated to legal entities and/or functions. Linking these identifiers to GLN and one another supports consolidating records, mapping related, collaborative identifiers, enhances search ability and enables more efficient transitions between identifiers.  This class provides a mechanism for connecting and sharing party identifiers.</xsd:documentation>
         </xsd:annotation>
         <xsd:sequence>
             <xsd:element name="organizationID" type="xsd:string"/>
@@ -576,9 +548,7 @@
     </xsd:complexType>
     <xsd:complexType name="OrganizationStatusHistory">
         <xsd:annotation>
-            <xsd:documentation xml:lang="en">Over the lifetime of an organisation, it may go through periods of being active and inactive. gs1:OrganizationStatusHistory allows
-                changes in status to be communicated in advance and tracked over time.
-            </xsd:documentation>
+            <xsd:documentation xml:lang="en">Over the lifetime of an organisation, it may go through periods of being active and inactive. gs1:OrganizationStatusHistory allows changes in status to be communicated in advance and tracked over time.</xsd:documentation>
         </xsd:annotation>
         <xsd:sequence>
             <xsd:element maxOccurs="unbounded" minOccurs="0" name="organizationStatus" type="StatusType"/>
@@ -700,9 +670,7 @@
     </xsd:complexType>
     <xsd:complexType name="Product">
         <xsd:annotation>
-            <xsd:documentation xml:lang="en">Any item (product or service) upon which there is a need to retrieve pre-defined information and that may be priced, or ordered, or
-                invoiced at any point in any supply chain.
-            </xsd:documentation>
+            <xsd:documentation xml:lang="en">Any item (product or service) upon which there is a need to retrieve pre-defined information and that may be priced, or ordered, or invoiced at any point in any supply chain.</xsd:documentation>
         </xsd:annotation>
         <xsd:sequence>
             <xsd:element maxOccurs="unbounded" minOccurs="0" name="additionalProductClassification" type="AdditionalProductClassificationDetails"/>
@@ -808,8 +776,7 @@
     </xsd:complexType>
     <xsd:complexType name="ProductYieldDetails">
         <xsd:annotation>
-            <xsd:documentation xml:lang="en">A grouping of properties related to the yield of a food or beverage product according to a specified type of preparation.
-            </xsd:documentation>
+            <xsd:documentation xml:lang="en">A grouping of properties related to the yield of a food or beverage product according to a specified type of preparation.</xsd:documentation>
         </xsd:annotation>
         <xsd:sequence>
             <xsd:element maxOccurs="unbounded" minOccurs="0" name="productYield" type="QuantitativeValue"/>
@@ -871,8 +838,7 @@
     </xsd:complexType>
     <xsd:complexType name="SizeCodeDetails">
         <xsd:annotation>
-            <xsd:documentation xml:lang="en">A grouping of properties related to the representing the size of a product, by specifying a value from a specified code list.
-            </xsd:documentation>
+            <xsd:documentation xml:lang="en">A grouping of properties related to the representing the size of a product, by specifying a value from a specified code list.</xsd:documentation>
         </xsd:annotation>
         <xsd:sequence>
             <xsd:element name="sizeCodeListCode" type="xsd:string"/>
@@ -925,9 +891,7 @@
     </xsd:complexType>
     <xsd:complexType name="WarrantyPromise">
         <xsd:annotation>
-            <xsd:documentation xml:lang="en">An assurance that the product is reliable and that repairs or replacement will be done free of charge within a given time limit and
-                under certain conditions in the event of a defect.
-            </xsd:documentation>
+            <xsd:documentation xml:lang="en">An assurance that the product is reliable and that repairs or replacement will be done free of charge within a given time limit and under certain conditions in the event of a defect.</xsd:documentation>
         </xsd:annotation>
         <xsd:sequence>
             <xsd:element maxOccurs="unbounded" minOccurs="0" name="durationOfWarranty" type="QuantitativeValue"/>

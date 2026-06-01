@@ -17,3 +17,5 @@ target/
 
 .m2/repository
 .mvn/repository
+
+CLAUDE.md

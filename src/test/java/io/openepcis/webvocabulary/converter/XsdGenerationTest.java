@@ -7,8 +7,11 @@ import javax.xml.transform.TransformerException;
 import java.io.File;
 import java.io.IOException;
 import java.io.InputStream;
+import java.nio.file.Files;
+import java.nio.file.Path;
 import java.util.concurrent.TimeUnit;
 
+import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 class XsdGenerationTest {
@@ -17,23 +20,85 @@ class XsdGenerationTest {
     File expectedXSDFile = new File("src/main/resources/schema/JsonLdSchemaXSD.xsd"); // Define the expected file path
 
     @Test
-    void generateXsdFromInputStream() throws ParserConfigurationException, IOException, TransformerException {
+    void generateXsdFromInputStreamV_11() throws ParserConfigurationException, IOException, TransformerException {
         final InputStream inputStream = getClass().getResourceAsStream("/gs1Voc_v1_11.jsonld");
         WebVocabularyParser webVocabularyParser = new WebVocabularyParser();
         webVocabularyParser.parseJsonLdData(inputStream);
 
         assertTrue(expectedRelationsFile.exists(), "Expected file JsonLdSchemaRelations.json to exist"); // Assert that the file exists
-        assertTrue(expectedXSDFile.exists(), "Expected file JsonLdSchemaRelations.json to exist"); // Assert that the file exists
+        assertTrue(expectedXSDFile.exists(), "Expected file JsonLdSchemaXSD.xsd to exist"); // Assert that the file exists
+
+        // Content must match the golden baseline
+        final String goldenJson = Files.readString(Path.of("src/test/resources/golden/JsonLdSchemaRelations.v1_11.json"));
+        final String actualJson = Files.readString(expectedRelationsFile.toPath());
+        assertEquals(goldenJson, actualJson, "Generated JSON does not match the golden baseline"); // Assert that the content matches the golden baseline
+
+        // Content must match the golden baseline
+        final String goldenXsd = Files.readString(Path.of("src/test/resources/golden/JsonLdSchemaXSD.v1_11.xsd"));
+        final String actualXsd = Files.readString(expectedXSDFile.toPath());
+        assertEquals(goldenXsd, actualXsd, "Generated XSD does not match the golden baseline"); // Assert that the content matches the golden baseline´
     }
 
     @Test
-    void generateXsdFromUrl() throws ParserConfigurationException, IOException, TransformerException {
+    void generateXsdFromInputStreamV1_16() throws ParserConfigurationException, IOException, TransformerException {
+        final InputStream inputStream = getClass().getResourceAsStream("/gs1Voc_v1_16.jsonld");
+        WebVocabularyParser webVocabularyParser = new WebVocabularyParser();
+        webVocabularyParser.parseJsonLdData(inputStream);
+
+        assertTrue(expectedRelationsFile.exists(), "Expected file JsonLdSchemaRelations.v1_16.json to exist"); // Assert that the file exists
+        assertTrue(expectedXSDFile.exists(), "Expected file JsonLdSchemaRelations.v1_16.json to exist"); // Assert that the file exists
+
+        // Content must match the golden baseline
+        final String goldenJson = Files.readString(Path.of("src/test/resources/golden/JsonLdSchemaRelations.v1_16.json"));
+        final String actualJson = Files.readString(expectedRelationsFile.toPath());
+        assertEquals(goldenJson, actualJson, "Generated JSON does not match the golden baseline"); // Assert that the content matches the golden baseline
+
+        // Content must match the golden baseline
+        final String goldenXsd = Files.readString(Path.of("src/test/resources/golden/JsonLdSchemaXSD.v1_16.xsd"));
+        final String actualXsd = Files.readString(expectedXSDFile.toPath());
+        assertEquals(goldenXsd, actualXsd, "Generated XSD does not match the golden baseline"); // Assert that the content matches the golden baseline´
+    }
+
+    @Test
+    void generateXsdFromUrlV1_11() throws ParserConfigurationException, IOException, TransformerException {
         final String jsonLdURL = "https://raw.githubusercontent.com/gs1/WebVoc/refs/heads/master/v1.11/gs1Voc_v1_11.jsonld";
         WebVocabularyParser webVocabularyParser = new WebVocabularyParser();
         webVocabularyParser.parseJsonLdData(jsonLdURL);
 
-        assertTrue(expectedRelationsFile.exists(), "Expected file JsonLdSchemaRelations.json to exist"); // Assert that the file exists
-        assertTrue(expectedXSDFile.exists(), "Expected file JsonLdSchemaRelations.json to exist"); // Assert that the file exists
+        assertTrue(expectedRelationsFile.exists(), "Expected file JsonLdSchemaRelations.v1_11.json to exist"); // Assert that the file exists
+        assertTrue(expectedXSDFile.exists(), "Expected file JsonLdSchemaRelations.v1_11.json to exist"); // Assert that the file exists
+
+        // Content must match the golden baseline
+        final String goldenJson = Files.readString(Path.of("src/test/resources/golden/JsonLdSchemaRelations.v1_11.json"));
+        final String actualJson = Files.readString(expectedRelationsFile.toPath());
+        assertEquals(goldenJson, actualJson, "Generated JSON does not match the golden baseline"); // Assert that the content matches the golden baseline
+
+        // Content must match the golden baseline
+        final String goldenXsd = Files.readString(Path.of("src/test/resources/golden/JsonLdSchemaXSD.v1_11.xsd"));
+        final String actualXsd = Files.readString(expectedXSDFile.toPath());
+        assertEquals(goldenXsd, actualXsd, "Generated XSD does not match the golden baseline"); // Assert that the content matches the golden baseline´
+
+    }
+
+    @Test
+    void generateXsdFromUrlV1_16() throws ParserConfigurationException, IOException, TransformerException {
+        final String jsonLdURL = "https://raw.githubusercontent.com/gs1/WebVoc/refs/heads/master/v1.16/gs1Voc.jsonld";
+        WebVocabularyParser webVocabularyParser = new WebVocabularyParser();
+        webVocabularyParser.parseJsonLdData(jsonLdURL);
+
+        assertTrue(expectedRelationsFile.exists(), "Expected file JsonLdSchemaRelations.v1_11.json to exist"); // Assert that the file exists
+        assertTrue(expectedXSDFile.exists(), "Expected file JsonLdSchemaRelations.v1_11.json to exist"); // Assert that the file exists
+
+        // Content must match the golden baseline
+        final String goldenJson = Files.readString(Path.of("src/test/resources/golden/JsonLdSchemaRelations.v1_16.json"));
+        final String actualJson = Files.readString(expectedRelationsFile.toPath());
+        assertEquals(goldenJson, actualJson, "Generated JSON does not match the golden baseline"); // Assert that the content matches the golden baseline
+
+        // Content must match the golden baseline
+        final String goldenXsd = Files.readString(Path.of("src/test/resources/golden/JsonLdSchemaXSD.v1_16.xsd"));
+        final String actualXsd = Files.readString(expectedXSDFile.toPath());
+        assertEquals(goldenXsd, actualXsd, "Generated XSD does not match the golden baseline"); // Assert that the content matches the golden baseline´
+
     }
 
     @Test

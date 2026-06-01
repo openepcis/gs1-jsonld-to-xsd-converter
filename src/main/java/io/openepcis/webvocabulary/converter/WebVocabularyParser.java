@@ -2,6 +2,8 @@ package io.openepcis.webvocabulary.converter;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
 import io.openepcis.webvocabulary.converter.xsd.XSDGenerator;
+import org.apache.commons.collections4.MapUtils;
+import org.apache.commons.lang3.StringUtils;
 import org.apache.jena.rdf.model.*;
 import org.apache.jena.riot.Lang;
 import org.apache.jena.riot.RDFDataMgr;
@@ -167,7 +169,7 @@ public class WebVocabularyParser {
 
             //Ignore all non-matching linkType and deprecated LinkTypes from JSON-LD document
             if (Objects.requireNonNull((String) getPrefixedName(parentResource)).contains(LINK_TYPE)) {
-                final Map<String, Object> linkSchema = new HashMap<>();
+                final Map<String, Object> linkSchema = new LinkedHashMap<>();
 
                 linkSchema.put(LINK_TYPE_ID, linkName);
                 linkSchema.put(RANGE_TYPE, getRangeDataType(model, linkResource));
@@ -212,8 +214,24 @@ public class WebVocabularyParser {
                         final Resource code = propertyIterator.nextResource();
                         final Map<String, Object> codeSchema = new LinkedHashMap<>();
 
+                        String propertyName = "";
                         final StmtIterator codeStmtIterator = code.listProperties(SKOS.prefLabel);
-                        final String propertyName = codeStmtIterator.nextStatement().getString();
+
+                        if (codeStmtIterator.hasNext()) {
+                            // If the skos:prefLabel is present then use it as property name
+                            propertyName = codeStmtIterator.nextStatement().getString();
+                        } else {
+                            // Some codes (e.g. gs1:TransactionType-* in v1.16) have no skos:prefLabel hence fallback to rdfs:label (e.g. gs1:TransactionType-AXO -> "AXO")
+                            final String localName = code.getLocalName();
+                            if (StringUtils.isBlank(localName)) {
+                                System.out.println("Warning: Code " + code.getURI() + " has no skos:prefLabel or rdfs:label, skipping it.");
+                                continue;
+                            }
+
+                            // Remove the common prefix (e.g. TransactionType-) from code name to get property name
+                            propertyName = localName.startsWith(typeCodeName + "-") ? localName.substring(typeCodeName.length() + 1) : localName;
+                        }
+
 
                         codeSchema.put(PROPERTY, propertyName);
                         codeSchema.put(RANGE_TYPE, typeCodeName);
@@ -233,6 +251,8 @@ public class WebVocabularyParser {
         }
         return allCodes;
     }
+
+    // Get the typecode label for the provided code URI
 
 
     /**
@@ -360,6 +380,12 @@ public class WebVocabularyParser {
             // Append the property to existing properties in the class-property relation
             for (String rrs : classes) {
                 final Map<String, Object> existingClassInfo = (LinkedHashMap<String, Object>) classProperties.get(rrs);
+
+                // Avoid adding union members are not gs1 classes. v1.16 introduces a union of xsd:date / xsd:dateTime  so they have no entry in classProperties.
+                if (MapUtils.isEmpty(existingClassInfo)) {
+                    continue;
+                }
+
                 final List<Object> existingProperties = (List<Object>) existingClassInfo.get(PROPERTIES);
                 existingProperties.addAll(allProperties);
 
@@ -481,18 +507,32 @@ public class WebVocabularyParser {
      */
     private String getDescription(final Resource resource) {
         //Get the comment if present in resource
-        final Statement commentStmt = resource.getProperty(RDFS.comment);
-        if (commentStmt != null && commentStmt.getObject().isLiteral()) {
-            return commentStmt.getLiteral().getString();
+        final String comment = firstLiteralValue(resource.listProperties(RDFS.comment));
+        if (StringUtils.isNotBlank(comment)) {
+            return comment;
         }
 
         //Get the label if present in resource
-        final StmtIterator labelStatement = resource.listProperties(RDFS.label);
-        if (labelStatement != null) {
-            return labelStatement.nextStatement().getString();
+        final String label = firstLiteralValue(resource.listProperties(RDFS.label));
+        if (StringUtils.isNotBlank(label)) {
+            return label;
         }
 
         return "";
+    }
+
+    // Collect all literal values from the given statements and return the lexicographically
+    private String firstLiteralValue(final StmtIterator statements) {
+        final List<String> values = new ArrayList<>();
+
+        while (statements.hasNext()) {
+            final Statement stmt = statements.nextStatement();
+            if (stmt.getObject().isLiteral()) {
+                values.add(stmt.getLiteral().getString());
+            }
+        }
+
+        return values.stream().max(Comparator.naturalOrder()).orElse("");
     }
 
     //Sort the Class-Properties Map based on alphabetically

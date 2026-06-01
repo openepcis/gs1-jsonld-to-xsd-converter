@@ -1,0 +1,2680 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<xsd:schema xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:cc="http://creativecommons.org/ns" xmlns:cert="http://www.w3.org/ns/auth/cert" xmlns:dbp="http://dbpedia.org/property" xmlns:dc="http://purl.org/dc/elements/1.1" xmlns:dcterms="http://purl.org/dc/elements/1.1" xmlns:doap="http://usefulinc.com/ns/doap" xmlns:exif="http://www.w3.org/2003/12/exif/ns" xmlns:fn="http://www.w3.org/2005/xpath-functions" xmlns:foaf="http://xmlns.com/foaf/0.1" xmlns:geo="http://www.w3.org/2003/01/geo/wgs84_pos" xmlns:geonames="http://www.geonames.org/ontology" xmlns:gr="http://purl.org/goodrelations/v1" xmlns:gs1="https://gs1.org/voc" xmlns:log="http://www.w3.org/2000/10/swap/log" xmlns:owl="http://www.w3.org/2002/07/owl" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns" xmlns:rdfs="http://www.w3.org/2000/01/rdf-schema" xmlns:rei="http://www.w3.org/2004/06/rei" xmlns:rsa="http://www.w3.org/ns/auth/rsa" xmlns:rss="http://purl.org/rss/1.0" xmlns:schema="http://schema.org" xmlns:sfn="http://www.w3.org/ns/sparql" xmlns:sioc="http://rdfs.org/sioc/ns" xmlns:skos="http://www.w3.org/2004/02/skos/core" xmlns:sw="http://www.w3.org/2003/06/sw-vocab-status/ns" xmlns:swrc="http://swrc.ontoware.org/ontology" xmlns:types="http://rdfs.org/sioc/types" xmlns:vann="http://purl.org/vocab/vann" xmlns:vcard="http://www.w3.org/2006/vcard/ns" xmlns:voaf="http://purl.org/vocommons/voaf" xmlns:wot="http://xmlns.com/wot/0.1" xmlns:xhtml="http://www.w3.org/1999/xhtml">
+    <xsd:import namespace="http://www.w3.org/XML/1998/namespace" schemaLocation="https://www.w3.org/2001/xml.xsd"/>
+    <xsd:complexType name="LangString">
+        <xsd:simpleContent>
+            <xsd:extension base="xsd:string">
+                <xsd:attribute ref="xml:lang" use="required"/>
+            </xsd:extension>
+        </xsd:simpleContent>
+    </xsd:complexType>
+    <xsd:complexType name="AdditionalProductClassificationDetails">
+        <xsd:annotation>
+            <xsd:documentation xml:lang="en">A product classification for the product other than the Global Product Classification(GPC brick value).</xsd:documentation>
+        </xsd:annotation>
+        <xsd:sequence>
+            <xsd:element name="additionalProductClassificationCode" type="xsd:string"/>
+            <xsd:element maxOccurs="unbounded" minOccurs="0" name="additionalProductClassificationCodeDescription" type="LangString"/>
+            <xsd:element name="additionalProductClassificationValue" type="xsd:string"/>
+        </xsd:sequence>
+        <xsd:attribute name="id" type="xsd:anyURI"/>
+    </xsd:complexType>
+    <xsd:complexType name="AdditiveDetails">
+        <xsd:annotation>
+            <xsd:documentation xml:lang="en">A set of details about one of the additives within the product.</xsd:documentation>
+        </xsd:annotation>
+        <xsd:sequence>
+            <xsd:element name="additiveLevelOfContainment" type="LevelOfContainmentCode"/>
+            <xsd:element maxOccurs="unbounded" minOccurs="0" name="additiveName" type="LangString"/>
+        </xsd:sequence>
+        <xsd:attribute name="id" type="xsd:anyURI"/>
+    </xsd:complexType>
+    <xsd:complexType name="AllergenDetails">
+        <xsd:annotation>
+            <xsd:documentation xml:lang="en">Details of an allergen for a product.</xsd:documentation>
+        </xsd:annotation>
+        <xsd:sequence>
+            <xsd:element maxOccurs="unbounded" minOccurs="0" name="allergenLevelOfContainmentCode" type="LevelOfContainmentCode"/>
+            <xsd:element maxOccurs="unbounded" minOccurs="0" name="allergenType" type="AllergenTypeCode"/>
+        </xsd:sequence>
+        <xsd:attribute name="id" type="xsd:anyURI"/>
+    </xsd:complexType>
+    <xsd:complexType name="AuthenticityDetails">
+        <xsd:annotation>
+            <xsd:documentation xml:lang="en">A set of details about covert or overt security features that may contribute to checking the authenticity of a product or product instance.</xsd:documentation>
+        </xsd:annotation>
+        <xsd:sequence>
+            <xsd:element maxOccurs="unbounded" minOccurs="0" name="authenticitySecurityFeatureInstructions" type="LangString"/>
+            <xsd:element name="authenticitySecurityFeatureInstructionsURL" type="xsd:anyURI"/>
+            <xsd:element name="authenticitySecurityFeatureRegularExpression" type="xsd:string"/>
+            <xsd:element maxOccurs="unbounded" minOccurs="0" name="authenticitySecurityFeatureType" type="SecurityMarking"/>
+            <xsd:element name="authenticitySecurityFeatureValue" type="xsd:string"/>
+        </xsd:sequence>
+        <xsd:attribute name="id" type="xsd:anyURI"/>
+    </xsd:complexType>
+    <xsd:complexType name="AwardPrizeDetails">
+        <xsd:annotation>
+            <xsd:documentation xml:lang="en">Describes a prize or award won by a product or organization.</xsd:documentation>
+        </xsd:annotation>
+        <xsd:sequence>
+            <xsd:element name="awardPrizeCode" type="xsd:string"/>
+            <xsd:element maxOccurs="unbounded" minOccurs="0" name="awardPrizeCountryCode" type="Country"/>
+            <xsd:element maxOccurs="unbounded" minOccurs="0" name="awardPrizeDescription" type="LangString"/>
+            <xsd:element maxOccurs="unbounded" minOccurs="0" name="awardPrizeJury" type="LangString"/>
+            <xsd:element maxOccurs="unbounded" minOccurs="0" name="awardPrizeName" type="LangString"/>
+            <xsd:element name="awardPrizeYear" type="xsd:gYear"/>
+        </xsd:sequence>
+        <xsd:attribute name="id" type="xsd:anyURI"/>
+    </xsd:complexType>
+    <xsd:complexType name="Beverage">
+        <xsd:annotation>
+            <xsd:documentation xml:lang="en">Any potable liquid.</xsd:documentation>
+        </xsd:annotation>
+        <xsd:complexContent>
+            <xsd:extension base="FoodBeverageTobaccoProduct">
+                <xsd:sequence>
+                    <xsd:element maxOccurs="unbounded" minOccurs="0" name="alcoholicBeverageSubregion" type="LangString"/>
+                    <xsd:element name="beverageVintage" type="xsd:string"/>
+                    <xsd:element maxOccurs="unbounded" minOccurs="0" name="isCarbonated" type="NonbinaryLogicCode"/>
+                    <xsd:element maxOccurs="unbounded" minOccurs="0" name="isDecaffeinated" type="NonbinaryLogicCode"/>
+                    <xsd:element maxOccurs="unbounded" minOccurs="0" name="isFromConcentrate" type="NonbinaryLogicCode"/>
+                    <xsd:element maxOccurs="unbounded" minOccurs="0" name="isVintage" type="NonbinaryLogicCode"/>
+                    <xsd:element name="percentageOfAlcoholByVolume" type="xsd:float"/>
+                    <xsd:element maxOccurs="unbounded" minOccurs="0" name="vintner" type="LangString"/>
+                </xsd:sequence>
+            </xsd:extension>
+        </xsd:complexContent>
+    </xsd:complexType>
+    <xsd:complexType name="Brand">
+        <xsd:annotation>
+            <xsd:documentation xml:lang="en">Information on brands and sub-brands for a product.</xsd:documentation>
+        </xsd:annotation>
+        <xsd:sequence>
+            <xsd:element maxOccurs="unbounded" minOccurs="0" name="brandName" type="LangString"/>
+            <xsd:element maxOccurs="unbounded" minOccurs="0" name="subBrandName" type="LangString"/>
+        </xsd:sequence>
+        <xsd:attribute name="id" type="xsd:anyURI"/>
+    </xsd:complexType>
+    <xsd:complexType name="CertificationDetails">
+        <xsd:annotation>
+            <xsd:documentation xml:lang="en">Certification issued by a certifying body to a certification subject (Organization, Place, Product).</xsd:documentation>
+        </xsd:annotation>
+        <xsd:sequence>
+            <xsd:element maxOccurs="unbounded" minOccurs="0" name="certificationAgency" type="LangString"/>
+            <xsd:element maxOccurs="unbounded" minOccurs="0" name="certificationAgencyURL" type="Organization"/>
+            <xsd:element name="certificationAuditDate" type="xsd:date"/>
+            <xsd:element name="certificationEndDate" type="xsd:date"/>
+            <xsd:element name="certificationIdentification" type="xsd:string"/>
+            <xsd:element maxOccurs="unbounded" minOccurs="0" name="certificationStandard" type="LangString"/>
+            <xsd:element name="certificationStartDate" type="xsd:date"/>
+            <xsd:element maxOccurs="unbounded" minOccurs="0" name="certificationStatement" type="LangString"/>
+            <xsd:element maxOccurs="unbounded" minOccurs="0" name="certificationStatus" type="CertificationStatus"/>
+            <xsd:element maxOccurs="unbounded" minOccurs="0" name="certificationSubject" type="xsd:anyType"/>
+            <xsd:element maxOccurs="unbounded" minOccurs="0" name="certificationType" type="xsd:anyType"/>
+            <xsd:element name="certificationURI" type="xsd:anyURI"/>
+            <xsd:element maxOccurs="unbounded" minOccurs="0" name="certificationValue" type="LangString"/>
+            <xsd:element name="initialCertificationDate" type="xsd:date"/>
+        </xsd:sequence>
+        <xsd:attribute name="id" type="xsd:anyURI"/>
+    </xsd:complexType>
+    <xsd:complexType name="Clothing">
+        <xsd:annotation>
+            <xsd:documentation xml:lang="en"> A product that is worn on the body.</xsd:documentation>
+        </xsd:annotation>
+        <xsd:complexContent>
+            <xsd:extension base="WearableProduct">
+                <xsd:sequence>
+                    <xsd:element maxOccurs="unbounded" minOccurs="0" name="clothingCut" type="LangString"/>
+                    <xsd:element maxOccurs="unbounded" minOccurs="0" name="collarType" type="LangString"/>
+                    <xsd:element maxOccurs="unbounded" minOccurs="0" name="isMaternity" type="NonbinaryLogicCode"/>
+                    <xsd:element maxOccurs="unbounded" minOccurs="0" name="textileMaterial" type="TextileMaterialDetails"/>
+                </xsd:sequence>
+            </xsd:extension>
+        </xsd:complexContent>
+    </xsd:complexType>
+    <xsd:complexType name="ColourCodeDetails">
+        <xsd:annotation>
+            <xsd:documentation xml:lang="en">A set of colour code details (colour code, party controlling the code list) for the product.</xsd:documentation>
+        </xsd:annotation>
+        <xsd:sequence>
+            <xsd:element name="colourCodeList" type="ColourCodeListCode"/>
+            <xsd:element name="colourCodeValue" type="xsd:string"/>
+        </xsd:sequence>
+        <xsd:attribute name="id" type="xsd:anyURI"/>
+    </xsd:complexType>
+    <xsd:complexType name="ContactPoint">
+        <xsd:annotation>
+            <xsd:documentation xml:lang="en">Information on an individual or department acting as point of contact for an organiation.</xsd:documentation>
+        </xsd:annotation>
+        <xsd:sequence>
+            <xsd:element name="availableLanguage" type="xsd:string"/>
+            <xsd:element maxOccurs="unbounded" minOccurs="0" name="contactTitle" type="LangString"/>
+            <xsd:element maxOccurs="unbounded" minOccurs="0" name="contactType" type="LangString"/>
+            <xsd:element name="email" type="xsd:string"/>
+            <xsd:element name="faxNumber" type="xsd:string"/>
+            <xsd:element maxOccurs="unbounded" minOccurs="0" name="responsibility" type="LangString"/>
+            <xsd:element name="telephone" type="xsd:string"/>
+        </xsd:sequence>
+        <xsd:attribute name="id" type="xsd:anyURI"/>
+    </xsd:complexType>
+    <xsd:complexType name="Country">
+        <xsd:annotation>
+            <xsd:documentation xml:lang="en">Country is a complex data type that indicates a country and a country subdivision.</xsd:documentation>
+        </xsd:annotation>
+        <xsd:sequence>
+            <xsd:element name="countryCode" type="xsd:string"/>
+            <xsd:element name="countrySubdivisionCode" type="xsd:string"/>
+        </xsd:sequence>
+        <xsd:attribute name="id" type="xsd:anyURI"/>
+    </xsd:complexType>
+    <xsd:complexType name="DietTypeCodeDetails">
+        <xsd:annotation>
+            <xsd:documentation xml:lang="en">A set of diet type code details (diet type code and diet type sub code) for the product.</xsd:documentation>
+        </xsd:annotation>
+        <xsd:sequence>
+            <xsd:element maxOccurs="unbounded" minOccurs="0" name="dietType" type="DietTypeCode"/>
+            <xsd:element maxOccurs="unbounded" minOccurs="0" name="dietTypeSubcode" type="LangString"/>
+        </xsd:sequence>
+        <xsd:attribute name="id" type="xsd:anyURI"/>
+    </xsd:complexType>
+    <xsd:complexType name="Discount">
+        <xsd:annotation>
+            <xsd:documentation xml:lang="en">Provides information on a discount applicable to an offer for example 2 percent.</xsd:documentation>
+        </xsd:annotation>
+        <xsd:sequence>
+            <xsd:element name="discountRepeatsPerMultipleMinimum" type="xsd:boolean"/>
+            <xsd:element maxOccurs="unbounded" minOccurs="0" name="discountType" type="DiscountTypeCode"/>
+            <xsd:element maxOccurs="unbounded" minOccurs="0" name="eligibleTradeChannel" type="TradeChannelCode"/>
+            <xsd:element maxOccurs="unbounded" minOccurs="0" name="exactDiscountAmount" type="PriceSpecification"/>
+            <xsd:element name="exactDiscountPercentage" type="xsd:float"/>
+            <xsd:element maxOccurs="unbounded" minOccurs="0" name="exclusionDescription" type="LangString"/>
+            <xsd:element name="isOnlyAvailableThroughRetailer" type="xsd:boolean"/>
+            <xsd:element name="isOnlyWithMailingListSignup" type="xsd:boolean"/>
+            <xsd:element maxOccurs="unbounded" minOccurs="0" name="isOnlyWithPaymentCard" type="PaymentMethod"/>
+            <xsd:element name="isOnlyWithRetailerLoyaltyCard" type="xsd:boolean"/>
+            <xsd:element name="isOnlyWithRetailerPaymentCard" type="xsd:boolean"/>
+            <xsd:element name="isPromoterExclusiveOffer" type="xsd:boolean"/>
+            <xsd:element maxOccurs="unbounded" minOccurs="0" name="maximumDiscountAmount" type="PriceSpecification"/>
+            <xsd:element name="maximumDiscountPercentage" type="xsd:float"/>
+            <xsd:element name="maximumQualifyingItems" type="xsd:integer"/>
+            <xsd:element maxOccurs="unbounded" minOccurs="0" name="maximumQualifyingSpend" type="PriceSpecification"/>
+            <xsd:element maxOccurs="unbounded" minOccurs="0" name="minimumDiscountAmount" type="PriceSpecification"/>
+            <xsd:element name="minimumDiscountPercentage" type="xsd:float"/>
+            <xsd:element name="minimumQualifyingItems" type="xsd:integer"/>
+            <xsd:element maxOccurs="unbounded" minOccurs="0" name="minimumQualifyingSpend" type="PriceSpecification"/>
+            <xsd:element maxOccurs="unbounded" minOccurs="0" name="offerRedemptionType" type="OfferRedemptionTypeCode"/>
+            <xsd:element maxOccurs="unbounded" minOccurs="0" name="offerRestrictionDescription" type="LangString"/>
+            <xsd:element maxOccurs="unbounded" minOccurs="0" name="qualifyingBrandName" type="LangString"/>
+            <xsd:element name="qualifyingGPCs" type="xsd:string"/>
+            <xsd:element maxOccurs="unbounded" minOccurs="0" name="qualifyingProductCategoryDescription" type="LangString"/>
+            <xsd:element name="qualifyingProductClassificationCode" type="AdditionalProductClassificationDetails"/>
+            <xsd:element name="qualifyingProductGTINs" type="xsd:string"/>
+            <xsd:element maxOccurs="unbounded" minOccurs="0" name="qualifyingSubBrandName" type="LangString"/>
+            <xsd:element name="selectedProductsOnly" type="xsd:boolean"/>
+        </xsd:sequence>
+        <xsd:attribute name="id" type="xsd:anyURI"/>
+    </xsd:complexType>
+    <xsd:complexType name="FoodAndBeveragePreparationInformation">
+        <xsd:annotation>
+            <xsd:documentation xml:lang="en">Food and Beverage Preparation Information is a complex data type that indicates a preparation state code and preparation instructions.</xsd:documentation>
+        </xsd:annotation>
+        <xsd:sequence>
+            <xsd:element name="convenienceLevelPercent" type="xsd:float"/>
+            <xsd:element maxOccurs="unbounded" minOccurs="0" name="manufacturerPreparationCode" type="PreparationTypeCode"/>
+            <xsd:element maxOccurs="unbounded" minOccurs="0" name="maximumOptimumConsumptionTemperature" type="QuantitativeValue"/>
+            <xsd:element maxOccurs="unbounded" minOccurs="0" name="minimumOptimumConsumptionTemperature" type="QuantitativeValue"/>
+            <xsd:element maxOccurs="unbounded" minOccurs="0" name="preparationCode" type="PreparationTypeCode"/>
+            <xsd:element maxOccurs="unbounded" minOccurs="0" name="preparationConsumptionPrecautions" type="LangString"/>
+            <xsd:element maxOccurs="unbounded" minOccurs="0" name="preparationInstructions" type="LangString"/>
+            <xsd:element maxOccurs="unbounded" minOccurs="0" name="yield" type="ProductYieldDetails"/>
+        </xsd:sequence>
+        <xsd:attribute name="id" type="xsd:anyURI"/>
+    </xsd:complexType>
+    <xsd:complexType name="FoodBeverageTobaccoIngredientDetails">
+        <xsd:annotation>
+            <xsd:documentation xml:lang="en">Food Beverage Tobacco Ingredient is a complex data type that includes an ingredient statement and details.</xsd:documentation>
+        </xsd:annotation>
+        <xsd:sequence>
+            <xsd:element name="ingredientContentPercentage" type="xsd:float"/>
+            <xsd:element maxOccurs="unbounded" minOccurs="0" name="ingredientName" type="LangString"/>
+            <xsd:element name="ingredientSequence" type="xsd:integer"/>
+        </xsd:sequence>
+        <xsd:attribute name="id" type="xsd:anyURI"/>
+    </xsd:complexType>
+    <xsd:complexType name="FoodBeverageTobaccoProduct">
+        <xsd:annotation>
+            <xsd:documentation xml:lang="en">A food, beverage or tobacco product.</xsd:documentation>
+        </xsd:annotation>
+        <xsd:complexContent>
+            <xsd:extension base="Product">
+                <xsd:sequence>
+                    <xsd:element maxOccurs="unbounded" minOccurs="0" name="allergenSpecificationAgency" type="LangString"/>
+                    <xsd:element maxOccurs="unbounded" minOccurs="0" name="allergenSpecificationName" type="LangString"/>
+                    <xsd:element maxOccurs="unbounded" minOccurs="0" name="allergenStatement" type="LangString"/>
+                    <xsd:element maxOccurs="unbounded" minOccurs="0" name="biotinPerNutrientBasis" type="NutritionMeasurementType"/>
+                    <xsd:element maxOccurs="unbounded" minOccurs="0" name="calciumPerNutrientBasis" type="NutritionMeasurementType"/>
+                    <xsd:element maxOccurs="unbounded" minOccurs="0" name="carbohydratesPerNutrientBasis" type="NutritionMeasurementType"/>
+                    <xsd:element maxOccurs="unbounded" minOccurs="0" name="chloridePerNutrientBasis" type="NutritionMeasurementType"/>
+                    <xsd:element maxOccurs="unbounded" minOccurs="0" name="cholesterolPerNutrientBasis" type="NutritionMeasurementType"/>
+                    <xsd:element maxOccurs="unbounded" minOccurs="0" name="chromiumPerNutrientBasis" type="NutritionMeasurementType"/>
+                    <xsd:element maxOccurs="unbounded" minOccurs="0" name="copperPerNutrientBasis" type="NutritionMeasurementType"/>
+                    <xsd:element maxOccurs="unbounded" minOccurs="0" name="dietCode" type="DietTypeCodeDetails"/>
+                    <xsd:element maxOccurs="unbounded" minOccurs="0" name="dietTypeDescription" type="LangString"/>
+                    <xsd:element name="drainedWeight" type="QuantitativeValue"/>
+                    <xsd:element maxOccurs="unbounded" minOccurs="0" name="energyFromFatPerNutrientBasis" type="NutritionMeasurementType"/>
+                    <xsd:element maxOccurs="unbounded" minOccurs="0" name="energyPerNutrientBasis" type="NutritionMeasurementType"/>
+                    <xsd:element maxOccurs="unbounded" minOccurs="0" name="fatPerNutrientBasis" type="NutritionMeasurementType"/>
+                    <xsd:element maxOccurs="unbounded" minOccurs="0" name="fibrePerNutrientBasis" type="NutritionMeasurementType"/>
+                    <xsd:element maxOccurs="unbounded" minOccurs="0" name="fluoridePerNutrientBasis" type="NutritionMeasurementType"/>
+                    <xsd:element maxOccurs="unbounded" minOccurs="0" name="folicAcidPerNutrientBasis" type="NutritionMeasurementType"/>
+                    <xsd:element maxOccurs="unbounded" minOccurs="0" name="foodBeverageRefrigerationClaim" type="FoodBeverageRefrigerationClaimCode"/>
+                    <xsd:element maxOccurs="unbounded" minOccurs="0" name="foodBeverageTargetUse" type="FoodBeverageTargetUseCode"/>
+                    <xsd:element maxOccurs="unbounded" minOccurs="0" name="geneticallyModifiedDeclaration" type="LevelOfContainmentCode"/>
+                    <xsd:element maxOccurs="unbounded" minOccurs="0" name="hasAllergen" type="AllergenDetails"/>
+                    <xsd:element maxOccurs="unbounded" minOccurs="0" name="ingredient" type="FoodBeverageTobaccoIngredientDetails"/>
+                    <xsd:element maxOccurs="unbounded" minOccurs="0" name="ingredientOfConcern" type="LangString"/>
+                    <xsd:element maxOccurs="unbounded" minOccurs="0" name="ingredientStatement" type="LangString"/>
+                    <xsd:element maxOccurs="unbounded" minOccurs="0" name="iodinePerNutrientBasis" type="NutritionMeasurementType"/>
+                    <xsd:element maxOccurs="unbounded" minOccurs="0" name="ironPerNutrientBasis" type="NutritionMeasurementType"/>
+                    <xsd:element maxOccurs="unbounded" minOccurs="0" name="irradiatedCode" type="NonbinaryLogicCode"/>
+                    <xsd:element maxOccurs="unbounded" minOccurs="0" name="isInstant" type="NonbinaryLogicCode"/>
+                    <xsd:element maxOccurs="unbounded" minOccurs="0" name="isSliced" type="NonbinaryLogicCode"/>
+                    <xsd:element name="juiceContentPercent" type="xsd:float"/>
+                    <xsd:element maxOccurs="unbounded" minOccurs="0" name="magnesiumPerNutrientBasis" type="NutritionMeasurementType"/>
+                    <xsd:element maxOccurs="unbounded" minOccurs="0" name="manganesePerNutrientBasis" type="NutritionMeasurementType"/>
+                    <xsd:element maxOccurs="unbounded" minOccurs="0" name="molybdenumPerNutrientBasis" type="NutritionMeasurementType"/>
+                    <xsd:element maxOccurs="unbounded" minOccurs="0" name="monounsaturatedFatPerNutrientBasis" type="NutritionMeasurementType"/>
+                    <xsd:element maxOccurs="unbounded" minOccurs="0" name="niacinPerNutrientBasis" type="NutritionMeasurementType"/>
+                    <xsd:element name="numberOfServingsPerPackage" type="xsd:float"/>
+                    <xsd:element maxOccurs="unbounded" minOccurs="0" name="numberOfServingsPerPackageMeasurementPrecision" type="MeasurementPrecisionCode"/>
+                    <xsd:element maxOccurs="unbounded" minOccurs="0" name="numberOfServingsRangeDescription" type="LangString"/>
+                    <xsd:element maxOccurs="unbounded" minOccurs="0" name="nutrientBasisQuantity" type="QuantitativeValue"/>
+                    <xsd:element maxOccurs="unbounded" minOccurs="0" name="nutrientBasisQuantityType" type="NutrientBasisQuantityCode"/>
+                    <xsd:element maxOccurs="unbounded" minOccurs="0" name="nutrientMeasurementPrecision" type="MeasurementPrecisionCode"/>
+                    <xsd:element maxOccurs="unbounded" minOccurs="0" name="nutritionalClaim" type="NutritionalClaimTypeCode"/>
+                    <xsd:element maxOccurs="unbounded" minOccurs="0" name="nutritionalClaimStatement" type="LangString"/>
+                    <xsd:element maxOccurs="unbounded" minOccurs="0" name="packagingMarkedDietAllergenType" type="PackagingMarkedDietAllergenCode"/>
+                    <xsd:element maxOccurs="unbounded" minOccurs="0" name="packagingMarkedFreeFrom" type="PackagingMarkedFreeFromCode"/>
+                    <xsd:element maxOccurs="unbounded" minOccurs="0" name="pantothenicAcidPerNutrientBasis" type="NutritionMeasurementType"/>
+                    <xsd:element maxOccurs="unbounded" minOccurs="0" name="phosphorusPerNutrientBasis" type="NutritionMeasurementType"/>
+                    <xsd:element maxOccurs="unbounded" minOccurs="0" name="polyolsPerNutrientBasis" type="NutritionMeasurementType"/>
+                    <xsd:element maxOccurs="unbounded" minOccurs="0" name="polyunsaturatedFatPerNutrientBasis" type="NutritionMeasurementType"/>
+                    <xsd:element maxOccurs="unbounded" minOccurs="0" name="potassiumPerNutrientBasis" type="NutritionMeasurementType"/>
+                    <xsd:element maxOccurs="unbounded" minOccurs="0" name="preparationInformation" type="FoodAndBeveragePreparationInformation"/>
+                    <xsd:element maxOccurs="unbounded" minOccurs="0" name="preservationTechnique" type="PreservationTechniqueCode"/>
+                    <xsd:element maxOccurs="unbounded" minOccurs="0" name="proteinPerNutrientBasis" type="NutritionMeasurementType"/>
+                    <xsd:element maxOccurs="unbounded" minOccurs="0" name="reheatingClaim" type="NonbinaryLogicCode"/>
+                    <xsd:element maxOccurs="unbounded" minOccurs="0" name="riboflavinPerNutrientBasis" type="NutritionMeasurementType"/>
+                    <xsd:element maxOccurs="unbounded" minOccurs="0" name="saltPerNutrientBasis" type="NutritionMeasurementType"/>
+                    <xsd:element maxOccurs="unbounded" minOccurs="0" name="saturatedFatPerNutrientBasis" type="NutritionMeasurementType"/>
+                    <xsd:element maxOccurs="unbounded" minOccurs="0" name="seleniumPerNutrientBasis" type="NutritionMeasurementType"/>
+                    <xsd:element maxOccurs="unbounded" minOccurs="0" name="servingSize" type="QuantitativeValue"/>
+                    <xsd:element maxOccurs="unbounded" minOccurs="0" name="servingSizeDescription" type="LangString"/>
+                    <xsd:element maxOccurs="unbounded" minOccurs="0" name="servingSuggestion" type="LangString"/>
+                    <xsd:element maxOccurs="unbounded" minOccurs="0" name="sodiumPerNutrientBasis" type="NutritionMeasurementType"/>
+                    <xsd:element maxOccurs="unbounded" minOccurs="0" name="sourceAnimal" type="SourceAnimalCode"/>
+                    <xsd:element maxOccurs="unbounded" minOccurs="0" name="starchPerNutrientBasis" type="NutritionMeasurementType"/>
+                    <xsd:element maxOccurs="unbounded" minOccurs="0" name="sugarsPerNutrientBasis" type="NutritionMeasurementType"/>
+                    <xsd:element maxOccurs="unbounded" minOccurs="0" name="thiaminPerNutrientBasis" type="NutritionMeasurementType"/>
+                    <xsd:element maxOccurs="unbounded" minOccurs="0" name="transFatPerNutrientBasis" type="NutritionMeasurementType"/>
+                    <xsd:element maxOccurs="unbounded" minOccurs="0" name="vitaminAPerNutrientBasis" type="NutritionMeasurementType"/>
+                    <xsd:element maxOccurs="unbounded" minOccurs="0" name="vitaminB12PerNutrientBasis" type="NutritionMeasurementType"/>
+                    <xsd:element maxOccurs="unbounded" minOccurs="0" name="vitaminB6PerNutrientBasis" type="NutritionMeasurementType"/>
+                    <xsd:element maxOccurs="unbounded" minOccurs="0" name="vitaminCPerNutrientBasis" type="NutritionMeasurementType"/>
+                    <xsd:element maxOccurs="unbounded" minOccurs="0" name="vitaminDPerNutrientBasis" type="NutritionMeasurementType"/>
+                    <xsd:element maxOccurs="unbounded" minOccurs="0" name="vitaminEPerNutrientBasis" type="NutritionMeasurementType"/>
+                    <xsd:element maxOccurs="unbounded" minOccurs="0" name="vitaminKPerNutrientBasis" type="NutritionMeasurementType"/>
+                    <xsd:element maxOccurs="unbounded" minOccurs="0" name="zincPerNutrientBasis" type="NutritionMeasurementType"/>
+                </xsd:sequence>
+            </xsd:extension>
+        </xsd:complexContent>
+    </xsd:complexType>
+    <xsd:complexType name="Footwear">
+        <xsd:annotation>
+            <xsd:documentation xml:lang="en"> Outerwear that is worn on the feet such as shoes or boots.</xsd:documentation>
+        </xsd:annotation>
+        <xsd:complexContent>
+            <xsd:extension base="WearableProduct">
+                <xsd:sequence>
+                    <xsd:element maxOccurs="unbounded" minOccurs="0" name="footwearFasteningType" type="FootwearFasteningTypeCode"/>
+                    <xsd:element maxOccurs="unbounded" minOccurs="0" name="footwearUpperType" type="UpperTypeCode"/>
+                    <xsd:element maxOccurs="unbounded" minOccurs="0" name="upperMaterialType" type="TextileMaterialDetails"/>
+                </xsd:sequence>
+            </xsd:extension>
+        </xsd:complexContent>
+    </xsd:complexType>
+    <xsd:complexType name="FruitsVegetables">
+        <xsd:annotation>
+            <xsd:documentation xml:lang="en">Contains properties related specifically to fruit and vegetable products.</xsd:documentation>
+        </xsd:annotation>
+        <xsd:complexContent>
+            <xsd:extension base="FoodBeverageTobaccoProduct">
+                <xsd:sequence>
+                    <xsd:element maxOccurs="unbounded" minOccurs="0" name="isPittedStoned" type="NonbinaryLogicCode"/>
+                    <xsd:element maxOccurs="unbounded" minOccurs="0" name="isSeedless" type="NonbinaryLogicCode"/>
+                    <xsd:element maxOccurs="unbounded" minOccurs="0" name="isShelledPeeled" type="NonbinaryLogicCode"/>
+                    <xsd:element maxOccurs="unbounded" minOccurs="0" name="isWashedReadyToEat" type="NonbinaryLogicCode"/>
+                    <xsd:element maxOccurs="unbounded" minOccurs="0" name="maturationMethod" type="MaturationMethodCode"/>
+                </xsd:sequence>
+            </xsd:extension>
+        </xsd:complexContent>
+    </xsd:complexType>
+    <xsd:complexType name="GeoCoordinates">
+        <xsd:annotation>
+            <xsd:documentation xml:lang="en">The geographic coordinates of a place or event.</xsd:documentation>
+        </xsd:annotation>
+        <xsd:sequence>
+            <xsd:element name="coordinateReferenceSystem" type="xsd:anyURI"/>
+            <xsd:element name="elevation" type="xsd:string"/>
+            <xsd:element name="latitude" type="xsd:string"/>
+            <xsd:element name="longitude" type="xsd:string"/>
+        </xsd:sequence>
+        <xsd:attribute name="id" type="xsd:anyURI"/>
+    </xsd:complexType>
+    <xsd:complexType name="GeoShape">
+        <xsd:annotation>
+            <xsd:documentation xml:lang="en">The geographic shape of a place. A GeoShape can be described using several properties whose values are based on latitude/longitude pairs. Either whitespace or commas can be used to separate latitude and longitude; whitespace should be used when writing a list of several such points.</xsd:documentation>
+        </xsd:annotation>
+        <xsd:sequence>
+            <xsd:element name="circle" type="xsd:string"/>
+            <xsd:element name="line" type="xsd:string"/>
+            <xsd:element name="polygon" type="xsd:string"/>
+        </xsd:sequence>
+        <xsd:attribute name="id" type="xsd:anyURI"/>
+    </xsd:complexType>
+    <xsd:complexType name="LocationID_Details">
+        <xsd:annotation>
+            <xsd:documentation xml:lang="en">Government bodies, trade organisations, and other parties issue identifiers that are associated to locations. Linking these identifiers to GLN and one another supports consolidating records, mapping related, collaborative identifiers, enhances search ability and enables more efficient transitions between identifiers.  This class provides a mechanism for connecting and sharing location identifiers.</xsd:documentation>
+        </xsd:annotation>
+        <xsd:sequence>
+            <xsd:element name="locationID" type="xsd:string"/>
+            <xsd:element name="locationID_Qualifier" type="xsd:string"/>
+            <xsd:element maxOccurs="unbounded" minOccurs="0" name="locationID_Type" type="LocationID_Type"/>
+            <xsd:element name="locationID_URI" type="xsd:anyURI"/>
+        </xsd:sequence>
+        <xsd:attribute name="id" type="xsd:anyURI"/>
+    </xsd:complexType>
+    <xsd:complexType name="LocationStatusHistory">
+        <xsd:annotation>
+            <xsd:documentation xml:lang="en">Over the lifetime of a location, it may go through periods of being active and inactive. gs1:LocationStatusHistory allows changes in status to be communicated in advance and tracked over time.</xsd:documentation>
+        </xsd:annotation>
+        <xsd:sequence>
+            <xsd:element maxOccurs="unbounded" minOccurs="0" name="locationStatus" type="StatusType"/>
+            <xsd:element name="statusTimestamp" type="xsd:dateTime"/>
+        </xsd:sequence>
+        <xsd:attribute name="id" type="xsd:anyURI"/>
+    </xsd:complexType>
+    <xsd:complexType name="MeatPoultry">
+        <xsd:annotation>
+            <xsd:documentation xml:lang="en">Meat and poultry products.</xsd:documentation>
+        </xsd:annotation>
+        <xsd:complexContent>
+            <xsd:extension base="FoodBeverageTobaccoProduct">
+                <xsd:sequence>
+                    <xsd:element maxOccurs="unbounded" minOccurs="0" name="anatomicalForm" type="AnatomicalFormCode"/>
+                    <xsd:element maxOccurs="unbounded" minOccurs="0" name="bonelessClaim" type="NonbinaryLogicCode"/>
+                    <xsd:element maxOccurs="unbounded" minOccurs="0" name="meatPoultryType" type="LangString"/>
+                    <xsd:element maxOccurs="unbounded" minOccurs="0" name="minimumMeatPoultryContent" type="QuantitativeValue"/>
+                </xsd:sequence>
+            </xsd:extension>
+        </xsd:complexContent>
+    </xsd:complexType>
+    <xsd:complexType name="MilkButterCreamYogurtCheeseEggsSubstitutes">
+        <xsd:annotation>
+            <xsd:documentation xml:lang="en">Milk butter cream yogurts cheese eggs and any substitutes for these products.</xsd:documentation>
+        </xsd:annotation>
+        <xsd:complexContent>
+            <xsd:extension base="FoodBeverageTobaccoProduct">
+                <xsd:sequence>
+                    <xsd:element maxOccurs="unbounded" minOccurs="0" name="cheeseFirmness" type="CheeseFirmnessCode"/>
+                    <xsd:element maxOccurs="unbounded" minOccurs="0" name="cheeseMaturationPeriodDescription" type="LangString"/>
+                    <xsd:element name="fatInMilkContent" type="xsd:float"/>
+                    <xsd:element name="fatpercentageInDryMatter" type="xsd:float"/>
+                    <xsd:element maxOccurs="unbounded" minOccurs="0" name="isHomogenised" type="NonbinaryLogicCode"/>
+                    <xsd:element maxOccurs="unbounded" minOccurs="0" name="isRindEdible" type="NonbinaryLogicCode"/>
+                    <xsd:element maxOccurs="unbounded" minOccurs="0" name="sharpnessOfCheese" type="SharpnessOfCheeseCode"/>
+                </xsd:sequence>
+            </xsd:extension>
+        </xsd:complexContent>
+    </xsd:complexType>
+    <xsd:complexType name="NutritionMeasurementType">
+        <xsd:annotation>
+            <xsd:documentation xml:lang="en">A class providing nutritional value and intake percent.</xsd:documentation>
+        </xsd:annotation>
+        <xsd:complexContent>
+            <xsd:extension base="QuantitativeValue">
+                <xsd:sequence>
+                    <xsd:element name="dailyValueIntakePercent" type="xsd:float"/>
+                </xsd:sequence>
+            </xsd:extension>
+        </xsd:complexContent>
+    </xsd:complexType>
+    <xsd:complexType name="Offer">
+        <xsd:annotation>
+            <xsd:documentation xml:lang="en">An offer to transfer some rights to an item or to provide a service,for example, an offer to sell tickets to an event, to rent the DVD of a movie, to stream a TV show over the internet, to repair a motorcycle, or to loan a book.</xsd:documentation>
+        </xsd:annotation>
+        <xsd:sequence>
+            <xsd:element maxOccurs="unbounded" minOccurs="0" name="acceptedPaymentMethod" type="PaymentMethod"/>
+            <xsd:element name="availabilityEnds" type="xsd:dateTime"/>
+            <xsd:element name="availabilityStarts" type="xsd:dateTime"/>
+            <xsd:element maxOccurs="unbounded" minOccurs="0" name="availableAtOrFrom" type="Place"/>
+            <xsd:element maxOccurs="unbounded" minOccurs="0" name="eligibleQuantity" type="QuantitativeValue"/>
+            <xsd:element maxOccurs="unbounded" minOccurs="0" name="eligibleQuantityMaximum" type="QuantitativeValue"/>
+            <xsd:element maxOccurs="unbounded" minOccurs="0" name="eligibleQuantityMinimum" type="QuantitativeValue"/>
+            <xsd:element maxOccurs="unbounded" minOccurs="0" name="itemOffered" type="Product"/>
+            <xsd:element maxOccurs="unbounded" minOccurs="0" name="offerDescription" type="LangString"/>
+            <xsd:element maxOccurs="unbounded" minOccurs="0" name="offerDiscount" type="Discount"/>
+            <xsd:element maxOccurs="unbounded" minOccurs="0" name="offerRedemptionURL" type="ReferencedFileDetails"/>
+            <xsd:element name="paymentTerms" type="xsd:string"/>
+            <xsd:element maxOccurs="unbounded" minOccurs="0" name="priceSpecification" type="PriceSpecification"/>
+            <xsd:element maxOccurs="unbounded" minOccurs="0" name="seeker" type="Organization"/>
+            <xsd:element maxOccurs="unbounded" minOccurs="0" name="seller" type="Organization"/>
+            <xsd:element maxOccurs="unbounded" minOccurs="0" name="warranty" type="WarrantyPromise"/>
+        </xsd:sequence>
+        <xsd:attribute name="id" type="xsd:anyURI"/>
+    </xsd:complexType>
+    <xsd:complexType name="OrganicClaimDetails">
+        <xsd:annotation>
+            <xsd:documentation xml:lang="en">A set of organic claim details for the product.</xsd:documentation>
+        </xsd:annotation>
+        <xsd:sequence>
+            <xsd:element name="organicClaimAgency" type="OrganicClaimAgencyCode"/>
+            <xsd:element name="organicPercentClaim" type="xsd:float"/>
+        </xsd:sequence>
+        <xsd:attribute name="id" type="xsd:anyURI"/>
+    </xsd:complexType>
+    <xsd:complexType name="Organization">
+        <xsd:annotation>
+            <xsd:documentation xml:lang="en">An Organization is any legal or physical entity involved at any point in any supply chain and upon which there is a need to retrieve predefined information. An Organization is uniquely identified by a Global Location Number (GLN).</xsd:documentation>
+        </xsd:annotation>
+        <xsd:sequence>
+            <xsd:element maxOccurs="unbounded" minOccurs="0" name="additionalOrganizationID" type="OrganizationID_Details"/>
+            <xsd:element name="additionalOrganizationIdentificationTypeValue" type="xsd:string"/>
+            <xsd:element maxOccurs="unbounded" minOccurs="0" name="address" type="PostalAddress"/>
+            <xsd:element maxOccurs="unbounded" minOccurs="0" name="afterHoursContact" type="ContactPoint"/>
+            <xsd:element maxOccurs="unbounded" minOccurs="0" name="certification" type="CertificationDetails"/>
+            <xsd:element maxOccurs="unbounded" minOccurs="0" name="contactPoint" type="ContactPoint"/>
+            <xsd:element maxOccurs="unbounded" minOccurs="0" name="department" type="LangString"/>
+            <xsd:element maxOccurs="unbounded" minOccurs="0" name="glnType" type="GLN_TypeCode"/>
+            <xsd:element name="globalLocationNumber" type="xsd:string"/>
+            <xsd:element maxOccurs="unbounded" minOccurs="0" name="hasPrimaryLocation" type="Place"/>
+            <xsd:element maxOccurs="unbounded" minOccurs="0" name="lesseeOf" type="Place"/>
+            <xsd:element maxOccurs="unbounded" minOccurs="0" name="lessorFor" type="Place"/>
+            <xsd:element maxOccurs="unbounded" minOccurs="0" name="location" type="Place"/>
+            <xsd:element maxOccurs="unbounded" minOccurs="0" name="makesOffer" type="Offer"/>
+            <xsd:element maxOccurs="unbounded" minOccurs="0" name="managedBy" type="Organization"/>
+            <xsd:element maxOccurs="unbounded" minOccurs="0" name="manages">
+                <xsd:complexType>
+                    <xsd:choice>
+                        <xsd:element name="Organization" type="Organization"/>
+                        <xsd:element name="Place" type="Place"/>
+                    </xsd:choice>
+                </xsd:complexType>
+            </xsd:element>
+            <xsd:element maxOccurs="unbounded" minOccurs="0" name="occupies" type="Place"/>
+            <xsd:element maxOccurs="unbounded" minOccurs="0" name="organizationHistory" type="OrganizationStatusHistory"/>
+            <xsd:element maxOccurs="unbounded" minOccurs="0" name="organizationName" type="LangString"/>
+            <xsd:element maxOccurs="unbounded" minOccurs="0" name="organizationRole" type="OrganizationRoleType"/>
+            <xsd:element maxOccurs="unbounded" minOccurs="0" name="ownedBy" type="Organization"/>
+            <xsd:element maxOccurs="unbounded" minOccurs="0" name="owns">
+                <xsd:complexType>
+                    <xsd:choice>
+                        <xsd:element name="Organization" type="Organization"/>
+                        <xsd:element name="Place" type="Place"/>
+                    </xsd:choice>
+                </xsd:complexType>
+            </xsd:element>
+            <xsd:element maxOccurs="unbounded" minOccurs="0" name="parentOrganization" type="Organization"/>
+            <xsd:element name="partyGLN" type="xsd:string"/>
+            <xsd:element maxOccurs="unbounded" minOccurs="0" name="replacedByOrganization" type="Organization"/>
+            <xsd:element maxOccurs="unbounded" minOccurs="0" name="replacedOrganization" type="Organization"/>
+            <xsd:element maxOccurs="unbounded" minOccurs="0" name="responsibleForLocation" type="Place"/>
+            <xsd:element maxOccurs="unbounded" minOccurs="0" name="subOrganization" type="Organization"/>
+            <xsd:element maxOccurs="unbounded" minOccurs="0" name="usesManagedLocation" type="Place"/>
+        </xsd:sequence>
+        <xsd:attribute name="id" type="xsd:anyURI"/>
+    </xsd:complexType>
+    <xsd:complexType name="OrganizationID_Details">
+        <xsd:annotation>
+            <xsd:documentation xml:lang="en">Government bodies, trade organisations, and other parties issue identifiers that are associated to legal entities and/or functions. Linking these identifiers to GLN and one another supports consolidating records, mapping related, collaborative identifiers, enhances search ability and enables more efficient transitions between identifiers.  This class provides a mechanism for connecting and sharing party identifiers.</xsd:documentation>
+        </xsd:annotation>
+        <xsd:sequence>
+            <xsd:element name="organizationID" type="xsd:string"/>
+            <xsd:element name="organizationID_Qualifier" type="xsd:string"/>
+            <xsd:element maxOccurs="unbounded" minOccurs="0" name="organizationID_Type" type="OrganizationID_Type"/>
+            <xsd:element name="organizationID_URI" type="xsd:anyURI"/>
+        </xsd:sequence>
+        <xsd:attribute name="id" type="xsd:anyURI"/>
+    </xsd:complexType>
+    <xsd:complexType name="OrganizationStatusHistory">
+        <xsd:annotation>
+            <xsd:documentation xml:lang="en">Over the lifetime of an organisation, it may go through periods of being active and inactive. gs1:OrganizationStatusHistory allows changes in status to be communicated in advance and tracked over time.</xsd:documentation>
+        </xsd:annotation>
+        <xsd:sequence>
+            <xsd:element maxOccurs="unbounded" minOccurs="0" name="organizationStatus" type="StatusType"/>
+            <xsd:element name="statusTimestamp" type="xsd:dateTime"/>
+        </xsd:sequence>
+        <xsd:attribute name="id" type="xsd:anyURI"/>
+    </xsd:complexType>
+    <xsd:complexType name="PackagingDetails">
+        <xsd:annotation>
+            <xsd:documentation xml:lang="en">Details on packaging for a product for example packaging type (bottle), materials, features, recycling, etc..</xsd:documentation>
+        </xsd:annotation>
+        <xsd:sequence>
+            <xsd:element maxOccurs="unbounded" minOccurs="0" name="hasReturnablePackageDeposit" type="ReturnablePackageDepositDetails"/>
+            <xsd:element maxOccurs="unbounded" minOccurs="0" name="packagingFeature" type="PackagingFeatureCode"/>
+            <xsd:element maxOccurs="unbounded" minOccurs="0" name="packagingFunction" type="PackagingFunctionCode"/>
+            <xsd:element maxOccurs="unbounded" minOccurs="0" name="packagingMaterial" type="PackagingMaterialDetails"/>
+            <xsd:element maxOccurs="unbounded" minOccurs="0" name="packagingRecyclingProcessType" type="PackagingRecyclingProcessTypeCode"/>
+            <xsd:element maxOccurs="unbounded" minOccurs="0" name="packagingRecyclingScheme" type="PackagingRecyclingSchemeCode"/>
+            <xsd:element maxOccurs="unbounded" minOccurs="0" name="packagingShape" type="PackagingShapeCode"/>
+            <xsd:element name="packagingType" type="xsd:string"/>
+        </xsd:sequence>
+        <xsd:attribute name="id" type="xsd:anyURI"/>
+    </xsd:complexType>
+    <xsd:complexType name="PackagingMaterialDetails">
+        <xsd:annotation>
+            <xsd:documentation xml:lang="en">Information on any material used for packaging.</xsd:documentation>
+        </xsd:annotation>
+        <xsd:sequence>
+            <xsd:element maxOccurs="unbounded" minOccurs="0" name="packagingMaterialCompositionQuantity" type="QuantitativeValue"/>
+            <xsd:element maxOccurs="unbounded" minOccurs="0" name="packagingMaterialThickness" type="QuantitativeValue"/>
+            <xsd:element maxOccurs="unbounded" minOccurs="0" name="packagingMaterialType" type="PackagingMaterialTypeCode"/>
+        </xsd:sequence>
+        <xsd:attribute name="id" type="xsd:anyURI"/>
+    </xsd:complexType>
+    <xsd:complexType name="Place">
+        <xsd:annotation>
+            <xsd:documentation xml:lang="en">Entities that have a somewhat fixed, physical location.</xsd:documentation>
+        </xsd:annotation>
+        <xsd:sequence>
+            <xsd:element maxOccurs="unbounded" minOccurs="0" name="additionalLocationID" type="LocationID_Details"/>
+            <xsd:element maxOccurs="unbounded" minOccurs="0" name="address" type="PostalAddress"/>
+            <xsd:element maxOccurs="unbounded" minOccurs="0" name="afterHoursContact" type="ContactPoint"/>
+            <xsd:element maxOccurs="unbounded" minOccurs="0" name="baseLocation" type="Place"/>
+            <xsd:element maxOccurs="unbounded" minOccurs="0" name="certification" type="CertificationDetails"/>
+            <xsd:element maxOccurs="unbounded" minOccurs="0" name="contactPoint" type="ContactPoint"/>
+            <xsd:element maxOccurs="unbounded" minOccurs="0" name="containedInPlace" type="Place"/>
+            <xsd:element maxOccurs="unbounded" minOccurs="0" name="containsPlace" type="Place"/>
+            <xsd:element name="digitalAddress" type="xsd:string"/>
+            <xsd:element maxOccurs="unbounded" minOccurs="0" name="digitalLocationName" type="LangString"/>
+            <xsd:element maxOccurs="unbounded" minOccurs="0" name="geo">
+                <xsd:complexType>
+                    <xsd:choice>
+                        <xsd:element name="GeoCoordinates" type="GeoCoordinates"/>
+                        <xsd:element name="GeoShape" type="GeoShape"/>
+                    </xsd:choice>
+                </xsd:complexType>
+            </xsd:element>
+            <xsd:element maxOccurs="unbounded" minOccurs="0" name="glnType" type="GLN_TypeCode"/>
+            <xsd:element name="globalLocationNumber" type="xsd:string"/>
+            <xsd:element maxOccurs="unbounded" minOccurs="0" name="leasedFrom" type="Organization"/>
+            <xsd:element maxOccurs="unbounded" minOccurs="0" name="leasedTo" type="Organization"/>
+            <xsd:element name="locationGLN" type="xsd:string"/>
+            <xsd:element maxOccurs="unbounded" minOccurs="0" name="locationHistory" type="LocationStatusHistory"/>
+            <xsd:element maxOccurs="unbounded" minOccurs="0" name="locationRole" type="LocationRoleType"/>
+            <xsd:element maxOccurs="unbounded" minOccurs="0" name="managedBy" type="Organization"/>
+            <xsd:element maxOccurs="unbounded" minOccurs="0" name="managedFor" type="Organization"/>
+            <xsd:element maxOccurs="unbounded" minOccurs="0" name="occupiedBy" type="Organization"/>
+            <xsd:element maxOccurs="unbounded" minOccurs="0" name="ownedBy" type="Organization"/>
+            <xsd:element maxOccurs="unbounded" minOccurs="0" name="physicalLocationName" type="LangString"/>
+            <xsd:element maxOccurs="unbounded" minOccurs="0" name="primaryLocationOf" type="Organization"/>
+            <xsd:element maxOccurs="unbounded" minOccurs="0" name="relatedOrganization" type="Organization"/>
+            <xsd:element maxOccurs="unbounded" minOccurs="0" name="replacedByPlace" type="Place"/>
+            <xsd:element maxOccurs="unbounded" minOccurs="0" name="replacedPlace" type="Place"/>
+            <xsd:element maxOccurs="unbounded" minOccurs="0" name="responsibleOrganization" type="Organization"/>
+        </xsd:sequence>
+        <xsd:attribute name="id" type="xsd:anyURI"/>
+    </xsd:complexType>
+    <xsd:complexType name="PostalAddress">
+        <xsd:annotation>
+            <xsd:documentation xml:lang="en">The location at which a particular organization or person may be found or reached.</xsd:documentation>
+        </xsd:annotation>
+        <xsd:sequence>
+            <xsd:element maxOccurs="unbounded" minOccurs="0" name="addressCountry" type="Country"/>
+            <xsd:element maxOccurs="unbounded" minOccurs="0" name="addressLocality" type="LangString"/>
+            <xsd:element maxOccurs="unbounded" minOccurs="0" name="addressRegion" type="LangString"/>
+            <xsd:element maxOccurs="unbounded" minOccurs="0" name="addressSuburb" type="LangString"/>
+            <xsd:element name="countyCode" type="xsd:string"/>
+            <xsd:element maxOccurs="unbounded" minOccurs="0" name="crossStreet" type="LangString"/>
+            <xsd:element maxOccurs="unbounded" minOccurs="0" name="organizationName" type="LangString"/>
+            <xsd:element name="postOfficeBoxNumber" type="xsd:string"/>
+            <xsd:element name="postalCode" type="xsd:string"/>
+            <xsd:element maxOccurs="unbounded" minOccurs="0" name="postalName" type="LangString"/>
+            <xsd:element maxOccurs="unbounded" minOccurs="0" name="streetAddress" type="LangString"/>
+            <xsd:element maxOccurs="unbounded" minOccurs="0" name="streetAddressLine2" type="LangString"/>
+            <xsd:element maxOccurs="unbounded" minOccurs="0" name="streetAddressLine3" type="LangString"/>
+            <xsd:element maxOccurs="unbounded" minOccurs="0" name="streetAddressLine4" type="LangString"/>
+        </xsd:sequence>
+        <xsd:attribute name="id" type="xsd:anyURI"/>
+    </xsd:complexType>
+    <xsd:complexType name="PriceSpecification">
+        <xsd:annotation>
+            <xsd:documentation xml:lang="en">A structured value representing a monetary amount, consisting of a value and currency code.</xsd:documentation>
+        </xsd:annotation>
+        <xsd:sequence>
+            <xsd:element name="dutyFeeTaxAmount" type="xsd:float"/>
+            <xsd:element maxOccurs="unbounded" minOccurs="0" name="dutyFeeTaxDescription" type="LangString"/>
+            <xsd:element name="dutyFeeTaxRate" type="xsd:float"/>
+            <xsd:element maxOccurs="unbounded" minOccurs="0" name="eligibleQuantity" type="QuantitativeValue"/>
+            <xsd:element maxOccurs="unbounded" minOccurs="0" name="eligibleQuantityMaximum" type="QuantitativeValue"/>
+            <xsd:element maxOccurs="unbounded" minOccurs="0" name="eligibleQuantityMinimum" type="QuantitativeValue"/>
+            <xsd:element name="maxPrice" type="xsd:float"/>
+            <xsd:element name="minPrice" type="xsd:float"/>
+            <xsd:element name="price" type="xsd:float"/>
+            <xsd:element name="priceCurrency" type="xsd:string"/>
+            <xsd:element name="validFrom" type="xsd:dateTime"/>
+            <xsd:element name="validThrough" type="xsd:dateTime"/>
+        </xsd:sequence>
+        <xsd:attribute name="id" type="xsd:anyURI"/>
+    </xsd:complexType>
+    <xsd:complexType name="Product">
+        <xsd:annotation>
+            <xsd:documentation xml:lang="en">Any item (product or service) upon which there is a need to retrieve pre-defined information and that may be priced, or ordered, or invoiced at any point in any supply chain.</xsd:documentation>
+        </xsd:annotation>
+        <xsd:sequence>
+            <xsd:element maxOccurs="unbounded" minOccurs="0" name="additionalProductClassification" type="AdditionalProductClassificationDetails"/>
+            <xsd:element maxOccurs="unbounded" minOccurs="0" name="additionalProductDescription" type="LangString"/>
+            <xsd:element maxOccurs="unbounded" minOccurs="0" name="additive" type="AdditiveDetails"/>
+            <xsd:element maxOccurs="unbounded" minOccurs="0" name="audioFile" type="ReferencedFileDetails"/>
+            <xsd:element maxOccurs="unbounded" minOccurs="0" name="authenticity" type="AuthenticityDetails"/>
+            <xsd:element maxOccurs="unbounded" minOccurs="0" name="awardPrize" type="AwardPrizeDetails"/>
+            <xsd:element name="bestBeforeDate" type="xsd:date"/>
+            <xsd:element maxOccurs="unbounded" minOccurs="0" name="brand" type="Brand"/>
+            <xsd:element maxOccurs="unbounded" minOccurs="0" name="brandOwner" type="Organization"/>
+            <xsd:element maxOccurs="unbounded" minOccurs="0" name="certification" type="CertificationDetails"/>
+            <xsd:element maxOccurs="unbounded" minOccurs="0" name="colourCode" type="ColourCodeDetails"/>
+            <xsd:element maxOccurs="unbounded" minOccurs="0" name="colourDescription" type="LangString"/>
+            <xsd:element maxOccurs="unbounded" minOccurs="0" name="consumerHandlingStorage" type="ReferencedFileDetails"/>
+            <xsd:element maxOccurs="unbounded" minOccurs="0" name="consumerPackageDisclaimer" type="LangString"/>
+            <xsd:element name="consumerProductVariant" type="xsd:string"/>
+            <xsd:element maxOccurs="unbounded" minOccurs="0" name="consumerSafetyInformation" type="LangString"/>
+            <xsd:element maxOccurs="unbounded" minOccurs="0" name="consumerSalesCondition" type="ConsumerSalesConditionsCode"/>
+            <xsd:element maxOccurs="unbounded" minOccurs="0" name="consumerStorageInstructions" type="LangString"/>
+            <xsd:element maxOccurs="unbounded" minOccurs="0" name="consumerUsageInstructions" type="LangString"/>
+            <xsd:element maxOccurs="unbounded" minOccurs="0" name="countryOfAssembly" type="Country"/>
+            <xsd:element maxOccurs="unbounded" minOccurs="0" name="countryOfLastProcessing" type="Country"/>
+            <xsd:element maxOccurs="unbounded" minOccurs="0" name="countryOfOrigin" type="Country"/>
+            <xsd:element maxOccurs="unbounded" minOccurs="0" name="countryOfOriginStatement" type="LangString"/>
+            <xsd:element maxOccurs="unbounded" minOccurs="0" name="customerSupportCentre" type="Organization"/>
+            <xsd:element maxOccurs="unbounded" minOccurs="0" name="dependentProprietaryProduct" type="Product"/>
+            <xsd:element maxOccurs="unbounded" minOccurs="0" name="descriptiveSize" type="LangString"/>
+            <xsd:element name="dueDate" type="xsd:date"/>
+            <xsd:element maxOccurs="unbounded" minOccurs="0" name="equivalentProduct" type="Product"/>
+            <xsd:element name="expirationDate" type="xsd:date"/>
+            <xsd:element name="expirationDateTime" type="xsd:date"/>
+            <xsd:element name="firstFreezeDate" type="xsd:date"/>
+            <xsd:element maxOccurs="unbounded" minOccurs="0" name="functionalName" type="LangString"/>
+            <xsd:element name="gpcCategoryCode" type="xsd:string"/>
+            <xsd:element maxOccurs="unbounded" minOccurs="0" name="gpcCategoryDescription" type="LangString"/>
+            <xsd:element name="grossArea" type="QuantitativeValue"/>
+            <xsd:element name="grossVolume" type="QuantitativeValue"/>
+            <xsd:element name="grossWeight" type="QuantitativeValue"/>
+            <xsd:element maxOccurs="unbounded" minOccurs="0" name="growingMethod" type="GrowingMethodCode"/>
+            <xsd:element name="gtin" type="xsd:string"/>
+            <xsd:element name="harvestDate" type="xsd:date"/>
+            <xsd:element name="harvestDateEnd" type="xsd:date"/>
+            <xsd:element name="harvestDateStart" type="xsd:date"/>
+            <xsd:element name="hasBatchLotNumber" type="xsd:string"/>
+            <xsd:element name="hasSerialNumber" type="xsd:string"/>
+            <xsd:element name="hasThirdPartyControlledSerialNumber" type="xsd:string"/>
+            <xsd:element maxOccurs="unbounded" minOccurs="0" name="healthClaimDescription" type="LangString"/>
+            <xsd:element maxOccurs="unbounded" minOccurs="0" name="image" type="ReferencedFileDetails"/>
+            <xsd:element maxOccurs="unbounded" minOccurs="0" name="inPackageDepth" type="QuantitativeValue"/>
+            <xsd:element maxOccurs="unbounded" minOccurs="0" name="inPackageDiameter" type="QuantitativeValue"/>
+            <xsd:element maxOccurs="unbounded" minOccurs="0" name="inPackageHeight" type="QuantitativeValue"/>
+            <xsd:element maxOccurs="unbounded" minOccurs="0" name="inPackageWidth" type="QuantitativeValue"/>
+            <xsd:element maxOccurs="unbounded" minOccurs="0" name="includedAccessories" type="LangString"/>
+            <xsd:element maxOccurs="unbounded" minOccurs="0" name="instructionsForUse" type="ReferencedFileDetails"/>
+            <xsd:element name="isProductRecalled" type="xsd:boolean"/>
+            <xsd:element name="jws" type="xsd:anyURI"/>
+            <xsd:element maxOccurs="unbounded" minOccurs="0" name="manufacturer" type="Organization"/>
+            <xsd:element maxOccurs="unbounded" minOccurs="0" name="manufacturersWarranty" type="WarrantyPromise"/>
+            <xsd:element maxOccurs="unbounded" minOccurs="0" name="manufacturingPlant" type="Organization"/>
+            <xsd:element name="massPerUnitArea" type="QuantitativeValue"/>
+            <xsd:element name="netArea" type="QuantitativeValue"/>
+            <xsd:element name="netContent" type="QuantitativeValue"/>
+            <xsd:element name="netWeight" type="QuantitativeValue"/>
+            <xsd:element maxOccurs="unbounded" minOccurs="0" name="organicClaim" type="OrganicClaimDetails"/>
+            <xsd:element maxOccurs="unbounded" minOccurs="0" name="outOfPackageDepth" type="QuantitativeValue"/>
+            <xsd:element maxOccurs="unbounded" minOccurs="0" name="outOfPackageDiameter" type="QuantitativeValue"/>
+            <xsd:element maxOccurs="unbounded" minOccurs="0" name="outOfPackageHeight" type="QuantitativeValue"/>
+            <xsd:element maxOccurs="unbounded" minOccurs="0" name="outOfPackageWidth" type="QuantitativeValue"/>
+            <xsd:element maxOccurs="unbounded" minOccurs="0" name="packaging" type="PackagingDetails"/>
+            <xsd:element name="packagingDate" type="xsd:date"/>
+            <xsd:element maxOccurs="unbounded" minOccurs="0" name="packagingMarkedLabelAccreditation" type="PackagingMarkedLabelAccreditationCode"/>
+            <xsd:element maxOccurs="unbounded" minOccurs="0" name="primaryAlternateProduct" type="Product"/>
+            <xsd:element maxOccurs="unbounded" minOccurs="0" name="productDescription" type="LangString"/>
+            <xsd:element maxOccurs="unbounded" minOccurs="0" name="productFeatureBenefit" type="LangString"/>
+            <xsd:element maxOccurs="unbounded" minOccurs="0" name="productFormDescription" type="LangString"/>
+            <xsd:element name="productID" type="xsd:string"/>
+            <xsd:element maxOccurs="unbounded" minOccurs="0" name="productMarketingMessage" type="LangString"/>
+            <xsd:element maxOccurs="unbounded" minOccurs="0" name="productName" type="LangString"/>
+            <xsd:element maxOccurs="unbounded" minOccurs="0" name="productRange" type="LangString"/>
+            <xsd:element name="productSustainabilityInfo" type="xsd:anyURI">
+                <xsd:annotation>
+                    <xsd:documentation>This term has been deprecated. Please use gs1:sustainabilityInfo instead.</xsd:documentation>
+                </xsd:annotation>
+            </xsd:element>
+            <xsd:element name="productionDate" type="xsd:date"/>
+            <xsd:element name="productionDateTime" type="xsd:date"/>
+            <xsd:element maxOccurs="unbounded" minOccurs="0" name="productionVariantDescription" type="LangString"/>
+            <xsd:element name="productionVariantEffectiveDateTime" type="xsd:dateTime"/>
+            <xsd:element maxOccurs="unbounded" minOccurs="0" name="provenanceStatement" type="LangString"/>
+            <xsd:element maxOccurs="unbounded" minOccurs="0" name="referencedFile" type="ReferencedFileDetails"/>
+            <xsd:element maxOccurs="unbounded" minOccurs="0" name="regulatedProductName" type="LangString"/>
+            <xsd:element maxOccurs="unbounded" minOccurs="0" name="replacedByProduct" type="Product"/>
+            <xsd:element maxOccurs="unbounded" minOccurs="0" name="replacedProduct" type="Product"/>
+            <xsd:element name="sellByDate" type="xsd:date"/>
+            <xsd:element maxOccurs="unbounded" minOccurs="0" name="sizeCode" type="SizeCodeDetails"/>
+            <xsd:element name="supplierSpecifiedMinimumConsumerStorageDays" type="xsd:integer"/>
+            <xsd:element maxOccurs="unbounded" minOccurs="0" name="targetMarket" type="TargetMarketDetails"/>
+            <xsd:element maxOccurs="unbounded" minOccurs="0" name="variantDescription" type="LangString"/>
+            <xsd:element maxOccurs="unbounded" minOccurs="0" name="warningCopyDescription" type="LangString"/>
+        </xsd:sequence>
+        <xsd:attribute name="id" type="xsd:anyURI"/>
+    </xsd:complexType>
+    <xsd:complexType name="ProductYieldDetails">
+        <xsd:annotation>
+            <xsd:documentation xml:lang="en">A grouping of properties related to the yield of a food or beverage product according to a specified type of preparation.</xsd:documentation>
+        </xsd:annotation>
+        <xsd:sequence>
+            <xsd:element maxOccurs="unbounded" minOccurs="0" name="productYield" type="QuantitativeValue"/>
+            <xsd:element maxOccurs="unbounded" minOccurs="0" name="productYieldType" type="ProductYieldTypeCode"/>
+            <xsd:element name="productYieldVariationPercentage" type="xsd:float"/>
+        </xsd:sequence>
+        <xsd:attribute name="id" type="xsd:anyURI"/>
+    </xsd:complexType>
+    <xsd:complexType name="QuantitativeValue">
+        <xsd:annotation>
+            <xsd:documentation xml:lang="en">A point value or interval for product characteristics and other purposes. A unit of measurement is also specified.</xsd:documentation>
+        </xsd:annotation>
+        <xsd:sequence>
+            <xsd:element name="unitCode" type="xsd:string"/>
+            <xsd:element name="value" type="xsd:float"/>
+        </xsd:sequence>
+        <xsd:attribute name="id" type="xsd:anyURI"/>
+    </xsd:complexType>
+    <xsd:complexType name="ReferencedFileDetails">
+        <xsd:annotation>
+            <xsd:documentation xml:lang="en">Provides URL and other information on a referenced electronic file.</xsd:documentation>
+        </xsd:annotation>
+        <xsd:sequence>
+            <xsd:element name="fileLanguageCode" type="xsd:string"/>
+            <xsd:element name="filePixelHeight" type="xsd:integer"/>
+            <xsd:element name="filePixelWidth" type="xsd:integer"/>
+            <xsd:element name="referencedFileEffectiveEndDateTime" type="xsd:dateTime"/>
+            <xsd:element name="referencedFileEffectiveStartDateTime" type="xsd:dateTime"/>
+            <xsd:element maxOccurs="unbounded" minOccurs="0" name="referencedFileSize" type="QuantitativeValue"/>
+            <xsd:element maxOccurs="unbounded" minOccurs="0" name="referencedFileType" type="ReferencedFileTypeCode"/>
+            <xsd:element name="referencedFileURL" type="xsd:anyURI"/>
+        </xsd:sequence>
+        <xsd:attribute name="id" type="xsd:anyURI"/>
+    </xsd:complexType>
+    <xsd:complexType name="ReturnablePackageDepositDetails">
+        <xsd:annotation>
+            <xsd:documentation xml:lang="en">Details of the deposit for returnable packaging for a product.</xsd:documentation>
+        </xsd:annotation>
+        <xsd:sequence>
+            <xsd:element maxOccurs="unbounded" minOccurs="0" name="returnablePackageDepositAmount" type="PriceSpecification"/>
+            <xsd:element maxOccurs="unbounded" minOccurs="0" name="returnablePackageDepositRegion" type="Country"/>
+        </xsd:sequence>
+        <xsd:attribute name="id" type="xsd:anyURI"/>
+    </xsd:complexType>
+    <xsd:complexType name="Seafood">
+        <xsd:annotation>
+            <xsd:documentation xml:lang="en">Seafood Products including fish and shellfish.</xsd:documentation>
+        </xsd:annotation>
+        <xsd:complexContent>
+            <xsd:extension base="FoodBeverageTobaccoProduct">
+                <xsd:sequence>
+                    <xsd:element maxOccurs="unbounded" minOccurs="0" name="catchZone" type="LangString"/>
+                    <xsd:element maxOccurs="unbounded" minOccurs="0" name="fishType" type="LangString"/>
+                    <xsd:element maxOccurs="unbounded" minOccurs="0" name="freshOrSeawaterFarmed" type="FreshOrSeawaterFarmedCode"/>
+                    <xsd:element maxOccurs="unbounded" minOccurs="0" name="minimumFishContent" type="QuantitativeValue"/>
+                </xsd:sequence>
+            </xsd:extension>
+        </xsd:complexContent>
+    </xsd:complexType>
+    <xsd:complexType name="SizeCodeDetails">
+        <xsd:annotation>
+            <xsd:documentation xml:lang="en">A grouping of properties related to the representing the size of a product, by specifying a value from a specified code list.</xsd:documentation>
+        </xsd:annotation>
+        <xsd:sequence>
+            <xsd:element name="sizeCodeListCode" type="xsd:string"/>
+            <xsd:element name="sizeCodeValue" type="xsd:string"/>
+        </xsd:sequence>
+        <xsd:attribute name="id" type="xsd:anyURI"/>
+    </xsd:complexType>
+    <xsd:complexType name="SizeDetails">
+        <xsd:annotation>
+            <xsd:documentation xml:lang="en">A grouping of properties related to the size of a wearable product</xsd:documentation>
+        </xsd:annotation>
+        <xsd:sequence>
+            <xsd:element maxOccurs="unbounded" minOccurs="0" name="sizeDimension" type="QuantitativeValue"/>
+            <xsd:element maxOccurs="unbounded" minOccurs="0" name="sizeGroup" type="SizeGroupCode"/>
+            <xsd:element maxOccurs="unbounded" minOccurs="0" name="sizeSystem" type="SizeSystemCode"/>
+            <xsd:element maxOccurs="unbounded" minOccurs="0" name="sizeType" type="SizeTypeCode"/>
+        </xsd:sequence>
+        <xsd:attribute name="id" type="xsd:anyURI"/>
+    </xsd:complexType>
+    <xsd:complexType name="TargetMarketDetails">
+        <xsd:annotation>
+            <xsd:documentation xml:lang="en">A set of target market details (product release date and associated countries) for the product.</xsd:documentation>
+        </xsd:annotation>
+        <xsd:sequence>
+            <xsd:element name="consumerFirstAvailabilityDateTime" type="xsd:dateTime"/>
+            <xsd:element maxOccurs="unbounded" minOccurs="0" name="targetMarketCountries" type="Country"/>
+        </xsd:sequence>
+        <xsd:attribute name="id" type="xsd:anyURI"/>
+    </xsd:complexType>
+    <xsd:complexType name="TextileMaterialDetails">
+        <xsd:annotation>
+            <xsd:documentation xml:lang="en">Details on the composition of any materials used to make a product using textiles.</xsd:documentation>
+        </xsd:annotation>
+        <xsd:sequence>
+            <xsd:element maxOccurs="unbounded" minOccurs="0" name="textileMaterialDescription" type="LangString"/>
+            <xsd:element name="textileMaterialPercentage" type="xsd:float"/>
+            <xsd:element maxOccurs="unbounded" minOccurs="0" name="textileMaterialThreadCount" type="LangString"/>
+            <xsd:element name="textileMaterialWeight" type="QuantitativeValue"/>
+        </xsd:sequence>
+        <xsd:attribute name="id" type="xsd:anyURI"/>
+    </xsd:complexType>
+    <xsd:complexType name="TypeCode">
+        <xsd:annotation>
+            <xsd:documentation xml:lang="en">A code list.</xsd:documentation>
+        </xsd:annotation>
+        <xsd:sequence>
+            <xsd:element name="originalCodeValue" type="xsd:string"/>
+        </xsd:sequence>
+        <xsd:attribute name="id" type="xsd:anyURI"/>
+    </xsd:complexType>
+    <xsd:complexType name="WarrantyPromise">
+        <xsd:annotation>
+            <xsd:documentation xml:lang="en">An assurance that the product is reliable and that repairs or replacement will be done free of charge within a given time limit and under certain conditions in the event of a defect.</xsd:documentation>
+        </xsd:annotation>
+        <xsd:sequence>
+            <xsd:element maxOccurs="unbounded" minOccurs="0" name="durationOfWarranty" type="QuantitativeValue"/>
+            <xsd:element maxOccurs="unbounded" minOccurs="0" name="warrantyScopeDescription" type="LangString"/>
+        </xsd:sequence>
+        <xsd:attribute name="id" type="xsd:anyURI"/>
+    </xsd:complexType>
+    <xsd:complexType name="WearableProduct">
+        <xsd:annotation>
+            <xsd:documentation xml:lang="en">Products that are worn on the body.</xsd:documentation>
+        </xsd:annotation>
+        <xsd:complexContent>
+            <xsd:extension base="Product">
+                <xsd:sequence>
+                    <xsd:element maxOccurs="unbounded" minOccurs="0" name="consumerLifestage" type="ConsumerLifestageCode"/>
+                    <xsd:element maxOccurs="unbounded" minOccurs="0" name="isPatterned" type="NonbinaryLogicCode"/>
+                    <xsd:element maxOccurs="unbounded" minOccurs="0" name="isThermal" type="NonbinaryLogicCode"/>
+                    <xsd:element maxOccurs="unbounded" minOccurs="0" name="isWaterproof" type="NonbinaryLogicCode"/>
+                    <xsd:element maxOccurs="unbounded" minOccurs="0" name="isWearableItemDisposable" type="NonbinaryLogicCode"/>
+                    <xsd:element name="seasonCalendarYear" type="xsd:gYear"/>
+                    <xsd:element maxOccurs="unbounded" minOccurs="0" name="seasonName" type="LangString"/>
+                    <xsd:element maxOccurs="unbounded" minOccurs="0" name="seasonParameter" type="SeasonParameterCode"/>
+                    <xsd:element maxOccurs="unbounded" minOccurs="0" name="size" type="SizeDetails"/>
+                    <xsd:element maxOccurs="unbounded" minOccurs="0" name="sportingActivityType" type="SportingActivityTypeCode"/>
+                    <xsd:element maxOccurs="unbounded" minOccurs="0" name="styleDescription" type="LangString"/>
+                    <xsd:element name="targetConsumerAge" type="xsd:string"/>
+                    <xsd:element maxOccurs="unbounded" minOccurs="0" name="targetConsumerGender" type="TargetConsumerGenderCode"/>
+                    <xsd:element maxOccurs="unbounded" minOccurs="0" name="textileMaterialContent" type="LangString"/>
+                </xsd:sequence>
+            </xsd:extension>
+        </xsd:complexContent>
+    </xsd:complexType>
+    <xsd:simpleType name="AllergenTypeCode">
+        <xsd:restriction base="xsd:string">
+            <xsd:enumeration value="1,3-BIS-(2,4-DIAMINOPHENOXY)PROPANE"/>
+            <xsd:enumeration value="1-NAPHTHOL"/>
+            <xsd:enumeration value="2,6-DIMETHOXY-3,5-PYRIDINEDIAMINE_HCL"/>
+            <xsd:enumeration value="2-HYDROXYETHYL-PICRAMIC_ACID"/>
+            <xsd:enumeration value="2-METHYL-5-HYDROXYETHYLAMINOPHENOL"/>
+            <xsd:enumeration value="3-AMINO-2,4-DICHLOROPHENOL"/>
+            <xsd:enumeration value="3-AMINOPHENOL"/>
+            <xsd:enumeration value="4-AMINO-3-NITROPHENOL"/>
+            <xsd:enumeration value="4-HYDROXY-PROPYLAMINO-3-NITROPHENOL"/>
+            <xsd:enumeration value="ABALONE"/>
+            <xsd:enumeration value="ALMONDS"/>
+            <xsd:enumeration value="ALPHA_ISOMETHYL_IONONE"/>
+            <xsd:enumeration value="AMYLCINNAMYL_ALCOHOL"/>
+            <xsd:enumeration value="AMYL_CINNAMAL"/>
+            <xsd:enumeration value="ANCHOVY"/>
+            <xsd:enumeration value="ANISE_ALCOHOL"/>
+            <xsd:enumeration value="BARLEY"/>
+            <xsd:enumeration value="BARNACLE"/>
+            <xsd:enumeration value="BASA"/>
+            <xsd:enumeration value="BASS"/>
+            <xsd:enumeration value="BEECH_NUTS"/>
+            <xsd:enumeration value="BEEF"/>
+            <xsd:enumeration value="BENZYL_ALCOHOL"/>
+            <xsd:enumeration value="BENZYL_BENZOATE"/>
+            <xsd:enumeration value="BENZYL_CINNAMATE"/>
+            <xsd:enumeration value="BENZYL_SALICYLATE"/>
+            <xsd:enumeration value="BLUEFISH"/>
+            <xsd:enumeration value="BRAZIL_NUTS"/>
+            <xsd:enumeration value="BREAM"/>
+            <xsd:enumeration value="BUTTERNUTS"/>
+            <xsd:enumeration value="BUTYLPHENYL_METHYLPROPIONATE"/>
+            <xsd:enumeration value="CARP"/>
+            <xsd:enumeration value="CARROTS"/>
+            <xsd:enumeration value="CASHEW_NUTS"/>
+            <xsd:enumeration value="CATFISH"/>
+            <xsd:enumeration value="CELERY"/>
+            <xsd:enumeration value="CEREALS_CONTAINING_GLUTEN"/>
+            <xsd:enumeration value="CHAR"/>
+            <xsd:enumeration value="CHESTNUTS"/>
+            <xsd:enumeration value="CHICKEN_MEAT"/>
+            <xsd:enumeration value="CHINQUAPINS"/>
+            <xsd:enumeration value="CHUB"/>
+            <xsd:enumeration value="CINNAMAL"/>
+            <xsd:enumeration value="CINNAMYL_ALCOHOL"/>
+            <xsd:enumeration value="CISCO"/>
+            <xsd:enumeration value="CITRAL"/>
+            <xsd:enumeration value="CITRONELLOL"/>
+            <xsd:enumeration value="CLAM"/>
+            <xsd:enumeration value="COCKLE"/>
+            <xsd:enumeration value="COCOA"/>
+            <xsd:enumeration value="COCONUTS"/>
+            <xsd:enumeration value="COD"/>
+            <xsd:enumeration value="CONCH"/>
+            <xsd:enumeration value="CORIANDER"/>
+            <xsd:enumeration value="CORN"/>
+            <xsd:enumeration value="COTTON_SEEDS"/>
+            <xsd:enumeration value="COUMARIN"/>
+            <xsd:enumeration value="CRAB"/>
+            <xsd:enumeration value="CRAWFISH"/>
+            <xsd:enumeration value="CRUSTACEANS"/>
+            <xsd:enumeration value="D-LIMONENE"/>
+            <xsd:enumeration value="DIAMINOPHENOLS"/>
+            <xsd:enumeration value="EEL"/>
+            <xsd:enumeration value="EGGS"/>
+            <xsd:enumeration value="EUGENOL"/>
+            <xsd:enumeration value="EVERNIA_FURFURACEA"/>
+            <xsd:enumeration value="EVERNIA_PRUNASTRI"/>
+            <xsd:enumeration value="FARNESOL"/>
+            <xsd:enumeration value="FISH"/>
+            <xsd:enumeration value="FLOUNDER"/>
+            <xsd:enumeration value="GERANIOL"/>
+            <xsd:enumeration value="GINKGO_NUTS"/>
+            <xsd:enumeration value="GLUTAMATE"/>
+            <xsd:enumeration value="GLUTEN"/>
+            <xsd:enumeration value="GROUPER"/>
+            <xsd:enumeration value="HADDOCK"/>
+            <xsd:enumeration value="HAKE"/>
+            <xsd:enumeration value="HALIBUT"/>
+            <xsd:enumeration value="HAZELNUTS"/>
+            <xsd:enumeration value="HC_BLUE_NO_11"/>
+            <xsd:enumeration value="HC_BLUE_NO_12"/>
+            <xsd:enumeration value="HERRING"/>
+            <xsd:enumeration value="HEXYL_CINNAMAL"/>
+            <xsd:enumeration value="HICKORY_NUTS"/>
+            <xsd:enumeration value="HYDROXYBENZOMORPHOLINE"/>
+            <xsd:enumeration value="HYDROXYCITRONELLAL"/>
+            <xsd:enumeration value="HYDROXYETHYL-2-NITRO-P-TOLUIDINE"/>
+            <xsd:enumeration value="HYDROXYISOHEXYL_3-CYCLOHEXENE_CARBOXALDEHYDE_ISOEUGENOL_LIMONENE_LINAL"/>
+            <xsd:enumeration value="HYDROXYPROPYL_BIS(N-HYDROXYETHYL-P-PHENYLDIAMINE)_HCL"/>
+            <xsd:enumeration value="ISOEUGENOL"/>
+            <xsd:enumeration value="KAMUT"/>
+            <xsd:enumeration value="KRILL"/>
+            <xsd:enumeration value="LACTOSE"/>
+            <xsd:enumeration value="LAND"/>
+            <xsd:enumeration value="LICHEE_NUTS"/>
+            <xsd:enumeration value="LIMPETS"/>
+            <xsd:enumeration value="LINALOOL"/>
+            <xsd:enumeration value="LOBSTER"/>
+            <xsd:enumeration value="LUPINE"/>
+            <xsd:enumeration value="MACADAMIA_NUTS"/>
+            <xsd:enumeration value="MACKEREL"/>
+            <xsd:enumeration value="MAHI_MAHI"/>
+            <xsd:enumeration value="MARLIN"/>
+            <xsd:enumeration value="MELATONIN"/>
+            <xsd:enumeration value="METHYL_2_OCTYNOATE"/>
+            <xsd:enumeration value="METHYL_HEPTIN_CARBONATE"/>
+            <xsd:enumeration value="MILK"/>
+            <xsd:enumeration value="MOLLUSCS"/>
+            <xsd:enumeration value="MONKFISH_(ANGLERFISH,_LOTTE)"/>
+            <xsd:enumeration value="MUSSELS"/>
+            <xsd:enumeration value="MUSTARD"/>
+            <xsd:enumeration value="NO_DECLARED_ALLERGENS"/>
+            <xsd:enumeration value="OAT"/>
+            <xsd:enumeration value="OCTOPUS"/>
+            <xsd:enumeration value="ORANGE_ROUGHY"/>
+            <xsd:enumeration value="OYSTERS"/>
+            <xsd:enumeration value="P-METHYLAMINOPHENOL"/>
+            <xsd:enumeration value="P-PHENYLENEDIAMINE"/>
+            <xsd:enumeration value="PEANUTS"/>
+            <xsd:enumeration value="PEAS"/>
+            <xsd:enumeration value="PECAN_NUTS"/>
+            <xsd:enumeration value="PERCH"/>
+            <xsd:enumeration value="PERIWINKLE"/>
+            <xsd:enumeration value="PIKE"/>
+            <xsd:enumeration value="PILI_NUTS"/>
+            <xsd:enumeration value="PINE_NUTS"/>
+            <xsd:enumeration value="PISTACHIOS"/>
+            <xsd:enumeration value="PLAICE"/>
+            <xsd:enumeration value="POD_FRUITS"/>
+            <xsd:enumeration value="POLLOCK"/>
+            <xsd:enumeration value="POMPANO"/>
+            <xsd:enumeration value="POPPY_SEEDS"/>
+            <xsd:enumeration value="PORGY"/>
+            <xsd:enumeration value="PORK"/>
+            <xsd:enumeration value="PRAWNS"/>
+            <xsd:enumeration value="PULSES"/>
+            <xsd:enumeration value="QUAHAUGS"/>
+            <xsd:enumeration value="QUEENSLAND_NUTS"/>
+            <xsd:enumeration value="ROCKFISH"/>
+            <xsd:enumeration value="RYE"/>
+            <xsd:enumeration value="SALICYLATE"/>
+            <xsd:enumeration value="SALMON"/>
+            <xsd:enumeration value="SARDINE"/>
+            <xsd:enumeration value="SCALLOPS"/>
+            <xsd:enumeration value="SEED_PRODUCTS"/>
+            <xsd:enumeration value="SESAME_SEEDS"/>
+            <xsd:enumeration value="SHARK"/>
+            <xsd:enumeration value="SHEA_NUTS"/>
+            <xsd:enumeration value="SHELLFISH"/>
+            <xsd:enumeration value="SHRIMP"/>
+            <xsd:enumeration value="SMELT"/>
+            <xsd:enumeration value="SNAPPER"/>
+            <xsd:enumeration value="SOLE"/>
+            <xsd:enumeration value="SOYBEANS"/>
+            <xsd:enumeration value="SPELT"/>
+            <xsd:enumeration value="SQUID_(CALAMARI)"/>
+            <xsd:enumeration value="STURGEON"/>
+            <xsd:enumeration value="SULPHUR_DIOXIDE"/>
+            <xsd:enumeration value="SUNFLOWER_SEEDS"/>
+            <xsd:enumeration value="SWORDFISH"/>
+            <xsd:enumeration value="TILAPIA"/>
+            <xsd:enumeration value="TOLUENE-2,5-DIAMINE"/>
+            <xsd:enumeration value="TREE_NUTS"/>
+            <xsd:enumeration value="TREE_NUT_TRACES"/>
+            <xsd:enumeration value="TRITICALE"/>
+            <xsd:enumeration value="TROUT"/>
+            <xsd:enumeration value="TUNA"/>
+            <xsd:enumeration value="TURBOT"/>
+            <xsd:enumeration value="WALLEYE"/>
+            <xsd:enumeration value="WALNUTS"/>
+            <xsd:enumeration value="WHEAT"/>
+            <xsd:enumeration value="WHELKS"/>
+            <xsd:enumeration value="WHITEFISH"/>
+            <xsd:enumeration value="WHITING"/>
+        </xsd:restriction>
+    </xsd:simpleType>
+    <xsd:simpleType name="AnatomicalFormCode">
+        <xsd:restriction base="xsd:string">
+            <xsd:enumeration value="BELLY"/>
+            <xsd:enumeration value="BLOOD"/>
+            <xsd:enumeration value="BONE"/>
+            <xsd:enumeration value="BRAIN"/>
+            <xsd:enumeration value="CARCASS_NONPOULTRY"/>
+            <xsd:enumeration value="DIAPHRAM"/>
+            <xsd:enumeration value="ESOPHAGUS"/>
+            <xsd:enumeration value="FAT"/>
+            <xsd:enumeration value="FEET"/>
+            <xsd:enumeration value="FOREQUARTER"/>
+            <xsd:enumeration value="GIZZARD"/>
+            <xsd:enumeration value="HEAD"/>
+            <xsd:enumeration value="HEADMEAT_CHEEKMEAT"/>
+            <xsd:enumeration value="HEART"/>
+            <xsd:enumeration value="HINDQUARTER"/>
+            <xsd:enumeration value="HORN"/>
+            <xsd:enumeration value="INTESTINE_LARGE"/>
+            <xsd:enumeration value="INTESTINE_SMALL"/>
+            <xsd:enumeration value="KIDNEY"/>
+            <xsd:enumeration value="LIPS"/>
+            <xsd:enumeration value="LIVER"/>
+            <xsd:enumeration value="LUNGS"/>
+            <xsd:enumeration value="MIXED_OFFAL"/>
+            <xsd:enumeration value="MIXED_PARTS_FOR_GROUNDING_MINCING"/>
+            <xsd:enumeration value="NECK"/>
+            <xsd:enumeration value="PANCREAS"/>
+            <xsd:enumeration value="SKIN"/>
+            <xsd:enumeration value="STOMACH"/>
+            <xsd:enumeration value="TAIL"/>
+            <xsd:enumeration value="TENDONS"/>
+            <xsd:enumeration value="TESTICLES"/>
+            <xsd:enumeration value="THYMUS"/>
+            <xsd:enumeration value="TONGUE"/>
+            <xsd:enumeration value="TRIPE"/>
+            <xsd:enumeration value="UNCLASSIFIED"/>
+            <xsd:enumeration value="UNIDENTIFIED"/>
+            <xsd:enumeration value="WHOLE_BIRD"/>
+            <xsd:enumeration value="WHOLE_MUSCLE_NONPOULTRY_MEATPART_PIECE"/>
+            <xsd:enumeration value="WHOLE_MUSCLE_POULTRY_PART"/>
+            <xsd:enumeration value="WHOLE_MUSCLE_PRIMAL"/>
+            <xsd:enumeration value="WHOLE_MUSCLE_RIBCUT"/>
+            <xsd:enumeration value="WHOLE_MUSCLE_ROASTCUT"/>
+            <xsd:enumeration value="WHOLE_MUSCLE_SLICE_CHOPCUT"/>
+            <xsd:enumeration value="WHOLE_MUSCLE_SLICE_CUTLET"/>
+            <xsd:enumeration value="WHOLE_MUSCLE_STEAK_CHOPCUT"/>
+            <xsd:enumeration value="WHOLE_MUSCLE_SUBPRIMAL"/>
+        </xsd:restriction>
+    </xsd:simpleType>
+    <xsd:simpleType name="CertificationStatus">
+        <xsd:restriction base="xsd:string">
+            <xsd:enumeration value="ACTIVE"/>
+            <xsd:enumeration value="INACTIVE"/>
+        </xsd:restriction>
+    </xsd:simpleType>
+    <xsd:simpleType name="CheeseFirmnessCode">
+        <xsd:restriction base="xsd:string">
+            <xsd:enumeration value="EXTRA_HARD"/>
+            <xsd:enumeration value="FIRM_SEMIHARD"/>
+            <xsd:enumeration value="HARD"/>
+            <xsd:enumeration value="SOFT"/>
+            <xsd:enumeration value="UNIDENTIFIED"/>
+        </xsd:restriction>
+    </xsd:simpleType>
+    <xsd:simpleType name="ColourCodeListCode">
+        <xsd:restriction base="xsd:string">
+            <xsd:enumeration value="BUYER"/>
+            <xsd:enumeration value="IFPS"/>
+            <xsd:enumeration value="NCS"/>
+            <xsd:enumeration value="NRF"/>
+            <xsd:enumeration value="PANTONE_HEXACHROME"/>
+            <xsd:enumeration value="PANTONE_MATCHING"/>
+            <xsd:enumeration value="PANTONE_PROCESS_COLOUR"/>
+            <xsd:enumeration value="PANTONE_TEXTILE"/>
+            <xsd:enumeration value="RAL"/>
+            <xsd:enumeration value="SELLER"/>
+            <xsd:enumeration value="WWS"/>
+        </xsd:restriction>
+    </xsd:simpleType>
+    <xsd:simpleType name="ConsumerLifestageCode">
+        <xsd:restriction base="xsd:string">
+            <xsd:enumeration value="ADULT"/>
+            <xsd:enumeration value="ALL_AGES"/>
+            <xsd:enumeration value="BABY_INFANT"/>
+            <xsd:enumeration value="CHILD_1_To_2_YEARS"/>
+            <xsd:enumeration value="CHILD_2_YEARS_ONWARDS"/>
+            <xsd:enumeration value="UNCLASSIFIED"/>
+            <xsd:enumeration value="UNIDENTIFIED"/>
+        </xsd:restriction>
+    </xsd:simpleType>
+    <xsd:simpleType name="ConsumerSalesConditionsCode">
+        <xsd:restriction base="xsd:string">
+            <xsd:enumeration value="BTC"/>
+            <xsd:enumeration value="OTC"/>
+            <xsd:enumeration value="PRESCRIPTION_REQUIRED"/>
+            <xsd:enumeration value="RESTRICTED_TO_SELL_16"/>
+            <xsd:enumeration value="RESTRICTED_TO_SELL_18"/>
+            <xsd:enumeration value="RESTRICTED_TO_SELL_21"/>
+        </xsd:restriction>
+    </xsd:simpleType>
+    <xsd:simpleType name="DietTypeCode">
+        <xsd:restriction base="xsd:string">
+            <xsd:enumeration value="COELIAC"/>
+            <xsd:enumeration value="DIETETIC"/>
+            <xsd:enumeration value="FREE_FROM_GLUTEN"/>
+            <xsd:enumeration value="HALAL"/>
+            <xsd:enumeration value="KOSHER"/>
+            <xsd:enumeration value="ORGANIC"/>
+            <xsd:enumeration value="VEGAN"/>
+            <xsd:enumeration value="VEGETARIAN"/>
+            <xsd:enumeration value="WITHOUT_BEEF"/>
+            <xsd:enumeration value="WITHOUT_PORK"/>
+        </xsd:restriction>
+    </xsd:simpleType>
+    <xsd:simpleType name="DiscountTypeCode">
+        <xsd:restriction base="xsd:string">
+            <xsd:enumeration value="BOGO"/>
+            <xsd:enumeration value="DISCOUNTED_ITEM"/>
+            <xsd:enumeration value="FREE_GIFT"/>
+            <xsd:enumeration value="FREE_SHIPPING"/>
+            <xsd:enumeration value="OTHER"/>
+            <xsd:enumeration value="PERCENTAGE_OFF"/>
+        </xsd:restriction>
+    </xsd:simpleType>
+    <xsd:simpleType name="FoodBeverageRefrigerationClaimCode">
+        <xsd:restriction base="xsd:string">
+            <xsd:enumeration value="CAN_BE_REFRIGERATED"/>
+            <xsd:enumeration value="MUST_BE_REFRIGERATED"/>
+            <xsd:enumeration value="SHELF_STABLE"/>
+            <xsd:enumeration value="UNIDENTIFIED"/>
+        </xsd:restriction>
+    </xsd:simpleType>
+    <xsd:simpleType name="FoodBeverageTargetUseCode">
+        <xsd:restriction base="xsd:string">
+            <xsd:enumeration value="ANY_MEAL"/>
+            <xsd:enumeration value="BREAKFAST"/>
+            <xsd:enumeration value="MAIN_MEAL"/>
+            <xsd:enumeration value="PORTABLE_MEAL"/>
+            <xsd:enumeration value="SNACK"/>
+            <xsd:enumeration value="UNCLASSIFIED"/>
+        </xsd:restriction>
+    </xsd:simpleType>
+    <xsd:simpleType name="FootwearFasteningTypeCode">
+        <xsd:restriction base="xsd:string">
+            <xsd:enumeration value="MULTIPLE_FASTENING"/>
+            <xsd:enumeration value="SHOE_LACE"/>
+            <xsd:enumeration value="SLIP_ON_WITHOUT_ELASTIC"/>
+            <xsd:enumeration value="SLIP_ON_WITH_ELASTIC"/>
+            <xsd:enumeration value="STRAP"/>
+            <xsd:enumeration value="UNCLASSIFIED"/>
+            <xsd:enumeration value="UNIDENTIFIED"/>
+            <xsd:enumeration value="VELCRO"/>
+        </xsd:restriction>
+    </xsd:simpleType>
+    <xsd:simpleType name="FreshOrSeawaterFarmedCode">
+        <xsd:restriction base="xsd:string">
+            <xsd:enumeration value="FRESHWATER_FARMED"/>
+            <xsd:enumeration value="SEAWATER_FARMED"/>
+            <xsd:enumeration value="UNCLASSIFIED"/>
+            <xsd:enumeration value="UNIDENTIFIED"/>
+        </xsd:restriction>
+    </xsd:simpleType>
+    <xsd:simpleType name="GLN_TypeCode">
+        <xsd:restriction base="xsd:string">
+            <xsd:enumeration value="DIGITAL_LOCATION"/>
+            <xsd:enumeration value="FIXED_PHYSICAL_LOCATION"/>
+            <xsd:enumeration value="FUNCTION"/>
+            <xsd:enumeration value="LEGAL_ENTITY"/>
+            <xsd:enumeration value="MOBILE_PHYSICAL_LOCATION"/>
+        </xsd:restriction>
+    </xsd:simpleType>
+    <xsd:simpleType name="GrowingMethodCode">
+        <xsd:restriction base="xsd:string">
+            <xsd:enumeration value="CAGE_FREE"/>
+            <xsd:enumeration value="CLONED_FOODS"/>
+            <xsd:enumeration value="CONVENTIONAL"/>
+            <xsd:enumeration value="FARM_RAISED"/>
+            <xsd:enumeration value="FIELD_GROWN"/>
+            <xsd:enumeration value="FLY_FREE"/>
+            <xsd:enumeration value="FREE_RANGE"/>
+            <xsd:enumeration value="GRASS_FED"/>
+            <xsd:enumeration value="GREENHOUSE"/>
+            <xsd:enumeration value="HUMANELY_RAISED"/>
+            <xsd:enumeration value="HYDROPONIC"/>
+            <xsd:enumeration value="INTEGRATED_PEST_MANAGEMENT"/>
+            <xsd:enumeration value="ORGANIC"/>
+            <xsd:enumeration value="SHADE_GROWN"/>
+            <xsd:enumeration value="SUSTAINABLE"/>
+            <xsd:enumeration value="WILD"/>
+        </xsd:restriction>
+    </xsd:simpleType>
+    <xsd:simpleType name="LevelOfContainmentCode">
+        <xsd:restriction base="xsd:string">
+            <xsd:enumeration value="CONTAINS"/>
+            <xsd:enumeration value="FREE_FROM"/>
+            <xsd:enumeration value="MAY_CONTAIN"/>
+        </xsd:restriction>
+    </xsd:simpleType>
+    <xsd:simpleType name="LocationID_Type">
+        <xsd:restriction base="xsd:string">
+            <xsd:enumeration value="BIC_FACILITY"/>
+            <xsd:enumeration value="CRD_LOCATION_CODE"/>
+            <xsd:enumeration value="ENI_NUMBER"/>
+            <xsd:enumeration value="FR_SIRET"/>
+            <xsd:enumeration value="IATA_CODE"/>
+            <xsd:enumeration value="IMO_NUMBER"/>
+            <xsd:enumeration value="ISPS_CODE"/>
+            <xsd:enumeration value="ISRS_LOCATION_CODE"/>
+            <xsd:enumeration value="LOCATION_FOR_INTERNAL_USE_1"/>
+            <xsd:enumeration value="LOCATION_FOR_INTERNAL_USE_10"/>
+            <xsd:enumeration value="LOCATION_FOR_INTERNAL_USE_2"/>
+            <xsd:enumeration value="LOCATION_FOR_INTERNAL_USE_3"/>
+            <xsd:enumeration value="LOCATION_FOR_INTERNAL_USE_4"/>
+            <xsd:enumeration value="LOCATION_FOR_INTERNAL_USE_5"/>
+            <xsd:enumeration value="LOCATION_FOR_INTERNAL_USE_6"/>
+            <xsd:enumeration value="LOCATION_FOR_INTERNAL_USE_7"/>
+            <xsd:enumeration value="LOCATION_FOR_INTERNAL_USE_8"/>
+            <xsd:enumeration value="LOCATION_FOR_INTERNAL_USE_9"/>
+            <xsd:enumeration value="MMSI_NUMBER"/>
+            <xsd:enumeration value="OAR_ID"/>
+            <xsd:enumeration value="OPEN_LOCATION_CODE"/>
+            <xsd:enumeration value="SMDG_CODE"/>
+            <xsd:enumeration value="UN_LOCODE"/>
+            <xsd:enumeration value="US_CIF_CODE"/>
+            <xsd:enumeration value="US_EST_NUMBER"/>
+            <xsd:enumeration value="US_FEI"/>
+            <xsd:enumeration value="US_HIN_IDENTIFICATION"/>
+            <xsd:enumeration value="US_MINE_ID"/>
+            <xsd:enumeration value="US_TCN_CODE"/>
+        </xsd:restriction>
+    </xsd:simpleType>
+    <xsd:simpleType name="LocationRoleType">
+        <xsd:restriction base="xsd:string">
+            <xsd:enumeration value="AGED_CARE_SERVICE"/>
+            <xsd:enumeration value="AIRCRAFT"/>
+            <xsd:enumeration value="AIRPORT"/>
+            <xsd:enumeration value="AIRPORT_GATE"/>
+            <xsd:enumeration value="AMBULANCE_SERVICE"/>
+            <xsd:enumeration value="AMUSEMENT_ENTERTAINMENT_GAMING"/>
+            <xsd:enumeration value="ASSEMBLY"/>
+            <xsd:enumeration value="ATM"/>
+            <xsd:enumeration value="BACKROOM"/>
+            <xsd:enumeration value="BANK"/>
+            <xsd:enumeration value="BERTH"/>
+            <xsd:enumeration value="BIRTH_AREA"/>
+            <xsd:enumeration value="BOAT"/>
+            <xsd:enumeration value="BOTTLING_SITE"/>
+            <xsd:enumeration value="BOX_CRUSHER"/>
+            <xsd:enumeration value="BRANCH_LOCATION"/>
+            <xsd:enumeration value="CASH_CARRY_STORE"/>
+            <xsd:enumeration value="CITY_CENTER_SHOP"/>
+            <xsd:enumeration value="CLINIC"/>
+            <xsd:enumeration value="CLINICAL_TRIAL_SITE"/>
+            <xsd:enumeration value="COLLECTION_CENTER"/>
+            <xsd:enumeration value="CONSOLIDATING_CENTER"/>
+            <xsd:enumeration value="CONSTRUCTION_SITE"/>
+            <xsd:enumeration value="CONTAINER_DECK"/>
+            <xsd:enumeration value="CONTROLLED_SUBSTANCE_AREA"/>
+            <xsd:enumeration value="CONVENIENCE_STORE"/>
+            <xsd:enumeration value="CONVEYOR_BELT"/>
+            <xsd:enumeration value="CORRECTION_FACILITY"/>
+            <xsd:enumeration value="CUSTOMER_PICK-UP_AREA"/>
+            <xsd:enumeration value="CUSTOMS_BORDER_CONTROL"/>
+            <xsd:enumeration value="DENTAL_HEALTH_SERVICE"/>
+            <xsd:enumeration value="DEPOT"/>
+            <xsd:enumeration value="DISPENSER"/>
+            <xsd:enumeration value="DISTRIBUTION_CENTER"/>
+            <xsd:enumeration value="DOCK"/>
+            <xsd:enumeration value="DOCTOR_OFFICE"/>
+            <xsd:enumeration value="DRUG_STORE"/>
+            <xsd:enumeration value="DUTY_FREE_STORE"/>
+            <xsd:enumeration value="EARLY_CHILDHOOD_EDUCATING_AND_CENTER"/>
+            <xsd:enumeration value="EDI_STATION"/>
+            <xsd:enumeration value="EDUCATION_FACILITY"/>
+            <xsd:enumeration value="ELECTRONICS_AREA"/>
+            <xsd:enumeration value="EMERGENCY_DEPARTMENT_AREA"/>
+            <xsd:enumeration value="END_CAP_AREA"/>
+            <xsd:enumeration value="ENTRANCE_GATE"/>
+            <xsd:enumeration value="EXIT_GATE"/>
+            <xsd:enumeration value="FARM"/>
+            <xsd:enumeration value="FEEDLOT_SITE"/>
+            <xsd:enumeration value="FIELD"/>
+            <xsd:enumeration value="FIXED_READER"/>
+            <xsd:enumeration value="FIXED_TRANSPORT_FACILITIES"/>
+            <xsd:enumeration value="FOOD_BUSINESS"/>
+            <xsd:enumeration value="FREIGHT_HUB"/>
+            <xsd:enumeration value="FREIGHT_TERMINAL"/>
+            <xsd:enumeration value="GARDEN_CENTER"/>
+            <xsd:enumeration value="GATE"/>
+            <xsd:enumeration value="GENERAL_MDSE_AREA"/>
+            <xsd:enumeration value="GOVERNMENT_DEPARTMENT_AGENCY"/>
+            <xsd:enumeration value="GREENHOUSE"/>
+            <xsd:enumeration value="GROCERY"/>
+            <xsd:enumeration value="HANDLING_AREA"/>
+            <xsd:enumeration value="HEAD_OFFICE"/>
+            <xsd:enumeration value="HOSPITAL"/>
+            <xsd:enumeration value="HOSPITAL_CAFETERIA"/>
+            <xsd:enumeration value="HOSPITAL_DEPARTMENT"/>
+            <xsd:enumeration value="HOSPITAL_PHARMACY"/>
+            <xsd:enumeration value="IMAGING_DIAGNOSTICS_AREA"/>
+            <xsd:enumeration value="IMPREST_LOCATION"/>
+            <xsd:enumeration value="INLAND_FISHERY"/>
+            <xsd:enumeration value="INLAND_PORT"/>
+            <xsd:enumeration value="INTERMODAL_TERMINAL"/>
+            <xsd:enumeration value="INTERNATIONAL_MAIL_PROCESSING_CENTER"/>
+            <xsd:enumeration value="LANE_OR_ROUTE"/>
+            <xsd:enumeration value="LAY-AWAY"/>
+            <xsd:enumeration value="LIBRARY"/>
+            <xsd:enumeration value="MAIN_RECEPTION"/>
+            <xsd:enumeration value="MANUFACTURING_PLANT"/>
+            <xsd:enumeration value="MARINE_FISHERY"/>
+            <xsd:enumeration value="MARKET"/>
+            <xsd:enumeration value="MENTAL_HEALTH_SERVICE"/>
+            <xsd:enumeration value="MILKING_SITE"/>
+            <xsd:enumeration value="MOBILE_READER"/>
+            <xsd:enumeration value="NURSE_STATION"/>
+            <xsd:enumeration value="OFFICE"/>
+            <xsd:enumeration value="ONLINE_PLATFORM"/>
+            <xsd:enumeration value="ONLINE_SHOP"/>
+            <xsd:enumeration value="OPERATING_THEATER"/>
+            <xsd:enumeration value="PACKAGING_AREA"/>
+            <xsd:enumeration value="PACKHOUSE"/>
+            <xsd:enumeration value="PALLET_WRAPPER"/>
+            <xsd:enumeration value="PATHOLOGY"/>
+            <xsd:enumeration value="PERSONAL_SERVICES"/>
+            <xsd:enumeration value="PETROL_STATION"/>
+            <xsd:enumeration value="PICK-UP_LOCATION"/>
+            <xsd:enumeration value="PICKING_AREA"/>
+            <xsd:enumeration value="POINT_OF_SALE"/>
+            <xsd:enumeration value="PRIMARY_HEALTH_SERVICE"/>
+            <xsd:enumeration value="PRINTING_ROOM"/>
+            <xsd:enumeration value="PRODUCTION_AREA"/>
+            <xsd:enumeration value="PRODUCTION_LINE"/>
+            <xsd:enumeration value="PROMOTION_AREA"/>
+            <xsd:enumeration value="PUBLIC_WAREHOUSE"/>
+            <xsd:enumeration value="QUALITY_CONTROL"/>
+            <xsd:enumeration value="QUARANTINE"/>
+            <xsd:enumeration value="RAIL_STATION"/>
+            <xsd:enumeration value="RAIL_TERMINAL"/>
+            <xsd:enumeration value="READ_POINT_VERIFICATION_SPOT"/>
+            <xsd:enumeration value="REARING_AREA"/>
+            <xsd:enumeration value="RECALLED_PRODUCT_AREA"/>
+            <xsd:enumeration value="RECEIVING_AREA"/>
+            <xsd:enumeration value="RECEIVING_LOCATION"/>
+            <xsd:enumeration value="REPACKING_FACILITY"/>
+            <xsd:enumeration value="RESEARCH_FACILITY"/>
+            <xsd:enumeration value="RESIDENCE"/>
+            <xsd:enumeration value="RETAIL_PHARMACY"/>
+            <xsd:enumeration value="RETURNABLE_ASSET_SERVICE_CENTER"/>
+            <xsd:enumeration value="RETURNS_AREA"/>
+            <xsd:enumeration value="ROAD_TERMINAL"/>
+            <xsd:enumeration value="SALES_FLOOR"/>
+            <xsd:enumeration value="SALES_FLOOR_TRANSITION_AREA"/>
+            <xsd:enumeration value="SALES_YARD"/>
+            <xsd:enumeration value="SEAPORT"/>
+            <xsd:enumeration value="SECURITY_AREA"/>
+            <xsd:enumeration value="SELF_SERVICE"/>
+            <xsd:enumeration value="SERVICE_COUNTER"/>
+            <xsd:enumeration value="SHELF"/>
+            <xsd:enumeration value="SHIPPING_AREA"/>
+            <xsd:enumeration value="SHIP_FROM_LOCATION"/>
+            <xsd:enumeration value="SHIP_TO_LOCATION"/>
+            <xsd:enumeration value="SILO"/>
+            <xsd:enumeration value="SLAUGHTER_HOUSE"/>
+            <xsd:enumeration value="SPORTS_AND_RECERATIONAL"/>
+            <xsd:enumeration value="STAGING_AREA"/>
+            <xsd:enumeration value="STATION"/>
+            <xsd:enumeration value="STORAGE_AREA"/>
+            <xsd:enumeration value="STORE"/>
+            <xsd:enumeration value="TERMINAL"/>
+            <xsd:enumeration value="TRADE_ITEM_RETURN_LOCATION"/>
+            <xsd:enumeration value="TRAIN"/>
+            <xsd:enumeration value="VENDING"/>
+            <xsd:enumeration value="VENDOR_LEASED_SPACE"/>
+            <xsd:enumeration value="VINEYARD"/>
+            <xsd:enumeration value="VISITING_ADDRESS"/>
+            <xsd:enumeration value="WARD"/>
+            <xsd:enumeration value="WAREHOUSE"/>
+            <xsd:enumeration value="WASTE_CENTER"/>
+            <xsd:enumeration value="WHARF"/>
+            <xsd:enumeration value="YARD"/>
+        </xsd:restriction>
+    </xsd:simpleType>
+    <xsd:simpleType name="MaturationMethodCode">
+        <xsd:restriction base="xsd:string">
+            <xsd:enumeration value="JET_FRESH"/>
+            <xsd:enumeration value="PRECONDITIONED"/>
+            <xsd:enumeration value="TREE_VINE_RIPE"/>
+        </xsd:restriction>
+    </xsd:simpleType>
+    <xsd:simpleType name="MeasurementPrecisionCode">
+        <xsd:restriction base="xsd:string">
+            <xsd:enumeration value="APPROXIMATELY"/>
+            <xsd:enumeration value="EXACT"/>
+            <xsd:enumeration value="LESS_THAN"/>
+        </xsd:restriction>
+    </xsd:simpleType>
+    <xsd:simpleType name="MeasurementType">
+        <xsd:restriction base="xsd:string">
+            <xsd:enumeration value="AbsoluteHumidity"/>
+            <xsd:enumeration value="AbsorbedDose"/>
+            <xsd:enumeration value="AbsorbedDoseRate"/>
+            <xsd:enumeration value="Acceleration"/>
+            <xsd:enumeration value="Altitude"/>
+            <xsd:enumeration value="AmountOfSubstance"/>
+            <xsd:enumeration value="AmountOfSubstancePerUnitVolume"/>
+            <xsd:enumeration value="Angle"/>
+            <xsd:enumeration value="AngularAcceleration"/>
+            <xsd:enumeration value="AngularMomentum"/>
+            <xsd:enumeration value="AngularVelocity"/>
+            <xsd:enumeration value="Area"/>
+            <xsd:enumeration value="Capacitance"/>
+            <xsd:enumeration value="Conductance"/>
+            <xsd:enumeration value="Conductivity"/>
+            <xsd:enumeration value="Count"/>
+            <xsd:enumeration value="Density"/>
+            <xsd:enumeration value="Dimensionless"/>
+            <xsd:enumeration value="DoseEquivalent"/>
+            <xsd:enumeration value="DoseEquivalentRate"/>
+            <xsd:enumeration value="DynamicViscosity"/>
+            <xsd:enumeration value="ElectricCharge"/>
+            <xsd:enumeration value="ElectricCurrent"/>
+            <xsd:enumeration value="ElectricCurrentDensity"/>
+            <xsd:enumeration value="ElectricFieldStrength"/>
+            <xsd:enumeration value="Energy"/>
+            <xsd:enumeration value="Exposure"/>
+            <xsd:enumeration value="Force"/>
+            <xsd:enumeration value="Frequency"/>
+            <xsd:enumeration value="Illuminance"/>
+            <xsd:enumeration value="Inductance"/>
+            <xsd:enumeration value="Irradiance"/>
+            <xsd:enumeration value="KinematicViscosity"/>
+            <xsd:enumeration value="Length"/>
+            <xsd:enumeration value="LinearMomentum"/>
+            <xsd:enumeration value="Luminance"/>
+            <xsd:enumeration value="LuminousFlux"/>
+            <xsd:enumeration value="LuminousIntensity"/>
+            <xsd:enumeration value="MagneticFlux"/>
+            <xsd:enumeration value="MagneticFluxDensity"/>
+            <xsd:enumeration value="MagneticVectorPotential"/>
+            <xsd:enumeration value="Mass"/>
+            <xsd:enumeration value="MassConcentration"/>
+            <xsd:enumeration value="MassFlowRate"/>
+            <xsd:enumeration value="MassPerAreaTime"/>
+            <xsd:enumeration value="MemoryCapacity"/>
+            <xsd:enumeration value="MolalityOfSolute"/>
+            <xsd:enumeration value="MolarEnergy"/>
+            <xsd:enumeration value="MolarMass"/>
+            <xsd:enumeration value="MolarVolume"/>
+            <xsd:enumeration value="Power"/>
+            <xsd:enumeration value="Pressure"/>
+            <xsd:enumeration value="RadiantFlux"/>
+            <xsd:enumeration value="RadiantIntensity"/>
+            <xsd:enumeration value="Radioactivity"/>
+            <xsd:enumeration value="RelativeHumidity"/>
+            <xsd:enumeration value="Resistance"/>
+            <xsd:enumeration value="Resistivity"/>
+            <xsd:enumeration value="SolidAngle"/>
+            <xsd:enumeration value="SpecificVolume"/>
+            <xsd:enumeration value="Speed"/>
+            <xsd:enumeration value="SurfaceDensity"/>
+            <xsd:enumeration value="SurfaceTension"/>
+            <xsd:enumeration value="Temperature"/>
+            <xsd:enumeration value="Time"/>
+            <xsd:enumeration value="Torque"/>
+            <xsd:enumeration value="Voltage"/>
+            <xsd:enumeration value="Volume"/>
+            <xsd:enumeration value="VolumeFlowRate"/>
+            <xsd:enumeration value="VolumeFraction"/>
+            <xsd:enumeration value="VolumetricFlux"/>
+            <xsd:enumeration value="Wavenumber"/>
+        </xsd:restriction>
+    </xsd:simpleType>
+    <xsd:simpleType name="NonbinaryLogicCode">
+        <xsd:restriction base="xsd:string">
+            <xsd:enumeration value="FALSE"/>
+            <xsd:enumeration value="NOT_APPLICABLE"/>
+            <xsd:enumeration value="TRUE"/>
+            <xsd:enumeration value="UNSPECIFIED"/>
+        </xsd:restriction>
+    </xsd:simpleType>
+    <xsd:simpleType name="NutrientBasisQuantityCode">
+        <xsd:restriction base="xsd:string">
+            <xsd:enumeration value="BY_MEASURE"/>
+            <xsd:enumeration value="BY_SERVING"/>
+        </xsd:restriction>
+    </xsd:simpleType>
+    <xsd:simpleType name="NutritionalClaimTypeCode">
+        <xsd:restriction base="xsd:string">
+            <xsd:enumeration value="ADDITIVE_FREE"/>
+            <xsd:enumeration value="ARTIFICIALLY_SWEETENED"/>
+            <xsd:enumeration value="CHOLESTEROL_FREE"/>
+            <xsd:enumeration value="COLOURING_AGENT_FREE"/>
+            <xsd:enumeration value="CONTAINS_GLYZYRRHIZIN"/>
+            <xsd:enumeration value="CONTAINS_LIQUORICE"/>
+            <xsd:enumeration value="CONTAINS_SOY"/>
+            <xsd:enumeration value="EGG_FREE"/>
+            <xsd:enumeration value="ENERGY_FREE"/>
+            <xsd:enumeration value="ENERGY_REDUCED"/>
+            <xsd:enumeration value="ENRICHED_OR_FORTIFIED_IN_VITAMINS_AND_OR_MINERALS"/>
+            <xsd:enumeration value="FAT_FREE"/>
+            <xsd:enumeration value="FREE_FROM_GLUTEN"/>
+            <xsd:enumeration value="GUARANTEED_LACTOSE_FREE"/>
+            <xsd:enumeration value="HIGH_FIBRE"/>
+            <xsd:enumeration value="HIGH_PROTEIN"/>
+            <xsd:enumeration value="HIGH_VITAMINS_AND_OR_MINERALS"/>
+            <xsd:enumeration value="LACTOSE_FREE"/>
+            <xsd:enumeration value="LIGHT_LITE"/>
+            <xsd:enumeration value="LOW_ENERGY"/>
+            <xsd:enumeration value="LOW_FAT"/>
+            <xsd:enumeration value="LOW_LACTOSE"/>
+            <xsd:enumeration value="LOW_PROTEIN"/>
+            <xsd:enumeration value="LOW_SATURATED_FAT"/>
+            <xsd:enumeration value="LOW_SODIUM_SALT"/>
+            <xsd:enumeration value="LOW_SUGARS"/>
+            <xsd:enumeration value="MILK_FREE"/>
+            <xsd:enumeration value="MILK_PROTEIN_FREE"/>
+            <xsd:enumeration value="NATURAL_SOURCE_OF_VITAMINS_AND_OR_MINERALS"/>
+            <xsd:enumeration value="NON_ALCOHOLIC"/>
+            <xsd:enumeration value="NUT_FREE"/>
+            <xsd:enumeration value="PEANUT_FREE"/>
+            <xsd:enumeration value="PRESERVATIVE_FREE"/>
+            <xsd:enumeration value="SATURATED_FAT_FREE"/>
+            <xsd:enumeration value="SODIUM_FREE_OR_SALT_FREE"/>
+            <xsd:enumeration value="SOURCE_OF_FIBRE"/>
+            <xsd:enumeration value="SOURCE_OF_PROTEIN"/>
+            <xsd:enumeration value="SOY_FREE"/>
+            <xsd:enumeration value="STRONGLY_SALTED"/>
+            <xsd:enumeration value="SUGARS_FREE"/>
+            <xsd:enumeration value="SWEETENED_WITH_AGAVE_SYRUP"/>
+            <xsd:enumeration value="SWEETENED_WITH_CANE_SUGAR"/>
+            <xsd:enumeration value="SWEETENED_WITH_CORN_SYRUP"/>
+            <xsd:enumeration value="SWEETENED_WITH_FRUCTOSE"/>
+            <xsd:enumeration value="SWEETENED_WITH_FRUIT_JUICE"/>
+            <xsd:enumeration value="SWEETENED_WITH_FRUIT_SYRUP"/>
+            <xsd:enumeration value="SWEETENED_WITH_HONEY"/>
+            <xsd:enumeration value="SWEETENED_WITH_MALT"/>
+            <xsd:enumeration value="SWEETENED_WITH_RAW_BEET_SUGAR"/>
+            <xsd:enumeration value="SWEETENED_WITH_WHITE_SUGAR"/>
+            <xsd:enumeration value="VERY_LOW_GLUTEN"/>
+            <xsd:enumeration value="VERY_LOW_SODIUM_SALT"/>
+            <xsd:enumeration value="WHEAT_FREE"/>
+            <xsd:enumeration value="WITH_NO_ADDED_SUGARS"/>
+        </xsd:restriction>
+    </xsd:simpleType>
+    <xsd:simpleType name="OfferRedemptionTypeCode">
+        <xsd:restriction base="xsd:string">
+            <xsd:enumeration value="COUPON_CODE"/>
+            <xsd:enumeration value="GIFT_CARD"/>
+            <xsd:enumeration value="REBATE"/>
+            <xsd:enumeration value="SALE"/>
+            <xsd:enumeration value="SINGLE_USE_CODE"/>
+        </xsd:restriction>
+    </xsd:simpleType>
+    <xsd:simpleType name="OrganicClaimAgencyCode">
+        <xsd:restriction base="xsd:string">
+            <xsd:enumeration value="1"/>
+            <xsd:enumeration value="10"/>
+            <xsd:enumeration value="11"/>
+            <xsd:enumeration value="12"/>
+            <xsd:enumeration value="13"/>
+            <xsd:enumeration value="14"/>
+            <xsd:enumeration value="15"/>
+            <xsd:enumeration value="16"/>
+            <xsd:enumeration value="17"/>
+            <xsd:enumeration value="19"/>
+            <xsd:enumeration value="2"/>
+            <xsd:enumeration value="20"/>
+            <xsd:enumeration value="21"/>
+            <xsd:enumeration value="22"/>
+            <xsd:enumeration value="23"/>
+            <xsd:enumeration value="24"/>
+            <xsd:enumeration value="25"/>
+            <xsd:enumeration value="26"/>
+            <xsd:enumeration value="27"/>
+            <xsd:enumeration value="28"/>
+            <xsd:enumeration value="29"/>
+            <xsd:enumeration value="3"/>
+            <xsd:enumeration value="30"/>
+            <xsd:enumeration value="31"/>
+            <xsd:enumeration value="32"/>
+            <xsd:enumeration value="33"/>
+            <xsd:enumeration value="34"/>
+            <xsd:enumeration value="4"/>
+            <xsd:enumeration value="5"/>
+            <xsd:enumeration value="6"/>
+            <xsd:enumeration value="7"/>
+            <xsd:enumeration value="8"/>
+            <xsd:enumeration value="9"/>
+            <xsd:enumeration value="999"/>
+            <xsd:enumeration value="BFA"/>
+            <xsd:enumeration value="BIOLAND"/>
+            <xsd:enumeration value="DEMETER_BUND"/>
+            <xsd:enumeration value="DEMETER_INTERNATIONAL"/>
+            <xsd:enumeration value="ECOLAND"/>
+            <xsd:enumeration value="ECOVIN"/>
+            <xsd:enumeration value="EPA"/>
+            <xsd:enumeration value="FDA"/>
+            <xsd:enumeration value="FSA"/>
+            <xsd:enumeration value="GAA"/>
+            <xsd:enumeration value="IFOA"/>
+            <xsd:enumeration value="IFOAM"/>
+            <xsd:enumeration value="NATURLAND"/>
+            <xsd:enumeration value="QAI"/>
+            <xsd:enumeration value="SUDITIROL"/>
+            <xsd:enumeration value="USDA"/>
+        </xsd:restriction>
+    </xsd:simpleType>
+    <xsd:simpleType name="OrganizationID_Type">
+        <xsd:restriction base="xsd:string">
+            <xsd:enumeration value="AU_ABN"/>
+            <xsd:enumeration value="AU_ACN"/>
+            <xsd:enumeration value="CRD_PARTNER_CODE"/>
+            <xsd:enumeration value="CRN"/>
+            <xsd:enumeration value="DID"/>
+            <xsd:enumeration value="DUNS"/>
+            <xsd:enumeration value="DUNS_PLUS_FOUR"/>
+            <xsd:enumeration value="EORI"/>
+            <xsd:enumeration value="EO_ID"/>
+            <xsd:enumeration value="EU_VAT_IDENTIFICATION_NUMBER"/>
+            <xsd:enumeration value="FR_RCS"/>
+            <xsd:enumeration value="FR_SIREN"/>
+            <xsd:enumeration value="IMO_COMPANY_NUMBER"/>
+            <xsd:enumeration value="LEI"/>
+            <xsd:enumeration value="NL_KVK_NUMBER"/>
+            <xsd:enumeration value="NL_OIN_NUMBER"/>
+            <xsd:enumeration value="NZ_GST_NUMBER"/>
+            <xsd:enumeration value="NZ_IRD_NUMBER"/>
+            <xsd:enumeration value="ORG_FOR_INTERNAL_USE_1"/>
+            <xsd:enumeration value="ORG_FOR_INTERNAL_USE_10"/>
+            <xsd:enumeration value="ORG_FOR_INTERNAL_USE_2"/>
+            <xsd:enumeration value="ORG_FOR_INTERNAL_USE_3"/>
+            <xsd:enumeration value="ORG_FOR_INTERNAL_USE_4"/>
+            <xsd:enumeration value="ORG_FOR_INTERNAL_USE_5"/>
+            <xsd:enumeration value="ORG_FOR_INTERNAL_USE_6"/>
+            <xsd:enumeration value="ORG_FOR_INTERNAL_USE_7"/>
+            <xsd:enumeration value="ORG_FOR_INTERNAL_USE_8"/>
+            <xsd:enumeration value="ORG_FOR_INTERNAL_USE_9"/>
+            <xsd:enumeration value="PHYTOSANITARY_REGISTRATION_NUMBER"/>
+            <xsd:enumeration value="TIN"/>
+            <xsd:enumeration value="UK_CRN"/>
+            <xsd:enumeration value="US_498_ID"/>
+            <xsd:enumeration value="US_499_FILER_ID"/>
+            <xsd:enumeration value="US_BEA_ID"/>
+            <xsd:enumeration value="US_CAGE"/>
+            <xsd:enumeration value="US_CID"/>
+            <xsd:enumeration value="US_CRD"/>
+            <xsd:enumeration value="US_DEA"/>
+            <xsd:enumeration value="US_DODAAC"/>
+            <xsd:enumeration value="US_EIN"/>
+            <xsd:enumeration value="US_EPA_ID"/>
+            <xsd:enumeration value="US_FCC_FRN"/>
+            <xsd:enumeration value="US_FDIC"/>
+            <xsd:enumeration value="US_FHFA_ID"/>
+            <xsd:enumeration value="US_FMC_ID"/>
+            <xsd:enumeration value="US_GIIN"/>
+            <xsd:enumeration value="US_LAB_ID"/>
+            <xsd:enumeration value="US_LIC"/>
+            <xsd:enumeration value="US_MFG_ID"/>
+            <xsd:enumeration value="US_MIC"/>
+            <xsd:enumeration value="US_NPI"/>
+            <xsd:enumeration value="US_RN"/>
+            <xsd:enumeration value="US_RSSD_ID"/>
+            <xsd:enumeration value="US_SCAC"/>
+            <xsd:enumeration value="US_UEI"/>
+        </xsd:restriction>
+    </xsd:simpleType>
+    <xsd:simpleType name="OrganizationRoleType">
+        <xsd:restriction base="xsd:string">
+            <xsd:enumeration value="ACCEPTING_PARTY"/>
+            <xsd:enumeration value="ACCOUNTS_DEPARTMENT"/>
+            <xsd:enumeration value="AGRICULTURAL_COOPERATIVE"/>
+            <xsd:enumeration value="AIRPORT_OPERATOR"/>
+            <xsd:enumeration value="AREA_HEALTH_SERVICE"/>
+            <xsd:enumeration value="ARRIVING_GOODS_PARTY"/>
+            <xsd:enumeration value="BILL_OF_LADING_RECIPIENT"/>
+            <xsd:enumeration value="BILL_TO"/>
+            <xsd:enumeration value="BRANCH"/>
+            <xsd:enumeration value="BRAND_OWNER"/>
+            <xsd:enumeration value="BREEDER"/>
+            <xsd:enumeration value="BROKER_AGENT"/>
+            <xsd:enumeration value="BUYER"/>
+            <xsd:enumeration value="BUYERS_AGENT_REPRESENTATIVE"/>
+            <xsd:enumeration value="BUYING_DEPARTMENT"/>
+            <xsd:enumeration value="CARRIER"/>
+            <xsd:enumeration value="CENTRAL_PAYMENT_SERVICE"/>
+            <xsd:enumeration value="CHECKING_PARTY"/>
+            <xsd:enumeration value="CHECK_ORDER"/>
+            <xsd:enumeration value="CLINICAL_TRIAL_SPONSOR"/>
+            <xsd:enumeration value="COMPLIANCE_AUTHORITY_OR_AGENCY"/>
+            <xsd:enumeration value="CONFORMITY_ASSESSMENT_BODY"/>
+            <xsd:enumeration value="CONSIGNEE"/>
+            <xsd:enumeration value="CONSIGNOR"/>
+            <xsd:enumeration value="CONSOLIDATOR"/>
+            <xsd:enumeration value="CONSUMER"/>
+            <xsd:enumeration value="CORPORATE_IDENTITY"/>
+            <xsd:enumeration value="COUNTRY_ORGANIZATION"/>
+            <xsd:enumeration value="CUSTOMS"/>
+            <xsd:enumeration value="CUSTOMS_AUTHORITY"/>
+            <xsd:enumeration value="CUSTOMS_BROKER"/>
+            <xsd:enumeration value="CUTTER"/>
+            <xsd:enumeration value="DATA_CONSUMER"/>
+            <xsd:enumeration value="DATA_PROVIDER"/>
+            <xsd:enumeration value="DECLARANTS_AGENT_REPRESENTATIVE"/>
+            <xsd:enumeration value="DELIVERY_PARTY"/>
+            <xsd:enumeration value="DELIVERY_RECIPIENT_PARTY"/>
+            <xsd:enumeration value="DESIGNER"/>
+            <xsd:enumeration value="DESPATCH_PARTY"/>
+            <xsd:enumeration value="DISPATCH_PARTY"/>
+            <xsd:enumeration value="DISTRIBUTION_MANAGEMENT_ENTITY_PROVIDER"/>
+            <xsd:enumeration value="DISTRIBUTOR"/>
+            <xsd:enumeration value="DOCK_DOOR"/>
+            <xsd:enumeration value="EMERGENCY_DEPARTMENT"/>
+            <xsd:enumeration value="EMPTY_EQUIPMENT_DISPATCH_PARTY"/>
+            <xsd:enumeration value="EMPTY_EQUIPMENT_RETURN_PARTY"/>
+            <xsd:enumeration value="EQUIPMENT_OWNER"/>
+            <xsd:enumeration value="EXPORTER"/>
+            <xsd:enumeration value="E_TAILER"/>
+            <xsd:enumeration value="FACILITIES_MAINTENANCE_DEPARTMENT"/>
+            <xsd:enumeration value="FACTOR"/>
+            <xsd:enumeration value="FARM_OPERATOR"/>
+            <xsd:enumeration value="FATTENER"/>
+            <xsd:enumeration value="FISHING_OPERATOR"/>
+            <xsd:enumeration value="FOODSERVICE_DISTRIBUTOR"/>
+            <xsd:enumeration value="FOODSERVICE_OPERATOR"/>
+            <xsd:enumeration value="FREIGHT_FORWARDER"/>
+            <xsd:enumeration value="GOODS_OWNER"/>
+            <xsd:enumeration value="GOVERNMENT_AGENCY"/>
+            <xsd:enumeration value="GOVERNMENT_DEPARTMENT_OR_MINISTRY"/>
+            <xsd:enumeration value="GROWER"/>
+            <xsd:enumeration value="HARVESTER"/>
+            <xsd:enumeration value="HEALTHCARE_PROVIDER"/>
+            <xsd:enumeration value="HOSPITAL_ORGANIZATION"/>
+            <xsd:enumeration value="HOSPITAL_PHARMACY_OPERATOR"/>
+            <xsd:enumeration value="IMPORTER"/>
+            <xsd:enumeration value="INFORMATION_PROVIDER"/>
+            <xsd:enumeration value="INSURER"/>
+            <xsd:enumeration value="INTERMEDIARY_BANK"/>
+            <xsd:enumeration value="INTERMEDIARY_BANK_1"/>
+            <xsd:enumeration value="INTERMEDIARY_BANK_2"/>
+            <xsd:enumeration value="INVENTORY_CONTROLLER"/>
+            <xsd:enumeration value="INVENTORY_REPORTING_PARTY"/>
+            <xsd:enumeration value="INVOICEE"/>
+            <xsd:enumeration value="ISSUER_OF_INVOICE"/>
+            <xsd:enumeration value="LOGISTICS_SERVICE_PROVIDER"/>
+            <xsd:enumeration value="MANUFACTURER_OF_FINISHED_GOODS"/>
+            <xsd:enumeration value="MANUFACTURER_OF_GOODS"/>
+            <xsd:enumeration value="MANUFACTURER_OF_UNFINISHED_GOODS"/>
+            <xsd:enumeration value="MARKETING_DEPARTMENT"/>
+            <xsd:enumeration value="MARKETPLACE_OPERATOR"/>
+            <xsd:enumeration value="MARK_FOR"/>
+            <xsd:enumeration value="MENTAL_HEALTH_SERVICE"/>
+            <xsd:enumeration value="MESSAGE_FROM"/>
+            <xsd:enumeration value="MESSAGE_RECIPIENT"/>
+            <xsd:enumeration value="MINCER"/>
+            <xsd:enumeration value="OPERATING_DIVISION"/>
+            <xsd:enumeration value="OPERATOR"/>
+            <xsd:enumeration value="ORDERING_PARTY"/>
+            <xsd:enumeration value="OWNER_OF_EQUIPMENT"/>
+            <xsd:enumeration value="OWNER_OF_MEANS_OF_TRANSPORT"/>
+            <xsd:enumeration value="PACKER"/>
+            <xsd:enumeration value="PARTY_DECLARING_THE_VALUE_ADDED_TAX"/>
+            <xsd:enumeration value="PARTY_FOR_WHOM_ITEM_IS_ULTIMATELY_INTENDED"/>
+            <xsd:enumeration value="PARTY_RECEIVING_PRIVATE_DATA"/>
+            <xsd:enumeration value="PARTY_RECOVERING_THE_VALUE_ADDED_TAX"/>
+            <xsd:enumeration value="PARTY_TO_RECEIVE_ALL_DOCUMENTS"/>
+            <xsd:enumeration value="PARTY_TO_RECEIVE_COMMERCIAL_INVOICE"/>
+            <xsd:enumeration value="PARTY_TO_RECEIVE_ELECTRONIC_MEMO_OF_INVOICE"/>
+            <xsd:enumeration value="PARTY_TO_RECEIVE_FREIGHT_BILL"/>
+            <xsd:enumeration value="PARTY_TO_RECEIVE_REFUND"/>
+            <xsd:enumeration value="PAYEE"/>
+            <xsd:enumeration value="PAYER"/>
+            <xsd:enumeration value="PHARMACY_OPERATOR"/>
+            <xsd:enumeration value="PORT_OPERATOR"/>
+            <xsd:enumeration value="PRICE_LOCATION_PARTY"/>
+            <xsd:enumeration value="PROXY"/>
+            <xsd:enumeration value="PURCHASE_ORDER_RECEIVER"/>
+            <xsd:enumeration value="RECALL_RECIPIENT"/>
+            <xsd:enumeration value="RECALL_SPONSOR"/>
+            <xsd:enumeration value="REGIONAL_ORGANIZATION"/>
+            <xsd:enumeration value="REGISTERED_AGENT"/>
+            <xsd:enumeration value="REMIT_TO"/>
+            <xsd:enumeration value="REPACKER"/>
+            <xsd:enumeration value="RETAILER"/>
+            <xsd:enumeration value="RETAIL_PHARMACY_OPERATOR"/>
+            <xsd:enumeration value="SALES_DEPARTMENT"/>
+            <xsd:enumeration value="SELLER"/>
+            <xsd:enumeration value="SERVICE_PROVIDER"/>
+            <xsd:enumeration value="SHIPPER"/>
+            <xsd:enumeration value="SHIP_FROM"/>
+            <xsd:enumeration value="SHIP_FROM_PARTY"/>
+            <xsd:enumeration value="SHIP_TO"/>
+            <xsd:enumeration value="SHIP_TO_PARTY"/>
+            <xsd:enumeration value="SLAUGHTERER"/>
+            <xsd:enumeration value="STORAGE_AND_HANDLING"/>
+            <xsd:enumeration value="STORAGE_AND_HANDLING_PARTY"/>
+            <xsd:enumeration value="SUBSTITUTE_SUPPLIER"/>
+            <xsd:enumeration value="SUPPLIER"/>
+            <xsd:enumeration value="SUPPLY_CHAIN"/>
+            <xsd:enumeration value="TECHNICAL_SUPPORT_DEPARTMENT"/>
+            <xsd:enumeration value="TRADER"/>
+            <xsd:enumeration value="TRADER_FINANCIAL"/>
+            <xsd:enumeration value="TRADER_GOODS"/>
+            <xsd:enumeration value="TRANSPORTATION_CARRIER"/>
+            <xsd:enumeration value="WAREHOUSE_KEEPER"/>
+            <xsd:enumeration value="WHOLESALER"/>
+        </xsd:restriction>
+    </xsd:simpleType>
+    <xsd:simpleType name="PackagingFeatureCode">
+        <xsd:restriction base="xsd:string">
+            <xsd:enumeration value="BASE"/>
+            <xsd:enumeration value="BEAM"/>
+            <xsd:enumeration value="BUNG_SEAL"/>
+            <xsd:enumeration value="CAP"/>
+            <xsd:enumeration value="CARRIER"/>
+            <xsd:enumeration value="CONSUMPTION_UTENSIL"/>
+            <xsd:enumeration value="CORE"/>
+            <xsd:enumeration value="CREEL"/>
+            <xsd:enumeration value="EDGE_PROTECTION"/>
+            <xsd:enumeration value="HANDLE"/>
+            <xsd:enumeration value="INNER_CONTAINER"/>
+            <xsd:enumeration value="INTERNAL_DIVIDER"/>
+            <xsd:enumeration value="LABEL"/>
+            <xsd:enumeration value="LID"/>
+            <xsd:enumeration value="LINER"/>
+            <xsd:enumeration value="LUG"/>
+            <xsd:enumeration value="NESTING_EDGE"/>
+            <xsd:enumeration value="PEG"/>
+            <xsd:enumeration value="PULL_OFF_TAB"/>
+            <xsd:enumeration value="RING_HOLDER"/>
+            <xsd:enumeration value="RIVET"/>
+            <xsd:enumeration value="SLEEVE"/>
+            <xsd:enumeration value="SPOUT"/>
+            <xsd:enumeration value="TAG"/>
+            <xsd:enumeration value="WICKER_OUTER_CONTAINER"/>
+            <xsd:enumeration value="WRAP"/>
+        </xsd:restriction>
+    </xsd:simpleType>
+    <xsd:simpleType name="PackagingFunctionCode">
+        <xsd:restriction base="xsd:string">
+            <xsd:enumeration value="ANTISEPTIC"/>
+            <xsd:enumeration value="ANTI_TAMPERING"/>
+            <xsd:enumeration value="COATED"/>
+            <xsd:enumeration value="COMPRESSED"/>
+            <xsd:enumeration value="DISPENSER"/>
+            <xsd:enumeration value="GIFT_WRAPPED"/>
+            <xsd:enumeration value="ISOTHERMIC"/>
+            <xsd:enumeration value="MODIFIED_ATMOSPHERE"/>
+            <xsd:enumeration value="OXYGEN_INFUSED"/>
+            <xsd:enumeration value="PEEL_OFF"/>
+            <xsd:enumeration value="PINPACK"/>
+            <xsd:enumeration value="PROTECTED"/>
+            <xsd:enumeration value="REINFORCED"/>
+            <xsd:enumeration value="SIFT_PROOF"/>
+            <xsd:enumeration value="TAMPER_EVIDENT"/>
+            <xsd:enumeration value="WATER_RESISTANT"/>
+        </xsd:restriction>
+    </xsd:simpleType>
+    <xsd:simpleType name="PackagingMarkedDietAllergenCode">
+        <xsd:restriction base="xsd:string">
+            <xsd:enumeration value="APPROVED_BY_ASTHMA_AND_ALLERGY_ASSOC"/>
+            <xsd:enumeration value="APPROVED_FOR_TUBE_FEEDING"/>
+            <xsd:enumeration value="BIOLOGICAL"/>
+            <xsd:enumeration value="CALORIES_PER_PORTION"/>
+            <xsd:enumeration value="CONTAINS_LATEX"/>
+            <xsd:enumeration value="CONTAINS_PVC"/>
+            <xsd:enumeration value="CONTAINS_PVC_WITHOUT_PHTHALATES"/>
+            <xsd:enumeration value="CONTAINS_PVC_WITH_PHTHALATES"/>
+            <xsd:enumeration value="DIET_PRODUCT_450_800_KCAL_PER_DAY"/>
+            <xsd:enumeration value="DIET_PRODUCT_800_1200_KCAL_PER_DAY"/>
+            <xsd:enumeration value="GEZONDE_KEUZE_KLAVERTJE"/>
+            <xsd:enumeration value="HALAL"/>
+            <xsd:enumeration value="IK_KIES_BEWUST"/>
+            <xsd:enumeration value="KOSHER"/>
+            <xsd:enumeration value="LACTASE_ENZYME"/>
+            <xsd:enumeration value="LOW_ON_PHENYLALANINE"/>
+            <xsd:enumeration value="LOW_ON_SUGAR"/>
+            <xsd:enumeration value="MOTHERS_MILK_SUBSTITUTE"/>
+            <xsd:enumeration value="NUTRITION_SUPPLEMENT"/>
+            <xsd:enumeration value="NYCKELHAL_MARK"/>
+            <xsd:enumeration value="VEGETARIAN"/>
+        </xsd:restriction>
+    </xsd:simpleType>
+    <xsd:simpleType name="PackagingMarkedFreeFromCode">
+        <xsd:restriction base="xsd:string">
+            <xsd:enumeration value="FREE_FROM_ARTIFICIAL_COLOURING"/>
+            <xsd:enumeration value="FREE_FROM_ARTIFICIAL_FLAVOURING"/>
+            <xsd:enumeration value="FREE_FROM_ARTIFICIAL_PRESERVATIVES"/>
+            <xsd:enumeration value="FREE_FROM_CHOLESTEROL"/>
+            <xsd:enumeration value="FREE_FROM_CLONED_FOOD"/>
+            <xsd:enumeration value="FREE_FROM_DAIRY"/>
+            <xsd:enumeration value="FREE_FROM_EGG"/>
+            <xsd:enumeration value="FREE_FROM_FISH"/>
+            <xsd:enumeration value="FREE_FROM_GLUTEN"/>
+            <xsd:enumeration value="FREE_FROM_LACTOSE"/>
+            <xsd:enumeration value="FREE_FROM_LATEX"/>
+            <xsd:enumeration value="FREE_FROM_LEGUME_PROTEIN"/>
+            <xsd:enumeration value="FREE_FROM_MILK"/>
+            <xsd:enumeration value="FREE_FROM_MILK_PROTEIN"/>
+            <xsd:enumeration value="FREE_FROM_NATURAL_GLUTEN"/>
+            <xsd:enumeration value="FREE_FROM_PEANUTS"/>
+            <xsd:enumeration value="FREE_FROM_PROTEIN"/>
+            <xsd:enumeration value="FREE_FROM_PVC"/>
+            <xsd:enumeration value="FREE_FROM_SOYA"/>
+            <xsd:enumeration value="FREE_FROM_SUGAR"/>
+            <xsd:enumeration value="FREE_FROM_TRANSFAT"/>
+            <xsd:enumeration value="REDUCED_LACTOSE"/>
+            <xsd:enumeration value="REDUCED_PROTEIN"/>
+            <xsd:enumeration value="REDUCED_TRANSFAT"/>
+            <xsd:enumeration value="VERY_LOW_GLUTEN"/>
+            <xsd:enumeration value="WITHOUT_ADDED_SALT"/>
+            <xsd:enumeration value="WITHOUT_ADDED_SUGAR"/>
+            <xsd:enumeration value="WITHOUT_ADDED_SWEETENER"/>
+        </xsd:restriction>
+    </xsd:simpleType>
+    <xsd:simpleType name="PackagingMarkedLabelAccreditationCode">
+        <xsd:restriction base="xsd:string">
+            <xsd:enumeration value="AMA_ORGANIC_SEAL"/>
+            <xsd:enumeration value="AUS_KAUP_ESTONIA"/>
+            <xsd:enumeration value="BDIH_LOGO"/>
+            <xsd:enumeration value="BETER_LEVEN_1_STER"/>
+            <xsd:enumeration value="BETER_LEVEN_2_STER"/>
+            <xsd:enumeration value="BETER_LEVEN_3_STER"/>
+            <xsd:enumeration value="BIO_AUSTRIA_LABEL"/>
+            <xsd:enumeration value="BIO_LABEL_GERMAN"/>
+            <xsd:enumeration value="BIO_SUISSE_BUD_SEAL"/>
+            <xsd:enumeration value="BLUE_ANGEL"/>
+            <xsd:enumeration value="BORD_BIA_APPROVED"/>
+            <xsd:enumeration value="BORD_BIA_APPROVED_MEAT"/>
+            <xsd:enumeration value="BRA_MILJOVAL_LABEL_SWEDISH"/>
+            <xsd:enumeration value="CROSSED_GRAIN_SYMBOL"/>
+            <xsd:enumeration value="DEMETER_LABEL"/>
+            <xsd:enumeration value="ECOCERT_CERTIFICATE"/>
+            <xsd:enumeration value="ECO_LABEL_LADYBUG"/>
+            <xsd:enumeration value="EC_NATIONAL_HEALTH_MARK"/>
+            <xsd:enumeration value="EESTI_OKOMARK"/>
+            <xsd:enumeration value="EESTI_PARIM_TOIDUAINE"/>
+            <xsd:enumeration value="EKO"/>
+            <xsd:enumeration value="EU_ECO_LABEL"/>
+            <xsd:enumeration value="EU_ORGANIC_FARMING"/>
+            <xsd:enumeration value="FAIR_TRADE_MARK"/>
+            <xsd:enumeration value="FALKEN"/>
+            <xsd:enumeration value="FINNISH_HEART_SYMBOL"/>
+            <xsd:enumeration value="FOREST_STEWARDSHIP_COUNCIL_LABEL"/>
+            <xsd:enumeration value="GMO_MARKED"/>
+            <xsd:enumeration value="GOODS_FROM_FINLAND_BLUE_SWAN"/>
+            <xsd:enumeration value="GREEN_DOT"/>
+            <xsd:enumeration value="GREEN_RESTAURANT_ASSOCIATION_ENDORSED"/>
+            <xsd:enumeration value="GREEN_SEAL_CERTIFIED"/>
+            <xsd:enumeration value="GUARANTEED_IRISH"/>
+            <xsd:enumeration value="KRAV_MARK"/>
+            <xsd:enumeration value="LABEL_OF_THE_ALLERGY_AND_ASTHMA_FEDERATION"/>
+            <xsd:enumeration value="LEAPING_BUNNY"/>
+            <xsd:enumeration value="LOODUSSOBRALIK_TOODE_ESTONIA"/>
+            <xsd:enumeration value="LOVE_IRISH_FOOD"/>
+            <xsd:enumeration value="MADE_IN_FINLAND_FLAG_WITH_KEY"/>
+            <xsd:enumeration value="MARINE_STEWARDSHIP_COUNCIL_LABEL"/>
+            <xsd:enumeration value="MAX_HAVELAAR"/>
+            <xsd:enumeration value="NATRUE_LABEL"/>
+            <xsd:enumeration value="NYCKELHALET"/>
+            <xsd:enumeration value="OEKO_TEX_LABEL"/>
+            <xsd:enumeration value="OFFICIAL_ECO_LABEL_SUN"/>
+            <xsd:enumeration value="PEFC"/>
+            <xsd:enumeration value="PROTECTED_DESIGNATION_OF_ORIGIN"/>
+            <xsd:enumeration value="PROTECTED_GEOGRAPHICAL_INDICATION"/>
+            <xsd:enumeration value="PROTECTED_HARVEST_CERTIFIED"/>
+            <xsd:enumeration value="QUALITY_MARK_IRELAND"/>
+            <xsd:enumeration value="RAINFOREST_ALLIANCE"/>
+            <xsd:enumeration value="SCHARRELVLEES"/>
+            <xsd:enumeration value="SOIL_ASSOCIATION_ORGANIC_SYMBOL"/>
+            <xsd:enumeration value="SUSTAINABLE_PALM_OIL_RSPO"/>
+            <xsd:enumeration value="SVANEN"/>
+            <xsd:enumeration value="SWEDISH_SEAL_OF_QUALITY"/>
+            <xsd:enumeration value="TRADITIONAL_SPECIALTY_GUARANTEED"/>
+            <xsd:enumeration value="TUNNUSTATUD_EESTI_MAITSE"/>
+            <xsd:enumeration value="TUNNUSTATUD_MAITSE"/>
+            <xsd:enumeration value="UNIQUELY_FINNISH"/>
+            <xsd:enumeration value="USDA"/>
+            <xsd:enumeration value="UTZ_CERTIFIED"/>
+            <xsd:enumeration value="VAELG_FULDKORN_FORST"/>
+            <xsd:enumeration value="WWF_PANDA_LABEL"/>
+        </xsd:restriction>
+    </xsd:simpleType>
+    <xsd:simpleType name="PackagingMaterialTypeCode">
+        <xsd:restriction base="xsd:string">
+            <xsd:enumeration value="BAMBOO"/>
+            <xsd:enumeration value="CELLULOSE_HYDRATE"/>
+            <xsd:enumeration value="CERAMIC"/>
+            <xsd:enumeration value="CLOTH_OR_FABRIC"/>
+            <xsd:enumeration value="COMPOSITE"/>
+            <xsd:enumeration value="CORK_NATURAL"/>
+            <xsd:enumeration value="CORRUGATED_BOARD_DOUBLE_WALL"/>
+            <xsd:enumeration value="CORRUGATED_BOARD_OTHER"/>
+            <xsd:enumeration value="CORRUGATED_BOARD_SINGLE_WALL"/>
+            <xsd:enumeration value="CORRUGATED_BOARD_TRIPLE_WALL"/>
+            <xsd:enumeration value="FIBRE_BURLAP"/>
+            <xsd:enumeration value="FIBRE_COTTON"/>
+            <xsd:enumeration value="FIBRE_FLAX"/>
+            <xsd:enumeration value="FIBRE_HEMP"/>
+            <xsd:enumeration value="FIBRE_JUTE"/>
+            <xsd:enumeration value="FIBRE_OTHER"/>
+            <xsd:enumeration value="FOAM"/>
+            <xsd:enumeration value="GLASS"/>
+            <xsd:enumeration value="GLASS_BOROSILICATE"/>
+            <xsd:enumeration value="GLASS_COLOURED"/>
+            <xsd:enumeration value="GLASS_CRYSTAL"/>
+            <xsd:enumeration value="LAMINATED_CARTON"/>
+            <xsd:enumeration value="METAL_ALUMINUM"/>
+            <xsd:enumeration value="METAL_BRASS"/>
+            <xsd:enumeration value="METAL_COMPOSITE"/>
+            <xsd:enumeration value="METAL_IRON"/>
+            <xsd:enumeration value="METAL_LEAD"/>
+            <xsd:enumeration value="METAL_OTHER"/>
+            <xsd:enumeration value="METAL_STAINLESS_STEEL"/>
+            <xsd:enumeration value="METAL_STEEL"/>
+            <xsd:enumeration value="METAL_TIN"/>
+            <xsd:enumeration value="METAL_ZAMAC"/>
+            <xsd:enumeration value="MINERAL_CALCIUM_CARBONATE"/>
+            <xsd:enumeration value="MINERAL_OTHER"/>
+            <xsd:enumeration value="MINERAL_TALC"/>
+            <xsd:enumeration value="NATURAL_RUBBER"/>
+            <xsd:enumeration value="OTHER"/>
+            <xsd:enumeration value="PAPER_CORRUGATED"/>
+            <xsd:enumeration value="PAPER_KRAFT"/>
+            <xsd:enumeration value="PAPER_KRAFT_WET_STRENGTH"/>
+            <xsd:enumeration value="PAPER_MOLDED_PULP"/>
+            <xsd:enumeration value="PAPER_OTHER"/>
+            <xsd:enumeration value="PAPER_PAPER"/>
+            <xsd:enumeration value="PAPER_PAPERBOARD"/>
+            <xsd:enumeration value="PAPER_RAYON"/>
+            <xsd:enumeration value="PLANT_LEAVES"/>
+            <xsd:enumeration value="PLASTIC_BIOPLASTIC"/>
+            <xsd:enumeration value="PLASTIC_OTHER"/>
+            <xsd:enumeration value="PLASTIC_THERMOPLASTICS"/>
+            <xsd:enumeration value="POLYMER_APET"/>
+            <xsd:enumeration value="POLYMER_BOPP"/>
+            <xsd:enumeration value="POLYMER_CELLULOSE_ACETATE"/>
+            <xsd:enumeration value="POLYMER_CPET"/>
+            <xsd:enumeration value="POLYMER_EPE"/>
+            <xsd:enumeration value="POLYMER_EPOXY"/>
+            <xsd:enumeration value="POLYMER_EPS"/>
+            <xsd:enumeration value="POLYMER_EVA"/>
+            <xsd:enumeration value="POLYMER_EVOH"/>
+            <xsd:enumeration value="POLYMER_HDPE"/>
+            <xsd:enumeration value="POLYMER_IONOMER"/>
+            <xsd:enumeration value="POLYMER_LDPE"/>
+            <xsd:enumeration value="POLYMER_LLDPE"/>
+            <xsd:enumeration value="POLYMER_MDPE"/>
+            <xsd:enumeration value="POLYMER_MIX"/>
+            <xsd:enumeration value="POLYMER_NYLON"/>
+            <xsd:enumeration value="POLYMER_OPP"/>
+            <xsd:enumeration value="POLYMER_OTHER"/>
+            <xsd:enumeration value="POLYMER_PA"/>
+            <xsd:enumeration value="POLYMER_PAN"/>
+            <xsd:enumeration value="POLYMER_PC"/>
+            <xsd:enumeration value="POLYMER_PCL"/>
+            <xsd:enumeration value="POLYMER_PE"/>
+            <xsd:enumeration value="POLYMER_PEN"/>
+            <xsd:enumeration value="POLYMER_PET"/>
+            <xsd:enumeration value="POLYMER_PETG"/>
+            <xsd:enumeration value="POLYMER_PHA"/>
+            <xsd:enumeration value="POLYMER_PLA"/>
+            <xsd:enumeration value="POLYMER_PMMA"/>
+            <xsd:enumeration value="POLYMER_POM"/>
+            <xsd:enumeration value="POLYMER_PP"/>
+            <xsd:enumeration value="POLYMER_PS"/>
+            <xsd:enumeration value="POLYMER_PU"/>
+            <xsd:enumeration value="POLYMER_PVA"/>
+            <xsd:enumeration value="POLYMER_PVC"/>
+            <xsd:enumeration value="POLYMER_PVDC"/>
+            <xsd:enumeration value="POLYMER_SAN"/>
+            <xsd:enumeration value="POLYMER_SILICONE"/>
+            <xsd:enumeration value="POLYMER_TPS"/>
+            <xsd:enumeration value="POLYMER_XPS"/>
+            <xsd:enumeration value="RUBBER"/>
+            <xsd:enumeration value="VINYL"/>
+            <xsd:enumeration value="WOOD_HARDBOARD"/>
+            <xsd:enumeration value="WOOD_HARDWOOD"/>
+            <xsd:enumeration value="WOOD_MEDIUM_DENSITY_FIBREBOARD"/>
+            <xsd:enumeration value="WOOD_ORIENTED_STRANDBOARD"/>
+            <xsd:enumeration value="WOOD_OTHER"/>
+            <xsd:enumeration value="WOOD_PARTICLE_BOARD"/>
+            <xsd:enumeration value="WOOD_PLYWOOD"/>
+            <xsd:enumeration value="WOOD_SOFTWOOD"/>
+        </xsd:restriction>
+    </xsd:simpleType>
+    <xsd:simpleType name="PackagingRecyclingProcessTypeCode">
+        <xsd:restriction base="xsd:string">
+            <xsd:enumeration value="COMPOSTABLE"/>
+            <xsd:enumeration value="ENERGY_RECOVERABLE"/>
+            <xsd:enumeration value="RECYCLABLE"/>
+            <xsd:enumeration value="REUSABLE"/>
+        </xsd:restriction>
+    </xsd:simpleType>
+    <xsd:simpleType name="PackagingRecyclingSchemeCode">
+        <xsd:restriction base="xsd:string">
+            <xsd:enumeration value="ALKO"/>
+            <xsd:enumeration value="A_PULLO"/>
+            <xsd:enumeration value="EKO_PULLO"/>
+            <xsd:enumeration value="PALPA"/>
+        </xsd:restriction>
+    </xsd:simpleType>
+    <xsd:simpleType name="PackagingShapeCode">
+        <xsd:restriction base="xsd:string">
+            <xsd:enumeration value="BAR"/>
+            <xsd:enumeration value="COIL"/>
+            <xsd:enumeration value="CONE"/>
+            <xsd:enumeration value="CYLINDRICAL"/>
+            <xsd:enumeration value="POLYGON"/>
+            <xsd:enumeration value="RECTANGULAR"/>
+            <xsd:enumeration value="SPHERICAL"/>
+            <xsd:enumeration value="TABLET"/>
+            <xsd:enumeration value="UNSPECIFIED"/>
+        </xsd:restriction>
+    </xsd:simpleType>
+    <xsd:simpleType name="PaymentMethod">
+        <xsd:restriction base="xsd:string">
+            <xsd:enumeration value="BANKERS_DRAFT"/>
+            <xsd:enumeration value="BANK_CHEQUE"/>
+            <xsd:enumeration value="BANK_GIRO"/>
+            <xsd:enumeration value="BOOKENTRY_CREDIT"/>
+            <xsd:enumeration value="BOOKENTRY_DEBIT"/>
+            <xsd:enumeration value="BOP"/>
+            <xsd:enumeration value="CASH"/>
+            <xsd:enumeration value="CERTIFIED_CHEQUE"/>
+            <xsd:enumeration value="CHEQUE"/>
+            <xsd:enumeration value="CREDIT_CARD"/>
+            <xsd:enumeration value="CREDIT_CARD_AMEX"/>
+            <xsd:enumeration value="CREDIT_CARD_DINERS_CLUB"/>
+            <xsd:enumeration value="CREDIT_CARD_DISCOVER"/>
+            <xsd:enumeration value="CREDIT_CARD_MASTERCARD"/>
+            <xsd:enumeration value="CREDIT_CARD_VISA"/>
+            <xsd:enumeration value="DEBIT_CARD"/>
+            <xsd:enumeration value="DEBIT_CARD_MAESTRO"/>
+            <xsd:enumeration value="DEBIT_CARD_MASTERCARD"/>
+            <xsd:enumeration value="DEBIT_CARD_VISA"/>
+            <xsd:enumeration value="DEBIT_CARD_VISA_ELECTRON"/>
+            <xsd:enumeration value="ELECTRONIC_CREDIT_ACH"/>
+            <xsd:enumeration value="ELECTRONIC_DEBIT_ACH"/>
+            <xsd:enumeration value="FED_WIRE_NON_REPETITIVE"/>
+            <xsd:enumeration value="FED_WIRE_REPETITIVE"/>
+            <xsd:enumeration value="INTERNATIONAL_WIRE"/>
+            <xsd:enumeration value="LETTER_OF_CREDIT"/>
+            <xsd:enumeration value="ONLINE_PAYMENT"/>
+            <xsd:enumeration value="ONLINE_PAYMENT_APPLE_PAY"/>
+            <xsd:enumeration value="ONLINE_PAYMENT_GOOGLE_WALLET"/>
+            <xsd:enumeration value="ONLINE_PAYMENT_PAYPAL"/>
+            <xsd:enumeration value="POSTGIRO"/>
+            <xsd:enumeration value="WIRE_TRANSFER_CREDIT"/>
+            <xsd:enumeration value="WIRE_TRANSFER_DEBIT"/>
+        </xsd:restriction>
+    </xsd:simpleType>
+    <xsd:simpleType name="PreparationTypeCode">
+        <xsd:restriction base="xsd:string">
+            <xsd:enumeration value="AS_DRAINED"/>
+            <xsd:enumeration value="BAKE"/>
+            <xsd:enumeration value="BARBECUE"/>
+            <xsd:enumeration value="BLANCH"/>
+            <xsd:enumeration value="BLIND_BAKE"/>
+            <xsd:enumeration value="BOIL"/>
+            <xsd:enumeration value="BRAISE"/>
+            <xsd:enumeration value="BROIL"/>
+            <xsd:enumeration value="DEEP_FRY"/>
+            <xsd:enumeration value="DOUBLE_STEAM"/>
+            <xsd:enumeration value="FREEZE"/>
+            <xsd:enumeration value="FRY"/>
+            <xsd:enumeration value="GRIDDLE_FRY"/>
+            <xsd:enumeration value="GRILL"/>
+            <xsd:enumeration value="HEAT_AND_SERVE"/>
+            <xsd:enumeration value="MICROWAVE"/>
+            <xsd:enumeration value="PAN_FRY"/>
+            <xsd:enumeration value="POACH"/>
+            <xsd:enumeration value="PREPARED"/>
+            <xsd:enumeration value="PRESSURE_COOK"/>
+            <xsd:enumeration value="PRESSURE_FRY"/>
+            <xsd:enumeration value="READY_TO_DRINK"/>
+            <xsd:enumeration value="READY_TO_EAT"/>
+            <xsd:enumeration value="RECONSTITUTE"/>
+            <xsd:enumeration value="REFRIGERATE"/>
+            <xsd:enumeration value="ROAST"/>
+            <xsd:enumeration value="ROTISSERIE"/>
+            <xsd:enumeration value="SAUTE"/>
+            <xsd:enumeration value="SEAR"/>
+            <xsd:enumeration value="SIMMER"/>
+            <xsd:enumeration value="SMOKE"/>
+            <xsd:enumeration value="STEAM"/>
+            <xsd:enumeration value="STEW"/>
+            <xsd:enumeration value="STIR_FRY"/>
+            <xsd:enumeration value="THAW"/>
+            <xsd:enumeration value="UNPREPARED"/>
+            <xsd:enumeration value="UNSPECIFIED"/>
+        </xsd:restriction>
+    </xsd:simpleType>
+    <xsd:simpleType name="PreservationTechniqueCode">
+        <xsd:restriction base="xsd:string">
+            <xsd:enumeration value="ACIDIFICATION"/>
+            <xsd:enumeration value="ALCOHOL_CURING"/>
+            <xsd:enumeration value="ATTESTED_MILK"/>
+            <xsd:enumeration value="BOILING"/>
+            <xsd:enumeration value="BRINING"/>
+            <xsd:enumeration value="CANNING"/>
+            <xsd:enumeration value="COLD_SMOKE_CURING"/>
+            <xsd:enumeration value="CONSERVE"/>
+            <xsd:enumeration value="DEHYDRATION"/>
+            <xsd:enumeration value="DRYING"/>
+            <xsd:enumeration value="FERMENTATION"/>
+            <xsd:enumeration value="FREEZE_DRYING"/>
+            <xsd:enumeration value="FREEZING"/>
+            <xsd:enumeration value="HIGH_TEMPERATURE_TREATED_MILK"/>
+            <xsd:enumeration value="HOT_SMOKE_CURING"/>
+            <xsd:enumeration value="IONISATION"/>
+            <xsd:enumeration value="IRRADIATION"/>
+            <xsd:enumeration value="PASTEURISATION"/>
+            <xsd:enumeration value="QUICK_FREEZING"/>
+            <xsd:enumeration value="SALT_CURING"/>
+            <xsd:enumeration value="SOUS_VIDE"/>
+            <xsd:enumeration value="STERILISATION"/>
+            <xsd:enumeration value="SUGAR_CURING"/>
+            <xsd:enumeration value="ULTRA_HIGH_TEMPERATURE"/>
+            <xsd:enumeration value="UNDER_MODIFIED_ATMOSPHERE"/>
+            <xsd:enumeration value="VACUUM_PACKED"/>
+        </xsd:restriction>
+    </xsd:simpleType>
+    <xsd:simpleType name="ProductYieldTypeCode">
+        <xsd:restriction base="xsd:string">
+            <xsd:enumeration value="AFTER_COOKING"/>
+            <xsd:enumeration value="AFTER_DILUTION"/>
+            <xsd:enumeration value="DRAINED_WEIGHT"/>
+            <xsd:enumeration value="UNSPECIFIED"/>
+        </xsd:restriction>
+    </xsd:simpleType>
+    <xsd:simpleType name="ReferencedFileTypeCode">
+        <xsd:restriction base="xsd:string">
+            <xsd:enumeration value="360_DEGREE_IMAGE"/>
+            <xsd:enumeration value="AMBIENCE_MOOD_IMAGE"/>
+            <xsd:enumeration value="APPLICATION_IMAGE"/>
+            <xsd:enumeration value="ASSEMBLY_INSTRUCTIONS"/>
+            <xsd:enumeration value="AUDIO"/>
+            <xsd:enumeration value="AWARD_CERTIFICATE"/>
+            <xsd:enumeration value="BARCODE"/>
+            <xsd:enumeration value="CERTIFICATION"/>
+            <xsd:enumeration value="CHEMICAL_ASSESSMENT_SUMMARY"/>
+            <xsd:enumeration value="CHEMICAL_SAFETY_REPORT"/>
+            <xsd:enumeration value="CHILD_NUTRITION_LABEL"/>
+            <xsd:enumeration value="CLEANING_DISINFECTION_STERILISATION_INSTRUCTIONS"/>
+            <xsd:enumeration value="CLINICIAN_MEDICINE_INFORMATION"/>
+            <xsd:enumeration value="CONSUMER_HANDLING_AND_STORAGE"/>
+            <xsd:enumeration value="CONTENT_TEXTURE_IMAGE"/>
+            <xsd:enumeration value="CROSSSECTION_VIEW"/>
+            <xsd:enumeration value="DECLARATION_OF_CONFORMITY"/>
+            <xsd:enumeration value="DIET_CERTIFICATE"/>
+            <xsd:enumeration value="DISPOSAL_INSTRUCTIONS"/>
+            <xsd:enumeration value="DOCUMENT"/>
+            <xsd:enumeration value="DOP_SHEET"/>
+            <xsd:enumeration value="DRUG_FACT_LABEL"/>
+            <xsd:enumeration value="ECOLOGICAL_FACT_SHEET"/>
+            <xsd:enumeration value="ENERGY_LABEL"/>
+            <xsd:enumeration value="FOOD_CONTACT_CONFORMITY_CERTIFICATE"/>
+            <xsd:enumeration value="GROUP_CHARACTERISTIC_SHEET"/>
+            <xsd:enumeration value="HAZARDOUS_SUBSTANCES_DATA"/>
+            <xsd:enumeration value="IFU"/>
+            <xsd:enumeration value="IFU_INCLUDING_CLEANING_DISINFECTION_STERILISATION_INSTRUCTIONS"/>
+            <xsd:enumeration value="INGREDIENTS_LABEL"/>
+            <xsd:enumeration value="INTERNAL_VIEW"/>
+            <xsd:enumeration value="LIGHTING_FACT_LABEL"/>
+            <xsd:enumeration value="LOGO"/>
+            <xsd:enumeration value="MARKETING_INFORMATION"/>
+            <xsd:enumeration value="MATERIAL_SAMPLES"/>
+            <xsd:enumeration value="MOBILE_DEVICE_IMAGE"/>
+            <xsd:enumeration value="MOBILE_READY_HERO_IMAGE"/>
+            <xsd:enumeration value="MONTAGE_IMAGE"/>
+            <xsd:enumeration value="NUTRITION_FACT_LABEL"/>
+            <xsd:enumeration value="NUTRITION_FACT_LABEL_WITH_INGREDIENTS"/>
+            <xsd:enumeration value="OPTIMISED_HERO_IMAGE"/>
+            <xsd:enumeration value="ORGANIC_CERTIFICATE"/>
+            <xsd:enumeration value="OTHER_EXTERNAL_INFORMATION"/>
+            <xsd:enumeration value="OUT_OF_PACKAGE_IMAGE"/>
+            <xsd:enumeration value="PACKAGING_ARTWORK"/>
+            <xsd:enumeration value="PATIENT_INFORMATION_LEAFLET"/>
+            <xsd:enumeration value="PETFOOD_FEEDING_INSTRUCTIONS"/>
+            <xsd:enumeration value="PLANOGRAM"/>
+            <xsd:enumeration value="PREPARATION_INSTRUCTIONS"/>
+            <xsd:enumeration value="PRODUCT_FORMULATION_STATEMENT"/>
+            <xsd:enumeration value="PRODUCT_IMAGE"/>
+            <xsd:enumeration value="PRODUCT_IMAGE_FORMED"/>
+            <xsd:enumeration value="PRODUCT_LABEL_IMAGE"/>
+            <xsd:enumeration value="PRODUCT_WEBSITE"/>
+            <xsd:enumeration value="QR_CODE"/>
+            <xsd:enumeration value="QUALITY_CONTROL_PLAN"/>
+            <xsd:enumeration value="RECIPE_WEBSITE"/>
+            <xsd:enumeration value="RECYCLABILITY_ASSESSMENT_CERTIFICATE"/>
+            <xsd:enumeration value="REGULATORY_INSPECTION_AUDIT"/>
+            <xsd:enumeration value="RISK_ANALYSIS_DOCUMENT"/>
+            <xsd:enumeration value="SAFETY_DATA_SHEET"/>
+            <xsd:enumeration value="SAFETY_SUMMARY_SHEET"/>
+            <xsd:enumeration value="SAMPLE_SHIPPING_ORDER"/>
+            <xsd:enumeration value="SIDEKICK_IMAGE"/>
+            <xsd:enumeration value="SOCIAL_MEDIA_IMAGE"/>
+            <xsd:enumeration value="SUMMARY_OF_PRODUCT_CHARACTERISTICS"/>
+            <xsd:enumeration value="SUPPLEMENT_FACT_LABEL"/>
+            <xsd:enumeration value="TECHNICAL_DATA_SHEET"/>
+            <xsd:enumeration value="TECHNICAL_DRAWING"/>
+            <xsd:enumeration value="TESTING_METHODOLOGY_RESULTS"/>
+            <xsd:enumeration value="TRADE_ITEM_DESCRIPTION"/>
+            <xsd:enumeration value="TRADE_ITEM_IMAGE_WITH_DIMENSIONS"/>
+            <xsd:enumeration value="VIDEO"/>
+            <xsd:enumeration value="VISUAL_VERIFICATION_IMAGE"/>
+            <xsd:enumeration value="WARRANTY_INFORMATION"/>
+            <xsd:enumeration value="WEBSITE"/>
+            <xsd:enumeration value="ZOOM_VIEW"/>
+        </xsd:restriction>
+    </xsd:simpleType>
+    <xsd:simpleType name="SeasonParameterCode">
+        <xsd:restriction base="xsd:string">
+            <xsd:enumeration value="ALL_YEAR"/>
+            <xsd:enumeration value="AUTUMN"/>
+            <xsd:enumeration value="AUTUMN_WINTER"/>
+            <xsd:enumeration value="SPRING"/>
+            <xsd:enumeration value="SPRING_SUMMER"/>
+            <xsd:enumeration value="SUMMER"/>
+            <xsd:enumeration value="WINTER"/>
+        </xsd:restriction>
+    </xsd:simpleType>
+    <xsd:simpleType name="SecurityMarking">
+        <xsd:restriction base="xsd:string">
+            <xsd:enumeration value="HOLOGRAM"/>
+            <xsd:enumeration value="MICROPRINTING"/>
+            <xsd:enumeration value="UVINK"/>
+            <xsd:enumeration value="WATERMARK"/>
+        </xsd:restriction>
+    </xsd:simpleType>
+    <xsd:simpleType name="SensorAlertType">
+        <xsd:restriction base="xsd:string">
+            <xsd:enumeration value="ALARM_CONDITION"/>
+            <xsd:enumeration value="ERROR_CONDITION"/>
+        </xsd:restriction>
+    </xsd:simpleType>
+    <xsd:simpleType name="SharpnessOfCheeseCode">
+        <xsd:restriction base="xsd:string">
+            <xsd:enumeration value="EXTRA_EXTRA_SHARP"/>
+            <xsd:enumeration value="EXTRA_SHARP"/>
+            <xsd:enumeration value="MILD"/>
+            <xsd:enumeration value="REGULAR"/>
+            <xsd:enumeration value="SHARP"/>
+            <xsd:enumeration value="UNCLASSIFIED"/>
+        </xsd:restriction>
+    </xsd:simpleType>
+    <xsd:simpleType name="SizeGroupCode">
+        <xsd:restriction base="xsd:string">
+            <xsd:enumeration value="BOYS"/>
+            <xsd:enumeration value="GIRLS"/>
+            <xsd:enumeration value="INFANTS"/>
+            <xsd:enumeration value="JUNIORS"/>
+            <xsd:enumeration value="MATERNITY"/>
+            <xsd:enumeration value="MENS"/>
+            <xsd:enumeration value="MENS_TALL"/>
+            <xsd:enumeration value="MISSES"/>
+            <xsd:enumeration value="PETITE"/>
+            <xsd:enumeration value="WOMENS"/>
+            <xsd:enumeration value="WOMENS_TALL"/>
+        </xsd:restriction>
+    </xsd:simpleType>
+    <xsd:simpleType name="SizeSystemCode">
+        <xsd:restriction base="xsd:string">
+            <xsd:enumeration value="AUSTRALIA"/>
+            <xsd:enumeration value="CONTINENTAL"/>
+            <xsd:enumeration value="EUROPE"/>
+            <xsd:enumeration value="JAPAN"/>
+            <xsd:enumeration value="MEXICO"/>
+            <xsd:enumeration value="UK"/>
+            <xsd:enumeration value="US"/>
+        </xsd:restriction>
+    </xsd:simpleType>
+    <xsd:simpleType name="SizeTypeCode">
+        <xsd:restriction base="xsd:string">
+            <xsd:enumeration value="BACK"/>
+            <xsd:enumeration value="CHEST_BUST"/>
+            <xsd:enumeration value="COLLAR"/>
+            <xsd:enumeration value="CUP"/>
+            <xsd:enumeration value="HIPS"/>
+            <xsd:enumeration value="INSEAM"/>
+            <xsd:enumeration value="LENGTH"/>
+            <xsd:enumeration value="ONE_DIMENSION"/>
+            <xsd:enumeration value="OUTSIDE_LEG"/>
+            <xsd:enumeration value="SLEEVE"/>
+            <xsd:enumeration value="WAIST"/>
+            <xsd:enumeration value="WIDTH"/>
+        </xsd:restriction>
+    </xsd:simpleType>
+    <xsd:simpleType name="SourceAnimalCode">
+        <xsd:restriction base="xsd:string">
+            <xsd:enumeration value="ALLIGATOR"/>
+            <xsd:enumeration value="ASS"/>
+            <xsd:enumeration value="BEAR"/>
+            <xsd:enumeration value="BEEF_COW"/>
+            <xsd:enumeration value="BOAR"/>
+            <xsd:enumeration value="BUFFALO"/>
+            <xsd:enumeration value="CALF"/>
+            <xsd:enumeration value="CAMEL"/>
+            <xsd:enumeration value="CHICKEN"/>
+            <xsd:enumeration value="COCKEREL"/>
+            <xsd:enumeration value="COW"/>
+            <xsd:enumeration value="CROCODILE"/>
+            <xsd:enumeration value="DEER"/>
+            <xsd:enumeration value="DOG"/>
+            <xsd:enumeration value="DUCK"/>
+            <xsd:enumeration value="DUCKLING"/>
+            <xsd:enumeration value="FISH"/>
+            <xsd:enumeration value="FOWL"/>
+            <xsd:enumeration value="FROG"/>
+            <xsd:enumeration value="GOAT"/>
+            <xsd:enumeration value="GOOSE"/>
+            <xsd:enumeration value="GROUSE"/>
+            <xsd:enumeration value="GUINEAFOWL"/>
+            <xsd:enumeration value="HARE"/>
+            <xsd:enumeration value="HORSE"/>
+            <xsd:enumeration value="INVERTEBRATE"/>
+            <xsd:enumeration value="LAMB"/>
+            <xsd:enumeration value="LAND_SNAIL"/>
+            <xsd:enumeration value="MILK_COW"/>
+            <xsd:enumeration value="MOOSE"/>
+            <xsd:enumeration value="OSTRICH"/>
+            <xsd:enumeration value="OTHER"/>
+            <xsd:enumeration value="PARTRIDGE"/>
+            <xsd:enumeration value="PHEASANT"/>
+            <xsd:enumeration value="PIGEON"/>
+            <xsd:enumeration value="PORK"/>
+            <xsd:enumeration value="POUSSIN"/>
+            <xsd:enumeration value="QUAIL"/>
+            <xsd:enumeration value="RABBIT"/>
+            <xsd:enumeration value="RAT"/>
+            <xsd:enumeration value="REINDEER"/>
+            <xsd:enumeration value="ROE_DEER"/>
+            <xsd:enumeration value="SHEEP"/>
+            <xsd:enumeration value="SHELLFISH"/>
+            <xsd:enumeration value="SNAKE"/>
+            <xsd:enumeration value="SNIPE"/>
+            <xsd:enumeration value="SPARROW"/>
+            <xsd:enumeration value="THRUSH"/>
+            <xsd:enumeration value="TURKEY"/>
+            <xsd:enumeration value="TURTLE"/>
+            <xsd:enumeration value="WOODCOCK"/>
+            <xsd:enumeration value="YAK"/>
+        </xsd:restriction>
+    </xsd:simpleType>
+    <xsd:simpleType name="SportingActivityTypeCode">
+        <xsd:restriction base="xsd:string">
+            <xsd:enumeration value="AMERICAN_FOOTBALL"/>
+            <xsd:enumeration value="ARCHERY"/>
+            <xsd:enumeration value="BADMINTON"/>
+            <xsd:enumeration value="BASEBALL"/>
+            <xsd:enumeration value="BASKETBALL"/>
+            <xsd:enumeration value="BOXING"/>
+            <xsd:enumeration value="CLIMBING"/>
+            <xsd:enumeration value="CRICKET"/>
+            <xsd:enumeration value="CYCLING"/>
+            <xsd:enumeration value="DIVING"/>
+            <xsd:enumeration value="EQUESTRIAN"/>
+            <xsd:enumeration value="FENCING"/>
+            <xsd:enumeration value="FISHING"/>
+            <xsd:enumeration value="FOOTBALL"/>
+            <xsd:enumeration value="GOLF"/>
+            <xsd:enumeration value="GYMNASTICS"/>
+            <xsd:enumeration value="HOCKEY"/>
+            <xsd:enumeration value="ICE_HOCKEY"/>
+            <xsd:enumeration value="ICE_SKATING"/>
+            <xsd:enumeration value="MOTOR_CYCLING"/>
+            <xsd:enumeration value="RUGBY"/>
+            <xsd:enumeration value="RUNNING"/>
+            <xsd:enumeration value="SKIING"/>
+            <xsd:enumeration value="SQUASH"/>
+            <xsd:enumeration value="SURFING"/>
+            <xsd:enumeration value="SWIMMING"/>
+            <xsd:enumeration value="TENNIS"/>
+            <xsd:enumeration value="UNCLASSIFIED"/>
+            <xsd:enumeration value="UNIDENTIFIED"/>
+        </xsd:restriction>
+    </xsd:simpleType>
+    <xsd:simpleType name="StatusType">
+        <xsd:restriction base="xsd:string">
+            <xsd:enumeration value="ACTIVE"/>
+            <xsd:enumeration value="INACTIVE"/>
+        </xsd:restriction>
+    </xsd:simpleType>
+    <xsd:simpleType name="TargetConsumerGenderCode">
+        <xsd:restriction base="xsd:string">
+            <xsd:enumeration value="FEMALE"/>
+            <xsd:enumeration value="MALE"/>
+            <xsd:enumeration value="UNISEX"/>
+        </xsd:restriction>
+    </xsd:simpleType>
+    <xsd:simpleType name="TradeChannelCode">
+        <xsd:restriction base="xsd:string">
+            <xsd:enumeration value="INSTORE_ONLY"/>
+            <xsd:enumeration value="OMNICHANNEL"/>
+            <xsd:enumeration value="ONLINE_ONLY"/>
+        </xsd:restriction>
+    </xsd:simpleType>
+    <xsd:simpleType name="UpperTypeCode">
+        <xsd:restriction base="xsd:string">
+            <xsd:enumeration value="CLOSED_TOE_CLOSED_BACK_OPEN_INSTEP"/>
+            <xsd:enumeration value="CLOSED_TOE_OPEN_BACK"/>
+            <xsd:enumeration value="CLOSED_TOE_STRAP_BACK"/>
+            <xsd:enumeration value="FULLY_CLOSED"/>
+            <xsd:enumeration value="OPEN_TOE_FULLY_CLOSED_BACK"/>
+            <xsd:enumeration value="OPEN_TOE_OPEN_BACK"/>
+            <xsd:enumeration value="OPEN_TOE_STRAP_BACK"/>
+            <xsd:enumeration value="UNCLASSIFIED"/>
+        </xsd:restriction>
+    </xsd:simpleType>
+    <xsd:simpleType name="LinkTypeEnum">
+        <xsd:restriction base="xsd:string">
+            <xsd:enumeration value="activityIdeas"/>
+            <xsd:enumeration value="allergenInfo"/>
+            <xsd:enumeration value="appDownload"/>
+            <xsd:enumeration value="brandHomepageClinical"/>
+            <xsd:enumeration value="brandHomepagePatient"/>
+            <xsd:enumeration value="careersInfo"/>
+            <xsd:enumeration value="certificationInfo"/>
+            <xsd:enumeration value="consumerHandlingStorageInfo"/>
+            <xsd:enumeration value="defaultLink"/>
+            <xsd:enumeration value="defaultLinkMulti"/>
+            <xsd:enumeration value="epcis"/>
+            <xsd:enumeration value="epil"/>
+            <xsd:enumeration value="eventsInfo"/>
+            <xsd:enumeration value="faqs"/>
+            <xsd:enumeration value="handledBy"/>
+            <xsd:enumeration value="hasRetailers"/>
+            <xsd:enumeration value="homepage"/>
+            <xsd:enumeration value="ingredientsInfo"/>
+            <xsd:enumeration value="instructions"/>
+            <xsd:enumeration value="jws"/>
+            <xsd:enumeration value="leaveReview"/>
+            <xsd:enumeration value="locationInfo"/>
+            <xsd:enumeration value="logisticsInfo"/>
+            <xsd:enumeration value="loyaltyProgram"/>
+            <xsd:enumeration value="masterData"/>
+            <xsd:enumeration value="menuInfo"/>
+            <xsd:enumeration value="nutritionalInfo"/>
+            <xsd:enumeration value="openingHoursInfo"/>
+            <xsd:enumeration value="paymentLink"/>
+            <xsd:enumeration value="pip"/>
+            <xsd:enumeration value="productSustainabilityInfo">
+                <xsd:annotation>
+                    <xsd:documentation>This term has been deprecated. Please use gs1:sustainabilityInfo instead.</xsd:documentation>
+                </xsd:annotation>
+            </xsd:enumeration>
+            <xsd:enumeration value="promotion"/>
+            <xsd:enumeration value="purchaseSuppliesOrAccessories"/>
+            <xsd:enumeration value="quickStartGuide"/>
+            <xsd:enumeration value="recallStatus"/>
+            <xsd:enumeration value="recipeInfo"/>
+            <xsd:enumeration value="registerProduct"/>
+            <xsd:enumeration value="registryEntry"/>
+            <xsd:enumeration value="relatedImage"/>
+            <xsd:enumeration value="relatedVideo"/>
+            <xsd:enumeration value="review"/>
+            <xsd:enumeration value="safetyInfo"/>
+            <xsd:enumeration value="scheduleTime"/>
+            <xsd:enumeration value="serviceInfo"/>
+            <xsd:enumeration value="smartLabel"/>
+            <xsd:enumeration value="smpc"/>
+            <xsd:enumeration value="socialMedia"/>
+            <xsd:enumeration value="statisticInfo"/>
+            <xsd:enumeration value="subscribe"/>
+            <xsd:enumeration value="support"/>
+            <xsd:enumeration value="sustainabilityInfo"/>
+            <xsd:enumeration value="traceability"/>
+            <xsd:enumeration value="tutorial"/>
+            <xsd:enumeration value="userAgreement"/>
+            <xsd:enumeration value="verificationService"/>
+            <xsd:enumeration value="whatsInTheBox"/>
+        </xsd:restriction>
+    </xsd:simpleType>
+</xsd:schema>

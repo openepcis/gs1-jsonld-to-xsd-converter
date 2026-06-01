@@ -4,7 +4,7 @@
 	xmlns:xjc="http://java.sun.com/xml/ns/jaxb/xjc"
     version="3.0">
 
-	<jaxb:globalBindings choiceContentProperty="true" typesafeEnumMemberName="generateName">
+	<jaxb:globalBindings choiceContentProperty="true" typesafeEnumMemberName="generateName" typesafeEnumMaxMembers="1000">
 		<!-- Map xsd:date to java.time.LocalDate instead of XMLGregorianCalendar during java class generation -->
 		<jaxb:javaType name="java.time.LocalDate" xmlType="xs:date" parseMethod="java.time.LocalDate.parse"/>
 

@@ -18706,8 +18706,6 @@
       "@id": "gs1:CheeseFirmnessCode-EXTRA_HARD",
       "@type": "gs1:CheeseFirmnessCode",
       "rdfs:label": {
-
-
         "@language": "en",
         "@value": "Extra Hard"
       },
